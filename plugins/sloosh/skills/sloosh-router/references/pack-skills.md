@@ -112,6 +112,14 @@ This skill renders on the user's computer. It needs a coding agent that runs com
 |---|---|---|
 | `launch-film` | A SaaS or product launch film that Remotion renders, cut to the user's voiceover, with a match cut on every scene change | Paid |
 
+## sloosh-blender: Sloosh for Blender
+
+This skill plans a shot in the user's own Blender, through a server the pack bundles that runs on the user's computer. It works only in Claude Code, with Node.js 20 or later and Blender 4.2 or later. Claude Desktop can use it through the Sloosh for Blender extension instead. In the Claude app on the web or phone, or in Codex, route a clip to the `product-video` skill.
+
+| Skill | Use it for | Cost |
+|---|---|---|
+| `blender-previz` | A shot blocked in 3D with a planned camera move (dolly, orbit, crane, truck, flyover), rendered as a grey previz, then a video that follows that move | Paid |
+
 ## sloosh-motion: Sloosh motion films
 
 Most of these skills render on the user's computer. They need a coding agent that runs commands there, such as Claude Code. In the Claude app, only animated-chart, motion-plates and reference-to-motion work.

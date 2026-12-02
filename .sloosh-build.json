@@ -1,12 +1,12 @@
 {
     "generatedFrom": "Shop-OS/shopos-backend-ts apps/spacelab-mcp/plugins",
     "files": {
-        ".claude-plugin/marketplace.json": "8c619baed772f17acaca9e698fd105f2a234c4fc6d1a25b7868d2fa4c4978347",
+        ".claude-plugin/marketplace.json": "1fe3f3919dfb7759fa6744c852fbba66c59277f824b5e8b7b1a59e2d6ab8b981",
         ".github/workflows/check-generated.yml": "fe2d571a84ab9bc0005d3aff8c759065560cd76abb03f9841cba9e6022249ff2",
         ".gitignore": "61e0b673fc76d2a9b58b229a414cfe8ec216aa5e617003870a4f867c686a54a0",
-        "README.md": "3ebb537f389ccedc4a7a712927c3c3991ce19bf370c0767684a74c764ac0bfcd",
+        "README.md": "b845d59f899c063602a61b4fec72f344b81fd4c34ff9a322067d90b22eb69c9a",
         "assets/sloosh.png": "04015771db60ecee2a255396226c6a7a30c62c1d28f90a0d13604a0d60b2ee92",
-        "plugins/sloosh/.claude-plugin/plugin.json": "c2ff06322bf6cb710330821b7eb95cf363f6fbc296b123a694a4876aa522c570",
+        "plugins/sloosh/.claude-plugin/plugin.json": "2c658f74bcdc62085587e900dcd3202c72edcdfa345ecd027789bb5310170343",
         "plugins/sloosh/.mcp.json": "b221ca3a6962dcd6a3dcd08b9073f78d6f04507a2fbadfaaefad0dedbabd761f",
         "plugins/sloosh/LICENSE": "c83345781c3f0bbfdbec98959117d197ea95712b141cc1f23f612fd62d7ed82f",
         "plugins/sloosh/README.md": "c9ad61688b19d34b93e9f1cef7dc8a8179f919c734ce35039416ae011f7e2dfe",
@@ -23,8 +23,8 @@
         "plugins/sloosh/skills/product-video/references/prompt-skeletons.md": "b7c0bc85e9713ad6c916fbf2f8bdba05c4683a638b1d29af9c5a37aba166ad57",
         "plugins/sloosh/skills/published-spaces/SKILL.md": "63dd1fadc346df578e70d51e21fe93ec0933d1caf0c90b965c8503b5eadf7d51",
         "plugins/sloosh/skills/remix-video/SKILL.md": "263a96a5ddd1400dce4203291b02ffaaba4d0ecf570ca73d35e681dcf939fca6",
-        "plugins/sloosh/skills/sloosh-router/SKILL.md": "503311118feec935f4034c21cc7e6fe74ce0abea307e85f60cb9dad57ddd1b30",
-        "plugins/sloosh/skills/sloosh-router/references/pack-skills.md": "007f48eb14b20f5a31192623c4533311c41d9b5be5ee4eef8a0f2424a6dbdacf",
+        "plugins/sloosh/skills/sloosh-router/SKILL.md": "18edfa6b0df8a0592568ea2976a5b3ff0e537402ded2ca90eb5acd89fecf20b6",
+        "plugins/sloosh/skills/sloosh-router/references/pack-skills.md": "33b951e7e04b814570b5360f636daf41e07653dbdd8069a389cc7e8aaf0ce1ba",
         "plugins/sloosh/skills/ugc-storyboard/SKILL.md": "e5b35237ecef4e56507893ed433cefe4f6d0aea955ede8dbbb57d5597fc303f8",
         "plugins/sloosh/skills/ugc-storyboard/references/shot-prompts.md": "cba48d6b24bb17d1cfd3e218570d3ef1655ecd6d5a4da439236cf26354a1653e"
     }

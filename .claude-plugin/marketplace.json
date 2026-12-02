@@ -19,6 +19,11 @@
             "description": "Plan, write, make and test performance ads with Sloosh: ad concepts, copy at volume, short video scripts, hook grids, before and after, comparison, testimonial, sale banner, reference remix and creator-style video ads, plus test plans and results retros. Never posts ads or reads ad accounts. The assistant asks for your approval before any paid work."
         },
         {
+            "name": "sloosh-blender",
+            "source": "./packs/sloosh-blender",
+            "description": "Plan a shot in your own Blender with Claude, then turn the previz into a finished video with Sloosh that follows its camera move. Blender runs in the background on your computer. Works in Claude Code only, with Node.js 20 or later and Blender 4.2 or later. The assistant asks for your approval before any paid work."
+        },
+        {
             "name": "sloosh-brand",
             "source": "./packs/sloosh-brand",
             "description": "Build and keep a brand with Sloosh: a brand kit from your site or guide, logos, icon sets, brand boards, moodboards, mockups, social profile kits, logo animations and brand checks. The assistant asks for your approval before any paid work."

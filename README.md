@@ -4,11 +4,12 @@
 
 Sloosh makes product images, ad variants and short product videos, and runs the published Sloosh Spaces in your workspace. This plugin connects Claude to your Sloosh workspace and adds ten skills: product imagery, ad variants, published Spaces, product video, UGC storyboards, video remixes, creative iteration, batch runs, asset management and a skill router. Creative iteration takes the next round on a Sloosh result you have seen. Batch runs run one published Space over a list of items. The router picks the skill for a request that names none.
 
-This marketplace also has ten packs. Each pack is a separate plugin that needs this core plugin:
+This marketplace also has eleven packs. Each pack is a separate plugin that needs this core plugin:
 
 - [Sloosh for Shopify stores](#sloosh-for-shopify-stores) (`sloosh-shopify`) makes catalog images, launch ads with copy and short product page videos for the products in a Shopify store.
 - [Sloosh motion films](#sloosh-motion-films) (`sloosh-motion`) makes stylised short films on your computer, such as product reveals, beat-synced edits and software walkthroughs, with a style guide from a reference video and a catalog of named motion effects.
 - [Sloosh launch films](#sloosh-launch-films) (`sloosh-launch-film`) directs and renders a SaaS or product launch film with Remotion on your computer, cut to your voiceover.
+- [Sloosh for Blender](#sloosh-for-blender) (`sloosh-blender`) plans a shot in your own Blender and turns the previz into a finished video that follows its camera move.
 - [Sloosh performance ads](#sloosh-performance-ads) (`sloosh-ads`) plans, writes, makes and tests performance ads, such as hook grids, comparison ads, seasonal creatives and creative test plans.
 - [Sloosh video](#more-packs) (`sloosh-video`) makes product films, product animations, morphs, motion copies, talking-head clips, captions, soundtracks and voiceovers, upscales and edits or extensions of your clips.
 - [Sloosh image editing](#more-packs) (`sloosh-image`) retouches, swaps and relights backgrounds, reframes and outpaints, transfers a reference style and upscales your images.
@@ -128,6 +129,16 @@ Sloosh launch films directs and renders a SaaS or product launch film with Remot
 ```
 
 In Codex, run `codex plugin add sloosh-launch-film@sloosh`. See [packs/sloosh-launch-film/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-launch-film/README.md) for what it needs and how a film is made.
+
+## Sloosh for Blender
+
+Sloosh for Blender plans a shot in your own Blender, then turns the previz into a finished video that follows its camera path, framing and layout. Claude blocks the scene, sets the camera move, checks the frames and renders a short grey clip in a Blender it starts in the background on your computer. You approve the price before anything is generated. It bundles a local server that runs only in Claude Code (Codex installs the skill but not the server), so it needs Claude Code with Node.js 20 or later, and Blender 4.2 or later. It needs this core plugin. Install it after the core plugin:
+
+```
+/plugin install sloosh-blender@sloosh
+```
+
+See [packs/sloosh-blender/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-blender/README.md) for what runs on your computer.
 
 ## Sloosh performance ads
 
