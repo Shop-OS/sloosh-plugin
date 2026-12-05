@@ -11,11 +11,11 @@ This marketplace also has eleven packs. Each pack is a separate plugin that need
 - [Sloosh launch films](#sloosh-launch-films) (`sloosh-launch-film`) directs and renders a SaaS or product launch film with Remotion on your computer, cut to your voiceover.
 - [Sloosh for Blender](#sloosh-for-blender) (`sloosh-blender`) plans a shot in your own Blender and turns the previz into a finished video that follows its camera move.
 - [Sloosh performance ads](#sloosh-performance-ads) (`sloosh-ads`) plans, writes, makes and tests performance ads, such as hook grids, comparison ads, seasonal creatives and creative test plans.
-- [Sloosh video](#more-packs) (`sloosh-video`) makes product films, product animations, morphs, motion copies, talking-head clips, captions, soundtracks and voiceovers, upscales and edits or extensions of your clips.
+- [Sloosh video](#more-packs) (`sloosh-video`) makes product films, product animations, morphs, motion copies, talking-head clips, captions, soundtracks and voiceovers, upscales, edits or extensions of your clips and, in preview, microdrama series.
 - [Sloosh image editing](#more-packs) (`sloosh-image`) retouches, swaps and relights backgrounds, reframes and outpaints, transfers a reference style and upscales your images.
 - [Sloosh ecommerce](#more-packs) (`sloosh-ecommerce`) makes marketplace and storefront images, such as listing sets, white-background images, colourways, try-on and lookbooks.
 - [Sloosh brand](#more-packs) (`sloosh-brand`) builds a brand kit, logos, icon sets, brand boards, moodboards, mockups and social profile kits, and checks work against the brand.
-- [Sloosh social](#more-packs) (`sloosh-social`) makes carousels, Reels and Shorts clips, and YouTube thumbnails.
+- [Sloosh social](#more-packs) (`sloosh-social`) makes carousels, Reels and Shorts clips, YouTube thumbnails and animated greeting cards with an original song.
 - [Sloosh strategy](#more-packs) (`sloosh-strategy`) plans creative work: a creative strategy, competitor teardowns, launch campaign plans and a campaign run in rounds.
 
 Sloosh uses the credits and the daily spending allowance of the workspace you connect. Claude shows you the quoted credits and asks for your approval. Sloosh blocks paid calls above your "Ask before spending more than" amount until you approve. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
@@ -142,7 +142,7 @@ See [packs/sloosh-blender/README.md](https://github.com/Shop-OS/sloosh-plugin/bl
 
 ## Sloosh performance ads
 
-Sloosh performance ads plans, writes, makes and tests performance ads. Its planning skills write ad concepts, ad copy, short video scripts, creative test plans and results retros, and cost nothing. Its making skills make hook grids, sale banners, before and after ads, comparison ads, reference ad remixes, testimonial ads and creator-style video ads, after you approve each round's quote. It never posts ads and never reads your ad accounts. It needs this core plugin. Install it after the core plugin:
+Sloosh performance ads plans, writes, makes and tests performance ads. Its planning skills write ad concepts, ad copy, short video scripts, creative test plans and results retros, and cost nothing. Its making skills make hook grids, sale banners, before and after ads, comparison ads, reference ad remixes, recreated ads from a Reel or X link, testimonial ads and creator-style video ads, after you approve each round's quote. It never posts ads and never reads your ad accounts. It needs this core plugin. Install it after the core plugin:
 
 ```
 /plugin install sloosh-ads@sloosh

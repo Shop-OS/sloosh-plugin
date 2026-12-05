@@ -2,9 +2,9 @@
 
 ![Sloosh](assets/sloosh.png)
 
-Sloosh video helps you make and change product videos in the chat. It adds nine skills to the core Sloosh plugin. Three skills make new video: multi-shot product films, product effect clips and transitions from one frame to another. Six skills work from a clip or a person you already have: motion copies, talking-head clips, captions and subtitles, clip extends, edits and restyles, soundtracks and voiceovers, and upscales. They use a published Sloosh Space when one fits, and make the clip directly when none does. Captions, soundtracks and upscales use a published Space only. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
+Sloosh video helps you make and change product videos in the chat. It adds ten skills to the core Sloosh plugin. Four skills make new video: multi-shot product films, product effect clips, transitions from one frame to another and microdrama series in episodes. Six skills work from a clip or a person you already have: motion copies, talking-head clips, captions and subtitles, clip extends, edits and restyles, soundtracks and voiceovers, and upscales. They use a published Sloosh Space when one fits, and make the clip directly when none does. Captions, soundtracks and upscales use a published Space only. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
 
-Everything runs in Sloosh, so nothing renders on your computer. The pack never posts videos and never joins clips. It adds audio to a clip only through a published Space. You cut the clips together in your own editor. For one plain clip from a prompt or a product image, use the core plugin's product video skill.
+Everything runs in Sloosh, so nothing renders on your computer. The pack never posts videos. Only the microdrama skill joins clips, into the cut of each episode. It adds audio to a clip only through a published Space. You cut the clips together in your own editor. For one plain clip from a prompt or a product image, use the core plugin's product video skill.
 
 ## What you need
 
@@ -50,6 +50,7 @@ codex mcp login sloosh
 | cinematic-product-film | A product film of 4 to 8 shots: a storyboard, one keyframe per shot, then one clip per shot with one look, delivered in shot order. | Paid |
 | product-animation | One product effect clip from one product photo, such as an exploded view, a 360 spin, a float, a splash or a seamless loop. | Paid |
 | transitions-and-morphs | One clip that moves from a start frame to an end frame, such as a colourway change, a before and after or a match-cut bridge. | Paid |
+| microdrama | Preview. A short drama series in episodes from your idea or script, with one cast that keeps its faces and voices. It plans the series, then makes reference sheets, a storyboard, one clip per shot and a cut for each episode, with a price and your approval at each stage. It needs the microdrama tools, which only some Sloosh connections have yet. | Paid |
 | motion-replicate | The moves, timing and camera of a reference clip, given to your own character, creator, mascot or product. | Paid |
 | talking-head-video | A person on camera who says your script: a lip-synced clip, a dub into another language, new camera angles or a talking clip from one photo. | Paid |
 | captions-subtitles | Word-timed captions or styled subtitles burned into a clip with speech, so it reads on mute. | Paid |
@@ -86,6 +87,7 @@ Every skill in this pack uses the credits and the daily spending allowance of th
 - "Make this clip three seconds longer and change the background to a beach."
 - "Add a calm music bed and a voiceover with this script to our product clip."
 - "Upscale this clip to 4K."
+- "Turn my idea about two rival street-food vendors into a three-episode microdrama."
 
 ## Support
 

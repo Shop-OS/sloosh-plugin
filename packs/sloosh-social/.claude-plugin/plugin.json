@@ -1,8 +1,8 @@
 {
     "name": "sloosh-social",
     "displayName": "Sloosh social",
-    "version": "0.2.2",
-    "description": "Make social content with Sloosh: carousels, Reels and Shorts clips, YouTube thumbnails and remixes of social posts. The assistant asks for your approval before any paid work.",
+    "version": "0.3.0",
+    "description": "Make social content with Sloosh: carousels, Reels and Shorts clips, YouTube thumbnails, musical greeting cards and remixes of social posts. The assistant asks for your approval before any paid work.",
     "author": {
         "name": "ShopOS",
         "url": "https://sloosh.ai"
