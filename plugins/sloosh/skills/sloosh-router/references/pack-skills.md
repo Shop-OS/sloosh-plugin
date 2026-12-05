@@ -71,6 +71,7 @@ Install a pack in Claude Code with /plugin install and the pack name, such as /p
 | `captions-subtitles` | Word-timed captions burned into a video with speech | Paid |
 | `video-extend-edit` | A clip the user has, extended, fixed in one place or restyled | Paid |
 | `motion-replicate` | The movement of a reference video given to the user's own subject | Paid |
+| `microdrama` | Preview: a short drama series in episodes with a recurring cast, from an idea or a script, where the connection has the microdrama tools | Paid |
 | `soundtrack-and-voice` | A music bed, an original soundtrack or a voiceover added to a clip the user has | Paid |
 | `video-upscale-master` | A finished clip made sharper and bigger, such as 1080p, 2K or 4K, with the same length and framing | Paid |
 
@@ -81,6 +82,7 @@ Install a pack in Claude Code with /plugin install and the pack name, such as /p
 | `carousel-builder` | A swipe carousel of 4 to 10 slides for Instagram or LinkedIn | Paid |
 | `reels-shorts-clip` | One vertical clip for Reels, TikTok or Shorts, with a hook in the first 3 seconds | Paid |
 | `youtube-thumbnail` | YouTube thumbnails and Shorts or Reels cover images | Paid |
+| `musical-card` | A short animated greeting with an original song for one person and one occasion | Paid |
 | `social-post-remix` | Preview: a new video of the user's product in the structure of an Instagram or X post, made with the Calypso editor where the connection has it | Paid |
 
 ## sloosh-strategy: Sloosh strategy

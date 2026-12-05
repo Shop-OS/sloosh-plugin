@@ -36,7 +36,8 @@ If the user names a skill or asks for one clear output, go straight to that skil
 2. Check the core skills below first. Then read `references/pack-skills.md` for the pack skills.
 3. Pick the one skill whose job matches the output and the inputs the user has. Name a second skill only when the request clearly needs two different outputs. When the user is still exploring, offer a free planning skill first, such as ad-concepts (sloosh-ads) or creative-strategy (sloosh-strategy).
 4. Check that the chosen skill is installed. Look at the skills you can load. A pack skill shows with its pack name, such as sloosh-ads:ad-concepts.
-5. If the chosen skill is in a pack that is not installed, tell the user which pack has it and how to install it. Then offer the nearest core skill for now, and say in one line what the pack adds.
+    - If it is not installed but the `get_workflow` tool is available, call `get_workflow` with the skill's name, without the pack name, and follow the steps it returns. Install nothing. If it answers skill_needs_plugin, the skill runs commands on the user's computer: give the install steps it returns and go on to step 5.
+5. If the chosen skill is in a pack that is not installed and `get_workflow` cannot serve it, tell the user which pack has it and how to install it. Then offer the nearest core skill for now, and say in one line what the pack adds.
     - Claude Code: run /plugin install with the pack name and @sloosh, for example /plugin install sloosh-ads@sloosh. If the Shop-OS/sloosh-plugin marketplace is not added yet, run /plugin marketplace add Shop-OS/sloosh-plugin first.
     - Claude app: open Customize, then Plugins. Add the Shop-OS/sloosh-plugin marketplace if it is not there, then install the pack.
     - Codex: run codex plugin add with the pack name and @sloosh, for example codex plugin add sloosh-ads@sloosh.

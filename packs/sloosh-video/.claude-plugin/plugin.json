@@ -1,8 +1,8 @@
 {
     "name": "sloosh-video",
     "displayName": "Sloosh video",
-    "version": "0.2.4",
-    "description": "Make product films, animations, morphs, motion copies, talking-head clips, captions and video edits and extensions with Sloosh. The assistant asks for your approval before any paid work.",
+    "version": "0.4.0",
+    "description": "Make product films, animations, morphs, motion copies, talking-head clips, captions, video edits and extensions and microdrama series with Sloosh. The assistant asks for your approval before any paid work.",
     "author": {
         "name": "ShopOS",
         "url": "https://sloosh.ai"

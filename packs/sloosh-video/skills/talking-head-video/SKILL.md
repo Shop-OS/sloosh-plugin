@@ -107,6 +107,9 @@ Use this when the chosen Space takes a voice or audio track and the user wants t
 Use this only when no Space fits and the user gives a photo of the person.
 
 1. Get the photo and check it as in Space path steps 4 and 5.
+
+Only when the user asks by name for a talking-avatar video model (one whose `list_models` constraints name `requiredReferences`: one image and one audio clip), use it; any other request with a photo and a recording goes to the AI Avatar path. Check the clip's length against its `constraints.referenceAudio`. Call `quote_generation` with the photo (type image) and the clip (type audio) in `uploadedAssets`, both role reference, no duration and no script: the video is as long as the clip and says exactly what it says. The prompt is optional; use it only for the delivery (calm, upbeat, singing). Then continue at step 6.
+
 2. Call `list_models` with mode `video_gen`. Pick a model that takes a reference image of a person, has an audio control that is always or optional, and supports the ratio and length you need. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 3. If the script is longer than the model allows, cut it, or plan separate clips. This skill does not join them.
 4. Write one prompt with the pattern in `references/lip-sync-qa.md`. Put the exact script in quotes. Ask to keep the face exactly as the reference.

@@ -2,7 +2,7 @@
 
 ![Sloosh](assets/sloosh.png)
 
-Sloosh performance ads helps you plan, write, make and test performance ads. It adds thirteen skills to the core Sloosh plugin. Five skills plan and write: ad concepts, ad copy, short video scripts, creative test plans and results retros. These five cost nothing. Eight skills make ads: hook grids, sale banners, seasonal creatives, before and after ads, comparison ads, reference ad remixes, testimonial ads and creator-style video ads. They use a published Sloosh Space when one fits, and make the ad directly when none does. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
+Sloosh performance ads helps you plan, write, make and test performance ads. It adds fourteen skills to the core Sloosh plugin. Five skills plan and write: ad concepts, ad copy, short video scripts, creative test plans and results retros. These five cost nothing. Nine skills make ads: hook grids, sale banners, seasonal creatives, before and after ads, comparison ads, reference ad remixes, recreated ads, testimonial ads and creator-style video ads. Most use a published Sloosh Space when one fits, and make the ad directly when none does. Recreate an ad breaks a shared ad down into timed beats and remakes each one with your product. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
 
 The pack never posts ads, never reads your ad accounts and never changes a campaign. For simple resized or restyled variants of one ad, use the core plugin's ad variants skill.
 
@@ -57,6 +57,7 @@ codex mcp login sloosh
 | before-after-ad | A before and after ad that shows the real problem and what the product does. | Paid |
 | comparison-ad | A comparison ad with a table of true, sourced points. | Paid |
 | reference-ad-remix | Your product in the layout of a reference ad that you own or have the right to use. | Paid |
+| recreate-ad | An ad you share, as an upload or an Instagram or X link, broken down into its hook and timed beats and remade with your product as one finished video or a reusable canvas. | Paid |
 | testimonial-ads | Review card ads that quote real reviews word for word. | Paid |
 | ugc-video-ad | A creator-style video ad from a published Sloosh Space, such as a selfie ad with a voiceover. | Paid |
 
@@ -68,7 +69,7 @@ If you have a brand kit, such as a sloosh-brand.md file from the Shopify pack, P
 
 The pack runs no code on its own. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
 
-The pack reads only what you give it: product images, reviews, offers, reference ads and results that you paste or upload. It does not read ad accounts or analytics. It does not post or upload to ad accounts, even when an ads connector is present. It imports a reference ad into Sloosh only when you own it or have the right to use it.
+The pack reads only what you give it: product images, reviews, offers, reference ads and results that you paste or upload. It does not read ad accounts or analytics. It does not post or upload to ad accounts, even when an ads connector is present. It imports a reference ad into Sloosh only when you own it or have the right to use it. Recreate an ad is the exception: it sends the ad you share to Sloosh for a breakdown, and for another brand's ad it borrows only the structure and pacing, never the logos, people or copy.
 
 ## Spending
 
@@ -80,6 +81,7 @@ The planning skills cost nothing. The skills that make ads use the credits and t
 - "Write twenty hooks and headlines for our serum for Meta and TikTok."
 - "Write a 30 second TikTok script for our lunch bags, for parents, to drive sales."
 - "Make a hook grid for our trainer launch so we can test the first line."
+- "Recreate this Reel for our serum: https://www.instagram.com/reel/..."
 - "Make a sale banner set for 20% off everything this weekend."
 - "Make Diwali feed and story images for our scented candle."
 - "Plan a creative test for these three ad angles."
