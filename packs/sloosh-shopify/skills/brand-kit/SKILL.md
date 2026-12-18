@@ -1,20 +1,25 @@
 ---
 name: brand-kit
-description: Build or update a brand kit file, sloosh-brand.md, for a Shopify store from its storefront, logo and existing product images, with its colours, fonts, voice and target channels, so later Sloosh work stays on brand. Use when the user wants to set up a brand kit for their store, wants brand guidelines or a style guide for their store, wants to save the store's look for later product shoots or ads, wants to change the brand kit's logo, colours, fonts or hero products, or says the store's look has changed, and the Sloosh tools are connected. Not for a brand kit built from a website, PDF guide or logo files outside Shopify (use the sloosh-brand brand-kit-extract skill if it is installed) or a visual brand board image (use the sloosh-brand brand-board skill if it is installed).
+description: Build or update a brand kit for a Shopify store from its storefront, logo and existing product images, with its colours, fonts, voice and target channels, and save it to the workspace's brand memory or a sloosh-brand.md file, so later Sloosh work stays on brand. Use when the user wants to set up a brand kit for their store, wants brand guidelines or a style guide for their store, wants to save the store's look for later product shoots or ads, wants to change the brand kit's logo, colours, fonts or hero products, or says the store's look has changed, and the Sloosh tools are connected. Not for a brand kit built from a website, PDF guide or logo files outside Shopify (use the sloosh-brand brand-kit-extract skill if it is installed) or a visual brand board image (use the sloosh-brand brand-board skill if it is installed).
 ---
 
 # Brand kit
 
-Use this skill to build or update one brand kit file, sloosh-brand.md, for one store. The brand kit holds the store's voice, colours, type, logo, photo style, rules, channels, hero products and Sloosh reference assets. The tool descriptions and the server's instructions decide how each tool works. If this skill differs from a tool description or a server guide, follow the server.
+Use this skill to build or update one brand kit for one store. The brand kit holds the store's voice, colours, type, logo, photo style, rules, channels, hero products and Sloosh reference assets. You save it to the workspace's brand memory, so later chats read it with no Project. Without the memory tools, you save it as a sloosh-brand.md file. The tool descriptions and the server's instructions decide how each tool works. If this skill differs from a tool description or a server guide, follow the server.
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work. The brand kit itself needs no quote.
-- Look for a brand kit first: a sloosh-brand.md file at the project root, a brand kit in the Project's knowledge, a brand kit in memory if memory is on, or brand kit text the user pasted. If you find one, use the update flow in step 9.
-- Keep one brand kit per store. If sloosh-brand.md exists and its Store section names a different store, tell the user. Ask them to use a separate project folder for each store. Do not overwrite another store's brand kit.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Do this before you decide whether a brand kit exists. The brief's kit status is ready, building, none or unavailable. Treat unavailable like a missing brief.
+- With the memory tools, find the saved kit doc with `memory_search`, with query set to the exact title "<Store> brand kit" and kinds [doc]. Use only a result whose title matches exactly. If you find it, read it and use the update flow in step 10.
+- If that search finds no kit doc, run the full build in steps 1 to 9, even when the kit status is ready or the brief has rules. A ready kit status does not mean a kit doc is saved. Start the draft from the brief's kit and rules, and ask the user only for what is still missing.
+- If the brief is missing or empty, or the memory tools are not available, look for a sloosh-brand.md file at the project root, a brand kit in the Project's knowledge or brand kit text the user pasted. If you find one, read it. Without the memory tools, then use the update flow in step 10. With the memory tools, start the full build's draft from it.
+- Keep one store per workspace. If the brand memory's kit or rules name a different store or brand, tell the user. Do not overwrite that kit. Ask them to use a separate workspace for each store.
+- Without the brand memory, keep one sloosh-brand.md per store. If its Store section names a different store, tell the user. Ask them to use a separate project folder for each store. Do not overwrite another store's brand kit.
 - Before you import any image, ask the user to confirm that they own the store or have the right to use its product images and brand. If the brand kit Store section says rights confirmed yes, do not ask again. If the store is not theirs, explain that you cannot import its images. Stop unless they confirm permission. Write the answer in the Store section.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
 
@@ -39,18 +44,29 @@ Use this skill to build or update one brand kit file, sloosh-brand.md, for one s
     - Google Performance Max: 1:1 and 1.91:1, and 4:5 if the user wants portrait.
     - For any other channel, ask the user.
 7. Show the draft to the user. Wait for the user to approve or change it.
-8. Save the brand kit for this surface:
+8. Save the brand kit to the brand memory when the connection has the memory tools:
+    - If the brief's kit status is none, call `memory_start_brand_kit` with the store URL. It is free. It builds the workspace kit in the brand memory. If the status is building, a kit is already being built, so do not start another. If it is ready or unavailable, do not start one.
+    - Before each `memory_create_doc`, call `memory_search` with query set to the exact title of that item and kinds set to its kind, [doc] or [rule]. If a result's title matches exactly, do not create the item. Change it with the update flow in step 10 instead.
+    - Save the approved kit with `memory_create_doc`: kind doc, the title "<Store> brand kit", the kit Markdown as the body and format md. Add the tag read-first, so every brief lists the kit doc. Only a workspace owner or admin can add that tag. If the save answers owner_only, save it again without the tag.
+    - Save the approved Do and don't section as one rule with `memory_create_doc`: kind rule, the title "<Store> do and don't" and its lines as the body.
+    - If you save again after a failed save, create only the item that failed. Never create a second kit doc or rule with the same title.
+    - If both saves succeed, tell the user that later chats read the kit from the brand memory. They need no Project.
+    - If a save fails, tell the user. Do not say the kit is saved. Save it as in step 9.
+    - In Claude Code or Cowork, you can also write sloosh-brand.md at the project root after the brand memory save. Compare the Store URL with any existing sloosh-brand.md first. If it names a different store, do not overwrite it.
+9. Without the memory tools, save the brand kit for this surface:
     - Claude Code or Cowork: before you write, compare the Store URL with any existing sloosh-brand.md. Write sloosh-brand.md at the project root. Suggest this one line for CLAUDE.md: "Brand kit: read sloosh-brand.md before Sloosh work."
-    - Claude app: give the file to the user. If you cannot make a file, give the brand kit as one Markdown block. Tell the user to save it as sloosh-brand.md.
-    - Claude app: if this chat is in a Project, tell the user to add the file to the Project's knowledge. If it is not, tell the user to make a Project or to paste the brand kit into later chats. If memory is on, offer to save the brand kit to memory.
-    - Never say the brand kit is saved when it is not.
-9. Update flow, when a brand kit exists:
+    - Claude app: give the file to the user. If you cannot make a file, give the brand kit as one Markdown block. Tell the user to save it as sloosh-brand.md. Tell them to add it to the Project's knowledge, or to paste it into later chats.
+    - Never say the brand kit is saved when it is not. If a save fails, tell the user and give them the kit as one Markdown block.
+10. Update flow, when a brand kit exists:
     - Read the brand kit. Compare it with the store. Look for new or removed products and a new logo. Ask the user what else changed.
     - Show the user the outdated sections. Change only those sections, after the user approves.
-    - Keep asset ids that still apply. Add a line under the Updated heading with the date and what changed. Then save as in step 8.
-    - On the Claude app, tell the user to remove the old sloosh-brand.md from the Project's knowledge and add the new one.
-10. Optional: offer one paid on-brand test image. It follows the `product-imagery` skill and has its own quote and approval. If another Sloosh for Shopify skill sent the user here, skip this step. Go back to that skill's next step after you save the brand kit.
-    - Use the brand kit's photo style and one reference asset. Call `list_models` with mode `image_gen`, then `quote_generation`. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
+    - Keep asset ids that still apply. Add a line under the Updated heading with the date and what changed.
+    - In the brand memory, change the saved doc, not the Project. Use the kit doc that `memory_search` found by its exact title. Read it with `memory_get_doc`. Save the new body with `memory_save_doc_version`, with expectedVersion set to the currentVersion you read. Find the do and don't rule with `memory_search`, with query set to the exact title "<Store> do and don't" and kinds [rule]. Use only a result whose title matches exactly. Change it the same way.
+    - If the search finds no do and don't rule, create it from the kit's Do and don't section as in step 8. Never create a second rule with the same title.
+    - If the save result says it waits for an admin's review, tell the user. Do not say the change is live.
+    - Without the memory tools, save as in step 9. On the Claude app, tell the user to remove the old sloosh-brand.md from the Project's knowledge and add the new one.
+11. Optional: offer one paid on-brand test image. It follows the `product-imagery` skill and has its own quote and approval. If another Sloosh for Shopify skill sent the user here, skip this step. Go back to that skill's next step after you save the brand kit.
+    - Use the brand kit's photo style and one reference asset. Call `list_models` with mode `image_gen`, then `quote_generation`. If you have the brief, pass its snapshotId as memorySnapshotId. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
     - Tell the user the credits. Compare them with the daily allowance left from `get_connection`, which is in millicredits. If they are more, give the settings link from `get_connection` and do not run.
     - Wait for the user to approve. Call `generate` with a stable idempotency key, for example `shp-brand-ocean-mug-test-4x5-v1`. Set confirmed=true only after the user approves this quote.
     - If `show_generation` is available, call `show_generation` once with the operation id. If not, check the result with `get_generation` when the user asks. If the user asks to see a result again, give its link or look at it with `view_asset`. Do not call `show_generation` again for the same operation. Judge the image with `view_asset` only after it has finished.

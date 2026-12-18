@@ -47,7 +47,7 @@ codex mcp login sloosh
 
 | Skill | What it makes | Cost |
 |---|---|---|
-| brand-kit-extract | A brand kit file, sloosh-brand.md, from your website, brand guide or logo: colours, fonts, voice, photo style and rules. | Free |
+| brand-kit-extract | A brand kit from your website, brand guide or logo: colours, fonts, voice, photo style and rules. It saves the kit to your workspace's brand memory. | Free |
 | brand-consistency-check | A keep, fix or drop scorecard for each finished image against the brand kit, with the skill that makes each fix. | Free |
 | logo-from-brief | Original logo concepts from a brand name and a short brief, then mono, lockup and icon-only versions of the pick. | Paid |
 | brand-board | Three to six brand board pages, such as palette, type, mood and logo lockup pages, or a one-page style tile. | Paid |
@@ -59,12 +59,14 @@ codex mcp login sloosh
 
 ## Where the brand kit lives
 
-The brand-kit-extract skill writes the brand kit as a sloosh-brand.md file. It uses the same format as the brand kit from the Shopify pack. For a Shopify store, use the brand kit skill in the Shopify pack. Claude shows you the draft kit and saves it only after you approve it.
+The brand-kit-extract skill saves the brand kit to your workspace's brand memory: the kit as a doc and its do and don't list as a rule. Later chats read it from there, with no Project. When a workspace admin runs it, the kit doc is marked read first, so every chat opens it. It uses the same format as the brand kit from the Shopify pack. For a Shopify store, use the brand kit skill in the Shopify pack. Claude shows you the draft kit and saves it only after you approve it.
+
+If the connection has no memory tools, the skill writes the brand kit as a sloosh-brand.md file:
 
 - In Claude Code, the skill writes sloosh-brand.md at the project root.
 - In the Claude app, the skill gives you the file. Add it to the Project's knowledge, or paste it into later chats.
 
-If you have a brand kit, such as a sloosh-brand.md file, Project knowledge or pasted text, every skill reads it first. The brand-consistency-check skill needs a brand kit. For the other skills, a brand kit is optional.
+Every skill reads your workspace's brand memory first: its brand kit and rules. If it is missing or empty, a sloosh-brand.md file, Project knowledge or pasted text works too. The brand-consistency-check skill needs a brand kit. For the other skills, a brand kit is optional.
 
 ## What the pack sends and reads
 

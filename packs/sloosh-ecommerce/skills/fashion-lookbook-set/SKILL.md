@@ -11,11 +11,12 @@ It does not make a PDF, join clips or post to a store.
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `run_space` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists (a sloosh-brand.md file, Project knowledge, memory or pasted text), read it. Use its photo style.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its photo style.
 - If the user gives a photo of a real model, ask them to confirm that the person agreed to AI-made fashion images and short clips of their face and body. Ask before any quote. Do not use a photo of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 - Ask the user to confirm they may use the garment photos and any location photos. If they cannot, stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
@@ -40,7 +41,7 @@ It does not make a PDF, join clips or post to a store.
 2. Call `get_space` on the best matches. Choose by the description, as `references/space-search.md` says. Offer one to three in plain words.
 3. If no Space fits the shot list, use the direct path. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 4. Call `get_space_input_schema`. Map the garment, model, backdrop and poses to its field ids.
-5. Plan one run per garment, at most 8 runs per round. Call `quote_space` for each. Tell the user each run's expected credits and maximum hold, and the round's total.
+5. Plan one run per garment, at most 8 runs per round. Call `quote_space` for each. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user each run's expected credits and maximum hold, and the round's total.
 6. Check the round's total hold against the allowance left, as the spending rules say. If it is too high, offer fewer garments, or a contact sheet first.
 7. Ask for one approval of this round. Wait for the user.
 8. Call `run_space` for each quote with its own stable idempotency key, for example `ecom-linen-shirt-studio-set-3x4-v1`. Set confirmed=true only after the user approves this quote.
@@ -55,7 +56,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 1. Call `list_models` with mode `image_gen`. Pick a model that takes at least three reference images and supports the ratio. Use it for the whole set. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user. Explore poses at a lower resolution first, if it offers one. Finish only approved shots at the highest.
 2. Write one prompt per shot with the structure and reference order in `references/shot-prompt.md`.
 3. Make the hero frame first, in its own round of one frame. With no model photo, describe the model in words in that prompt.
-4. Call `quote_generation` for each shot of the round, at most 8 per round. Pass the garment photo, the model photo and, from the second round on, the hero frame as reference assets, in the order in `references/shot-prompt.md`. Show each shot's credits and the round's total.
+4. Call `quote_generation` for each shot of the round, at most 8 per round. If you have the brief, pass its snapshotId as memorySnapshotId. Pass the garment photo, the model photo and, from the second round on, the hero frame as reference assets, in the order in `references/shot-prompt.md`. Show each shot's credits and the round's total.
 5. Check the round's total against the allowance left, as the spending rules say.
 6. Ask for one approval of this round. Wait for the user.
 7. Call `generate` for each quote with its own stable idempotency key, for example `ecom-linen-shirt-hero-3x4-v1`. Set confirmed=true only after the user approves this quote.

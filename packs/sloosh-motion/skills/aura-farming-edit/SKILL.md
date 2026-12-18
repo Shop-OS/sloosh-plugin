@@ -19,7 +19,8 @@ Paths in this skill are relative to this skill's folder. In commands, `<skill>` 
 
 Before you start:
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work. The placeholders still let you build and show the edit.

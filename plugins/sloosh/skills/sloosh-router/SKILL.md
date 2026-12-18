@@ -11,11 +11,12 @@ This skill costs nothing. Tell the user so in your first reply. It never asks fo
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection` tool), you can still choose a skill. Tell the user that every Sloosh skill that makes images or videos needs the core Sloosh plugin, installed and connected.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`.
+- If neither set of Sloosh tools is available, you can still choose a skill. Tell the user that every Sloosh skill that makes images or videos needs the core Sloosh plugin, installed and connected.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, tell the user that the paid skills will need the settings link it returns.
-- If a brand kit exists (a sloosh-brand.md file, the Project's knowledge, memory or brand kit text the user pasted), note it. The chosen skill reads it.
+- Note the brand memory from `get_connection`, or from `memory_preflight` with mode brief when `get_connection` has none and that tool is in your list, or else a sloosh-brand.md file or pasted brand text. The chosen skill reads it.
 - If you look at an asset the user names, call `get_asset` or `view_asset` with its kind and id. A Sloosh output has kind generated. A file the user uploaded or imported has kind workspace. If `get_asset` or `view_asset` returns asset not found, try once with the other kind. Do not tell the user an asset cannot be opened until you have tried both kinds.
 
 ## When to use it
@@ -36,7 +37,8 @@ If the user names a skill or asks for one clear output, go straight to that skil
 2. Check the core skills below first. Then read `references/pack-skills.md` for the pack skills.
 3. Pick the one skill whose job matches the output and the inputs the user has. Name a second skill only when the request clearly needs two different outputs. When the user is still exploring, offer a free planning skill first, such as ad-concepts (sloosh-ads) or creative-strategy (sloosh-strategy).
 4. Check that the chosen skill is installed. Look at the skills you can load. A pack skill shows with its pack name, such as sloosh-ads:ad-concepts.
-5. If the chosen skill is in a pack that is not installed, tell the user which pack has it and how to install it. Then offer the nearest core skill for now, and say in one line what the pack adds.
+    - If it is not installed but the `get_workflow` tool is available, call `get_workflow` with the skill's name, without the pack name, and follow the steps it returns. Install nothing. If it answers skill_needs_plugin, the skill runs commands on the user's computer: give the install steps it returns and go on to step 5.
+5. If the chosen skill is in a pack that is not installed and `get_workflow` cannot serve it, tell the user which pack has it and how to install it. Then offer the nearest core skill for now, and say in one line what the pack adds.
     - Claude Code: run /plugin install with the pack name and @sloosh, for example /plugin install sloosh-ads@sloosh. If the Shop-OS/sloosh-plugin marketplace is not added yet, run /plugin marketplace add Shop-OS/sloosh-plugin first.
     - Claude app: open Customize, then Plugins. Add the Shop-OS/sloosh-plugin marketplace if it is not there, then install the pack.
     - Codex: run codex plugin add with the pack name and @sloosh, for example codex plugin add sloosh-ads@sloosh.

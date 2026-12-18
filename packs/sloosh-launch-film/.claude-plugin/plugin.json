@@ -1,7 +1,7 @@
 {
     "name": "sloosh-launch-film",
     "displayName": "Sloosh launch films",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Direct and render a SaaS or product launch film with Remotion on your own computer, cut to your voiceover, with a match cut on every scene change. Sloosh makes the missing stills and clips, and the assistant asks for your approval before any paid work. Needs a coding agent that runs local commands.",
     "author": {
         "name": "ShopOS",

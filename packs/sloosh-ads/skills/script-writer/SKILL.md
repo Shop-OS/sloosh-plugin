@@ -7,12 +7,13 @@ description: Write a short-form video script for a product ad or social video fr
 
 Use this skill to write the script for one short video: a product ad, a creator-style video or a social clip. A brief goes in. A timed script comes out: a hook for the first 2 seconds, beats with on-screen text and voiceover lines, a call to action and three alternative hooks. The script ends with a hand-off block. The `ugc-storyboard` skill reads that block as the approved brief and script, so the user does not answer the same questions twice.
 
-This skill costs nothing. It writes text only. It calls no Sloosh tool, makes no images, clips or audio, and posts nothing. Paid work starts only when the user moves to making shots, in another skill with its own quote and approval.
+This skill costs nothing. It writes text only. It calls no paid Sloosh tool, makes no images, clips or audio, and posts nothing. Paid work starts only when the user moves to making shots, in another skill with its own quote and approval.
 
 ## Before you start
 
 - This skill does not need a Sloosh connection to write. The skill that makes the shots checks the connection and spending.
-- Look for a brand kit. Check for a sloosh-brand.md file at the project root. Check the Project's knowledge and memory. Check for brand kit text the user pasted. If several brand kits exist, ask which brand this is for.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file at the project root, the Project's knowledge or brand text the user pasted. If several brand kits exist, ask which brand this is for.
 - Read the kit sections Voice and tone, Do and don't, Channels and aspect ratios and Hero products. Follow every line in Do and don't that starts with "Script:". Never use a word from the kit's don't list.
 - If there is no brand kit and the voice is unknown, ask for three lines the brand has published. Match their voice.
 - Read `references/virality-checklist.md` and `references/post-style-rules.md`.
@@ -80,8 +81,9 @@ Claims used: "15% off your first set", from the user's offer
 
 - When the user changes a line, find the rule behind the change, such as "never say cheap" or "no questions in the hook". A one-off fact, such as a new price or a corrected size, is not a rule.
 - Ask once: "Should I save this as a script rule in your brand kit?" Save a rule only when the user says yes.
-- In a coding agent, add one line to the Do and don't section of sloosh-brand.md, starting with "Script:", such as "Script: never say cheap; say worth it." Change no other line. If the file has no Do and don't section, add one. If there is no sloosh-brand.md, ask before you create one that holds only a Do and don't section.
-- In a chat app, give the user the rule line to add to the Project's knowledge. If memory is on, offer to save it to memory.
+- If the connection lists the memory tools, save the rule to the brand memory with `memory_create_doc`: a short title, such as "Script: no cheap", and the rule line as the body, starting with "Script:". Later chats read it from the brand memory. If the save result says it waits for an admin's review, tell the user.
+- Without the memory tools, in a coding agent, add one line to the Do and don't section of sloosh-brand.md, starting with "Script:", such as "Script: never say cheap; say worth it." Change no other line. If the file has no Do and don't section, add one. If there is no sloosh-brand.md, ask before you create one that holds only a Do and don't section.
+- Without the memory tools, in a chat app, give the user the rule line to add to the Project's knowledge.
 - Apply the rule to the rest of this script and to every later script.
 
 ## Hand-off block
