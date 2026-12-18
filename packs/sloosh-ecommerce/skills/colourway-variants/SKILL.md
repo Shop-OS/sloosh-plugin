@@ -11,11 +11,12 @@ Generated colours are indicative, not colour-managed. A hex code on screen is no
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. When the user names a brand colour, use the brand kit's name and hex code for it.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. When the user names a brand colour, use the brand kit's name and hex code for it.
 - Ask the user to confirm they own the product photo or may edit it. Ask before any quote. If they cannot confirm, stop.
 - If the user gives a pattern or print image, ask the user to confirm they own it or may use it. Ask before any quote. If they cannot confirm, stop.
 - If the photo shows a person, such as a model who wears the garment, ask the user to confirm that the person agreed to an AI edit of their photo. Ask before any quote. Do not use a photo of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
@@ -34,7 +35,7 @@ Generated colours are indicative, not colour-managed. A hex code on screen is no
 ## Space path
 
 1. Call `get_space_input_schema` for the chosen Space. Map the source image and the colours to its field ids. Ask only for missing fields.
-2. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+2. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 3. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 4. Ask the user to approve this quote. Wait for the user.
 5. Call `run_space` with the quote and a stable idempotency key, for example `ecom-tote-colourways-4x5-v1`. Set confirmed=true only after the user approves this quote.
@@ -48,7 +49,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 
 1. Call `list_models` with mode `image_gen`. Pick a model that takes a reference image, changes little outside the named zone and supports the source ratio. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write one prompt per colour from the skeleton in `references/colour-prompts.md`.
-3. Call `quote_generation` once per colour with its prompt, the chosen model and the source ratio. Ask for one output. Pass the source as the first reference asset. Set enhancePrompt to false so the keep-list stays word for word.
+3. Call `quote_generation` once per colour with its prompt, the chosen model and the source ratio. If you have the brief, pass its snapshotId as memorySnapshotId. Ask for one output. Pass the source as the first reference asset. Set enhancePrompt to false so the keep-list stays word for word.
 4. List the colours with the credits of each quote and the total. The allowance left from `get_connection` is in millicredits. Divide it by 1000 and compare it with the total. If the total is more, give the user the settings link and do not run.
 5. Ask the user to approve this round. Wait for the user.
 6. Call `generate` for each colour with its own stable idempotency key, for example `ecom-tote-colour-navy-4x5-v1`. Set confirmed=true only after the user approves this quote.

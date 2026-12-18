@@ -9,11 +9,12 @@ Use this skill to make a split-screen before and after ad image. One panel shows
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists (a sloosh-brand.md file, Project knowledge, memory or pasted text), read it.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted.
 - Before you use any image, imported or reused, ask the user to confirm that they own it or have the right to use it in an ad. If a photo shows a person, also ask the user to confirm that the person agreed to its use in an ad. If the user declines or cannot confirm, stop. Do not quote anything.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
 
@@ -38,7 +39,7 @@ Use this skill to make a split-screen before and after ad image. One panel shows
 Space path:
 
 6. Call `get_space_input_schema`. Fill each field from the brief.
-7. Call `quote_space` with those inputs. If the Space takes one aspect ratio, quote it once for each ratio. Tell the user the expected credits and the maximum hold of each quote.
+7. Call `quote_space` with those inputs. If you have the brief, pass its snapshotId as memorySnapshotId. If the Space takes one aspect ratio, quote it once for each ratio. Tell the user the expected credits and the maximum hold of each quote.
 8. Add the maximum holds of all the quotes. The allowance from `get_connection` is in millicredits. Convert it to credits. If the total hold is more than the allowance left, give the settings link. Do not run. If not, ask for one approval for the set. Wait for the user.
 9. Call `run_space` for each quote with its own stable idempotency key, for example `ads-before-after-descaler-4x5-v1`. Set confirmed=true only after the user approves this quote.
 10. If `show_generation` is available, call `show_generation` once for each run, one run per call. If not, check the status with `get_space_run` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
@@ -48,7 +49,7 @@ Direct path:
 
 12. Call `list_models` with mode `image_gen`. Pick one model that takes reference images, renders short text and supports your aspect ratios. Do not choose a model from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 13. Write one prompt for each aspect ratio in the prompt shape below. Pass the product image as reference 1.
-14. Call `quote_generation` for each aspect ratio, with a generation count of up to 4. Show each item's credits and the round's total. Compare the total with the allowance left, in credits. If it is more, give the settings link. Do not run. If not, ask for one approval of this round. Wait for the user.
+14. Call `quote_generation` for each aspect ratio, with a generation count of up to 4. If you have the brief, pass its snapshotId as memorySnapshotId. Show each item's credits and the round's total. Compare the total with the allowance left, in credits. If it is more, give the settings link. Do not run. If not, ask for one approval of this round. Wait for the user.
 15. Call `generate` for each quote with its own stable idempotency key, for example `ads-before-after-descaler-9x16-v1`. Set confirmed=true only after the user approves this quote. After the last `generate`, if `show_generation` is available, call `show_generation` once with all the operation ids. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
 
 Both paths:

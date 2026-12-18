@@ -9,11 +9,12 @@ Use this skill to move a product or a person from an existing photo into a new s
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its settings, palette and light mood.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its settings, palette and light mood.
 - If any photo shows a person (the subject, a model reference, the scene photo or the light reference), ask the user to confirm that the person agreed to an AI-made edit. Ask before any quote. Do not use a photo of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 - If the subject photo, the scene photo or the light reference is not the user's own, ask the user to confirm they may use it. Ask before any quote. If they decline or cannot confirm, stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
@@ -29,7 +30,7 @@ Use this skill to move a product or a person from an existing photo into a new s
 ## Space path
 
 1. Call `get_space_input_schema` for the chosen Space. Map the subject, the scene and the light reference to its field ids. Ask only for missing fields.
-2. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+2. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 3. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 4. Ask the user to approve this quote. Wait for the user.
 5. Call `run_space` with the quote and a stable idempotency key, for example `image-candle-bathroom-4x5-v1`. Set confirmed=true only after the user approves this quote.
@@ -43,7 +44,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 
 1. Call `list_models` with mode `image_gen`. Pick a model that takes reference images and supports the ratio you need. Pick one that takes as many references as the route needs. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write one prompt from the template in `references/routes-and-prompts.md`. The subject is reference 1 in the quote. The scene photo or the light reference is the next one.
-3. Call `quote_generation` with the prompt, the chosen model, the ratio and the reference assets in order. Show the credits. Divide the allowance left by 1000 and compare it with the quote. Wait for the user to approve.
+3. Call `quote_generation` with the prompt, the chosen model, the ratio and the reference assets in order. If you have the brief, pass its snapshotId as memorySnapshotId. Show the credits. Divide the allowance left by 1000 and compare it with the quote. Wait for the user to approve.
 4. Call `generate` with a stable idempotency key, for example `image-candle-marble-4x5-v1`. Set confirmed=true only after the user approves this quote.
 5. If `show_generation` is available, call `show_generation` once with the operation id. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
 

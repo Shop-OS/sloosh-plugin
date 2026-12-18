@@ -9,11 +9,12 @@ Use this skill to place a logo, label art, a dieline or a finished design onto p
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its palette and photo rules. Do not ask again for what it says.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its palette and photo rules. Do not ask again for what it says.
 - Ask the user to confirm they own the logo and artwork or may use them. If they send a product photo, a material photo or a style reference from others, ask them to confirm they may use it too. An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote. If the user declines or cannot confirm, explain why and stop.
 - Do not use a photo of a child or of a public figure as a reference.
 
@@ -29,7 +30,7 @@ Use it when the artwork exists. If no logo exists, use the `logo-from-brief` ski
 4. For each family, call `list_spaces` with its search term from `references/item-families.md` and output type image.
 5. Choose by each Space's description from `list_spaces` or `get_space`. Offer one option per family in plain words. Let the user choose. If no Space fits a family, use the direct path below for those items. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 6. Call `get_space_input_schema` for each chosen Space. Map the artwork, the items, the colours and the exact text to its field ids. Ask only for missing fields.
-7. Call `quote_space` once for each Space run. List every quote together: each run's expected credits and maximum hold, and the total. One approval covers only the quotes in that list.
+7. Call `quote_space` once for each Space run. If you have the brief, pass its snapshotId as memorySnapshotId. List every quote together: each run's expected credits and maximum hold, and the total. One approval covers only the quotes in that list.
 8. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the total maximum hold with it. If the hold is more, give the user the settings link. Offer to run fewer families now and say which ones wait.
 9. Ask the user to approve these quotes. Wait for the user.
 10. Call `run_space` for each approved quote with its own stable idempotency key, for example `brand-larkspur-merch-set-1x1-v1`. Set confirmed=true only after the user approves this quote.
@@ -47,7 +48,7 @@ Use this when no Space fits an item, such as a neon sign or a van wrap, or to fi
 1. Call `list_models` with mode `image_gen`. Pick a model that takes reference images. For cards and labels, pick one whose description says it renders text well. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write one prompt per item from the template in `references/item-families.md`. Pass the artwork as reference 1. Write "exactly as reference 1, no redraw". Put every required word in double quotes.
 3. Draft at a lower resolution if the model offers one. Make the final at full resolution only after the user approves the draft.
-4. Call `quote_generation` for each item with the prompt, the chosen model and the ratio. Show the total credits. Compare them with the allowance left, in credits. Wait for the user to approve.
+4. Call `quote_generation` for each item with the prompt, the chosen model and the ratio. If you have the brief, pass its snapshotId as memorySnapshotId. Show the total credits. Compare them with the allowance left, in credits. Wait for the user to approve.
 5. Call `generate` with a stable idempotency key per item, for example `brand-larkspur-bottle-4x5-v1`. Set confirmed=true only after the user approves this quote.
 6. If `show_generation` is available, call `show_generation` once after the last `generate` with all their operation ids. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
 7. Look at each output with `view_asset` (kind generated). Check it against the quality bar before you ask the user to approve the draft.

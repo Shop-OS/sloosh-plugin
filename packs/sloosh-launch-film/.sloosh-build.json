@@ -1,7 +1,7 @@
 {
     "generatedFrom": "Shop-OS/shopos-backend-ts apps/spacelab-mcp/plugins",
     "files": {
-        "packs/sloosh-launch-film/.claude-plugin/plugin.json": "8756630bbc467013dfd9326b31b1fe4eb66237b20ba3ce84012de86cac19e201",
+        "packs/sloosh-launch-film/.claude-plugin/plugin.json": "e33982744a4d3ab0e1035b2db29996bd5a17703101b7e97be0e045472d71836f",
         "packs/sloosh-launch-film/.mcp.json": "b221ca3a6962dcd6a3dcd08b9073f78d6f04507a2fbadfaaefad0dedbabd761f",
         "packs/sloosh-launch-film/LICENSE": "c83345781c3f0bbfdbec98959117d197ea95712b141cc1f23f612fd62d7ed82f",
         "packs/sloosh-launch-film/README.md": "58533f13ca3a24b2ede304dec84f0617637e1e1a6ffd7d9a636491e6cb1bd61a",
@@ -27,7 +27,7 @@
         "packs/sloosh-launch-film/evals/trigger-launch-film/mocks/sloosh/show_generation.md": "a5c99db01fe87fb433032e2d1165fe5880556969d4c5c186710c54a725b759e4",
         "packs/sloosh-launch-film/evals/trigger-launch-film/mocks/sloosh/view_asset.md": "a192c5d7d873bf69844fee873f61a20ce56e4be63a69cf43c77f343490c77948",
         "packs/sloosh-launch-film/evals/trigger-launch-film/prompt.md": "e4b27d883c2ef97605e3af36066da74cc38cd49303ef62b8e6e04d94b03af53f",
-        "packs/sloosh-launch-film/skills/launch-film/SKILL.md": "393cbe9359bb247a3a8f9ecba8c810be0e3ec0fc3550526ff8e3d03fbf3d690d",
+        "packs/sloosh-launch-film/skills/launch-film/SKILL.md": "b03443a9c7d60377c923f9c0d564d783b5264207d613066c5c886e7c832e0385",
         "packs/sloosh-launch-film/skills/launch-film/assets/template/remotion.config.ts": "4b6559a7fa316089e739be29f615910b52ce829450d7cace2ca6eb0ea9172459",
         "packs/sloosh-launch-film/skills/launch-film/assets/template/src/Film.tsx": "285d537862eb3b8fbfd2dede87e19cac92fbf1e87e6dafcbef0f958c00295df8",
         "packs/sloosh-launch-film/skills/launch-film/assets/template/src/Root.tsx": "a4c936ea4c0843f5622f4c32f2d8d9630ec6494d320be13511d1cb1efd4d7e8d",

@@ -11,11 +11,12 @@ The images have no added text or logos. A pack keeps its own label exactly as in
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its photo style, surfaces and colours.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its photo style, surfaces and colours.
 - If the dish photo comes from a third party, such as a delivery app listing or a stock site, or it shows a person or hands, ask the user to confirm they may use it. Ask before any quote. Do not use a photo of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
 
@@ -38,7 +39,7 @@ The images have no added text or logos. A pack keeps its own label exactly as in
 1. Call `list_spaces` with a search such as food photography or food styling and output type image. Call `get_space` on the best matches. Choose the one whose description relights and restyles a real dish photo in the ratio you need. Describe it in plain words.
 2. If no Space fits, or the user wants a specific surface, props or a fixed menu look, use the direct path. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 3. Call `get_space_input_schema` for that Space. Map the dish photo, the style and the ratio to its field ids. Put the ingredient list in any description or prompt field. Ask only for missing fields.
-4. Call `quote_space`. Tell the user the expected credits and the maximum the run can hold. If the quote has a warning, tell the user what it says.
+4. Call `quote_space`. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold. If the quote has a warning, tell the user what it says.
 5. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 6. Ask the user to approve this quote. Wait for the user.
 7. Call `run_space` with the quote and a stable idempotency key, for example `ecom-biryani-studio-4x3-v1`. Set confirmed=true only after the user approves this quote.
@@ -54,7 +55,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 2. Write one prompt per dish and ratio. Use the skeleton in `references/food-prompt.md`. Name every component from the list. End with the guard line. For a drink, use the drink skeleton. For a pack, use the pack skeleton.
 3. For a menu set, keep the surface, the light, the angle and the guard line the same in every prompt. Change only the dish line. Quote one dish first and let the user approve the look. Then quote the rest of the set.
 4. If the user's style words are short, you can call `enhance_prompt`. Show the user the rewrite. Check that it adds no ingredient.
-5. Call `quote_generation` for each dish and ratio, with up to 3 outputs. Pass the dish photo as the reference asset. Set enhancePrompt to false so the ingredient list stays word for word. Show each quote with its credits and the total. Compare the total with the allowance left, in credits. For a later round, subtract the credits of earlier rounds and any Space hold first.
+5. Call `quote_generation` for each dish and ratio, with up to 3 outputs. If you have the brief, pass its snapshotId as memorySnapshotId. Pass the dish photo as the reference asset. Set enhancePrompt to false so the ingredient list stays word for word. Show each quote with its credits and the total. Compare the total with the allowance left, in credits. For a later round, subtract the credits of earlier rounds and any Space hold first.
 6. Ask for one approval of this round. Wait for the user.
 7. Call `generate` for each quote with its own stable idempotency key, for example `ecom-biryani-rustic-1x1-v1`. Set confirmed=true only after the user approves this quote.
 8. If `show_generation` is available, call `show_generation` once after the last `generate` with all the operation ids, up to 8. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply. If the user asks to see a result again, give its link or look at it with `view_asset`. Do not call `show_generation` again for the same operation.

@@ -75,7 +75,7 @@ codex mcp login sloosh
 
 ## Where the brand kit lives
 
-If you have a brand kit, such as a sloosh-brand.md file from the Shopify pack, Project knowledge or pasted text, every skill reads it first. Claude uses its colours, fonts and logo. A brand kit is optional.
+Every skill reads your workspace's brand memory first: its brand kit and rules. If it is missing or empty, a sloosh-brand.md file, Project knowledge or pasted text works too. Claude uses its colours, fonts and logo. A brand kit is optional.
 
 ## How a film is made
 

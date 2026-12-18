@@ -11,11 +11,12 @@ This skill does not post or upload anything to an ad platform.
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists (a sloosh-brand.md file, the Project's knowledge, memory or pasted text), read it. Use its colours, logo, voice and photo style.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its colours, logo, voice and photo style.
 - Ask the user to confirm that they own the product images and brand, or have the right to use them. If they decline, stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
 
@@ -41,7 +42,7 @@ This skill does not post or upload anything to an ad platform.
 
 5. Search `list_spaces` for a comparison, us vs them or feature table Space. Call `get_space` on the best matches. Choose by its description. Describe the match in plain words. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 6. Call `get_space_input_schema`. Fill the product image, rows, headline and ratio by the schema's fields. If the schema has no ratio field, tell the user which ratio the Space makes before you quote. If the schema has no field for the rows or the layout, use the direct path.
-7. Call `quote_space`. Tell the user the expected credits and the maximum the run can hold. If the quote has a warning, tell the user what it says.
+7. Call `quote_space`. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold. If the quote has a warning, tell the user what it says.
 8. Compare the maximum hold with the daily allowance left. The allowance from `get_connection` is in millicredits. Convert it to credits before you compare. If the hold is more, give the settings link and do not run.
 9. Ask for approval and wait for the user.
 10. Call `run_space` with the quote and a stable idempotency key, for example `ads-comparison-greens-4x5-v1`. Set confirmed=true only after the user approves this quote.
@@ -60,7 +61,7 @@ The `published-spaces` skill has the full Space flow.
 
     If the product in reference 1 has no label, write "the unlabelled product from reference 1" and add "Do not add a label or any text to the product."
 
-7. Plan at most 8 generations per round. Call `quote_generation` for each item, with the product image as a reference asset. Show each item with its credits and the round's total. Compare the total with the allowance left, in credits. If the total is more than the allowance left, give the settings link and do not run. Ask for one approval of the round. Wait for the user.
+7. Plan at most 8 generations per round. Call `quote_generation` for each item, with the product image as a reference asset. If you have the brief, pass its snapshotId as memorySnapshotId. Show each item with its credits and the round's total. Compare the total with the allowance left, in credits. If the total is more than the allowance left, give the settings link and do not run. Ask for one approval of the round. Wait for the user.
 8. Call `generate` for each quote with its own stable idempotency key, for example `ads-comparison-greens-1x1-v1`. Set confirmed=true only after the user approves this quote.
 9. After the last `generate` of a round, if `show_generation` is available, call `show_generation` once with up to 8 operation ids. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
 

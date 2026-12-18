@@ -11,11 +11,12 @@ Slide 1 is the feed thumbnail and must work alone. Every later slide uses the sa
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its colours, type feel, voice and channels.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its colours, type feel, voice and channels.
 - Ask the user to confirm they may use the product photos. Ask before any quote. If they cannot, stop.
 - If a slide uses a review, a photo of a person or a style reference, ask the user to confirm they may use it. A person must have agreed to appear in an AI-made post. Do not use a photo of a child or of a public figure. Ask before any quote. If the user declines or cannot confirm, explain why and stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
@@ -42,7 +43,7 @@ Both paths need the product photo in Sloosh.
 1. Call `list_spaces` with a search such as carousel and output type image.
 2. Choose by each Space's description from `list_spaces` or `get_space`. A Space fits only when its slides match the approved plan. If no Space fits, use the direct path. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 3. Call `get_space_input_schema`. Map the plan and the product photo to its field ids. Ask only for missing fields.
-4. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+4. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 5. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. If the maximum hold is more, give the user the settings link and do not run.
 6. Ask the user to approve this quote. Wait for the user.
 7. Call `run_space` with the quote and a stable idempotency key, for example `social-serum-carousel-4x5-v1`. Set confirmed=true only after the user approves this quote.
@@ -55,7 +56,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 ## Direct path
 
 1. Call `list_models` with mode `image_gen`. Pick one model that takes reference images, supports the ratio and renders short text well. Use it for every slide. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
-2. Round 1 is slide 1 alone, because it sets the template. Call `quote_generation` with the slide 1 prompt, the model, the ratio and the product photo as a reference asset. Show the credits. Compare them with the allowance left, in credits. Wait for the user to approve.
+2. Round 1 is slide 1 alone, because it sets the template. Call `quote_generation` with the slide 1 prompt, the model, the ratio and the product photo as a reference asset. If you have the brief, pass its snapshotId as memorySnapshotId. Show the credits. Compare them with the allowance left, in credits. Wait for the user to approve.
 3. Call `generate` with a stable idempotency key, for example `social-serum-s01-4x5-v1`. Set confirmed=true only after the user approves this quote.
 4. If `show_generation` is available, call `show_generation` once with the operation id. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
 5. When slide 1 settles, call `get_generation` and read the output's generationId.

@@ -9,11 +9,12 @@ Use this skill to extend, edit or restyle one existing clip with Sloosh. It does
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted text.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted.
 - If the clip did not come from Sloosh, ask the user to confirm they may edit it. Ask before any quote. If they decline or cannot confirm, stop.
 - If the clip shows a person, ask the user to confirm that the person agreed to an AI edit of the clip. Do not edit a clip of a child or of a public figure. A decline is a hard stop.
 - For a restyle from a reference still, ask the user to confirm they may use that still as a style reference. Ask before any quote. If they decline or cannot confirm, do not view or use the still. Ask the user to describe the look in words.
@@ -29,7 +30,7 @@ Use this skill to extend, edit or restyle one existing clip with Sloosh. It does
 ## Space path
 
 1. Call `get_space_input_schema` for the chosen Space. Map the clip and the change to its field ids.
-2. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+2. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 3. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. If the maximum hold is more than that, give the user the settings link and do not run.
 4. Ask the user to approve this quote. Wait for the user.
 5. Call `run_space` with the quote and a stable idempotency key, for example `video-serum-restyle-9x16-v1`. Set confirmed=true only after the user approves this quote.
@@ -44,7 +45,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 1. Call `list_models` with mode `video_extend` for an extend. Use mode `video_edit` for an edit or a restyle. Do not pick a model or a price from memory.
 2. Pick a model whose limits fit. Compare the clip length with its minVideoSeconds and maxVideoSeconds. Check its reference limit, its duration choices and its audio control. If no model takes the clip's length, ask for a shorter cut. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 3. Write the full prompt yourself from `references/edit-prompts.md`. The prompt enhancer does not take these modes. Quote with enhancePrompt false.
-4. Call `quote_generation` with the mode, the prompt, the chosen model and exactly one source video in uploadedAssets. For an extend, set the duration to the seconds to add. To keep the product exact, add the product photo as a reference when the model takes references. For a restyle with a reference still, add the still after the source video with role reference. Use its kind, id and URL from `get_asset`.
+4. Call `quote_generation` with the mode, the prompt, the chosen model and exactly one source video in uploadedAssets. If you have the brief, pass its snapshotId as memorySnapshotId. For an extend, set the duration to the seconds to add. To keep the product exact, add the product photo as a reference when the model takes references. For a restyle with a reference still, add the still after the source video with role reference. Use its kind, id and URL from `get_asset`.
 5. An extend adds a fixed number of seconds that the model sets. If the user's request is not one of them, tell the user the closest value before you quote. If the source clip has sound, ask whether the added part needs sound. Set audio to match.
 6. Show the credits and any warning. Compare the credits with the allowance left, in credits. Wait for the user to approve.
 7. Call `generate` with the quote and a stable idempotency key, for example `video-serum-extend-9x16-v1`. Set confirmed=true only after the user approves this quote.
