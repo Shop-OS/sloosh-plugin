@@ -9,11 +9,12 @@ Use this skill to plan on-brand Sloosh images for several products from a Shopif
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- Find the brand kit: a sloosh-brand.md file at the project root, a brand kit in the Project's knowledge or in memory, or brand kit text the user pasted. If there is none, run the brand-kit flow first (/sloosh-shopify:brand-kit).
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file at the project root, the Project's knowledge or brand text the user pasted. If there is none, run the brand-kit flow first (/sloosh-shopify:brand-kit).
 - If several kits exist, or the kit's Store URL is not the store the user names, ask which store this is for.
 - Before you import a store image, check the brand kit Store section. If it says rights confirmed yes, do not ask again.
 - If not, ask the user to confirm the store rights. They must own the store or have the right to use its product images and brand.
@@ -39,7 +40,7 @@ If another pack skill sent the user here, take its products, imported asset ids 
     - This step costs nothing. Ask the user to approve or change the table before you quote anything.
 5. Optional: search `list_spaces` for a published white-background or product studio Space. If one fits the packshots, offer it. If the user accepts, follow the `published-spaces` skill for those shots, with their own quote and approval. Keep Space runs out of the image rounds and show each run on its own. Use a shp- key for the run, for example `shp-catalog-acme-ocean-mug-packshot-space-v1`.
 6. Call `list_models` with mode `image_gen`. Pick a model that takes a reference image and supports every aspect ratio in the table. Use one model for the whole shoot, so the images match. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
-7. Split the table into rounds of at most 8 quotes. Each quote is one product, one shot type and one aspect ratio, with up to 4 images. Call `quote_generation` for each item of the first round, with the product's imported image as a reference asset.
+7. Split the table into rounds of at most 8 quotes. Each quote is one product, one shot type and one aspect ratio, with up to 4 images. Call `quote_generation` for each item of the first round, with the product's imported image as a reference asset. If you have the brief, pass its snapshotId as memorySnapshotId.
 8. Show the user a list of each item with its credits and the round's total. Compare the total with the daily allowance left from `get_connection`. That value is in millicredits, so divide it by 1000 first. If the total is more than the allowance left, give the settings link and do not run the round. Otherwise ask for one approval of this round, and wait for the user.
 9. Call `generate` for each quote with its own stable idempotency key. Build each key from the store, product, shot and aspect ratio, for example `shp-catalog-acme-ocean-mug-lifestyle-4x5-v1`. Set confirmed=true only after the user approves this quote. The user's approval of the round covers each quote in that round.
 10. After the last `generate` of a round, if `show_generation` is available, call `show_generation` once with all the operation ids of the round, up to 8. If not, check the results with `get_generation` when the user asks. If the user asks to see a result again, give its link or look at it with `view_asset`. Do not call `show_generation` again for the same operation.
@@ -47,8 +48,11 @@ If another pack skill sent the user here, take its products, imported asset ids 
 12. When the shoot is done, offer to update the brand kit. Call `get_asset` for each image you record and use the returned asset id.
     - Add the imported product image ids to Hero products only for products already listed there. Add a new product to Hero products only if the user asks.
     - Add the best new images to Sloosh assets, with a one-line note each (product handle, shot, aspect ratio).
-    - In Claude Code or Cowork, edit sloosh-brand.md and add a line under Updated.
-    - In the Claude app, give the user the updated file. Tell them to replace the file in the Project's knowledge, or to save it to memory if memory is on.
+    - If the kit is in the brand memory, change the saved kit doc, not the Project. Find it with `memory_search`, with query set to the exact title "<Store> brand kit" and kinds [doc]. Use only a result whose title matches exactly. Read it with `memory_get_doc` and save the new body with `memory_save_doc_version`, with expectedVersion set to the currentVersion you read. Add a line under Updated.
+    - If the search finds no kit doc, do not create one. Offer the brand-kit flow (/sloosh-shopify:brand-kit) instead.
+    - If the save result says it waits for an admin's review, tell the user. Do not say the change is live.
+    - Without the brand memory, in Claude Code or Cowork, edit sloosh-brand.md and add a line under Updated.
+    - Without the brand memory, in the Claude app, give the user the updated file. Tell them to replace the file in the Project's knowledge.
     - Do not say the kit is saved unless you saved it.
 13. Tell the user to download the images from Sloosh and add them to their products in Shopify admin. If no skill sent the user here, offer launch ads (/sloosh-shopify:launch-ads) or product page videos (/sloosh-shopify:pdp-video) next.
 

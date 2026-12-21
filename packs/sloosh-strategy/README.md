@@ -55,7 +55,7 @@ The campaign orchestrator itself costs nothing. The producing skills that it sen
 
 ## Where the brand kit lives
 
-If you have a brand kit, such as a sloosh-brand.md file from the Shopify pack, Project knowledge or pasted text, every skill reads it first. A brand kit is optional.
+Every skill reads your workspace's brand memory first: its brand kit and rules. If it is missing or empty, a sloosh-brand.md file, Project knowledge or pasted text works too. A brand kit is optional.
 
 ## What the pack sends and reads
 

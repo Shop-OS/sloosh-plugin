@@ -11,11 +11,12 @@ The film has three rounds: a free storyboard, keyframes, then shots. The user jo
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists (a sloosh-brand.md file, Project knowledge, memory or pasted text), read it. Use its palette and mood.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its palette and mood.
 - Before any quote, ask the user to confirm they may use the product photos and any mood references, such as film stills or another ad. If the user declines or cannot confirm, stop.
 - For a photo of a real person, ask the user to confirm the person agreed to appear in an AI-made film. Do not use a child or a public figure. A decline stops the skill.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
@@ -34,7 +35,7 @@ The film has three rounds: a free storyboard, keyframes, then shots. The user jo
 1. Call `list_spaces` with a search term such as cinematic, storyboard or ad sequence. Use output type image for keyframes. Use output type video for a full sequence.
 2. Choose by the description from `get_space`. Offer one to three options. Let the user choose. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. If none fits, use the direct rounds. Tell the user in one line why no Space fits.
 3. Call `get_space_input_schema`. Map the storyboard and photos to its field ids.
-4. Call `quote_space`. Tell the user the expected credits and the maximum the run can hold.
+4. Call `quote_space`. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 5. The allowance left from `get_connection` is in millicredits: divide it by 1000. If the maximum hold is more, give the user the settings link and do not run.
 6. Ask the user to approve this quote. Wait for the user.
 7. Call `run_space` with the quote and a stable idempotency key, for example `video-perfume-sequence-16x9-v1`. Set confirmed=true only after the user approves this quote.
@@ -48,7 +49,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 
 1. Call `list_models` with mode `image_gen`. Pick a model whose reference limit fits all the references, at the film's ratio. Do not pick a model or a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write one prompt per shot with the continuity block. Pass the same references on every keyframe. For a short prompt, call `enhance_prompt` and show the user the rewrite. Put the continuity block back word for word.
-3. Call `quote_generation` for each keyframe with enhancePrompt false, so the continuity block stays word for word. Show each item's credits and the round's total.
+3. Call `quote_generation` for each keyframe with enhancePrompt false, so the continuity block stays word for word. If you have the brief, pass its snapshotId as memorySnapshotId. Show each item's credits and the round's total.
 4. Compare the total with the allowance left, in credits. Ask for one approval of this round. Wait for the user.
 5. Call `generate` for each quote with its own key, for example `video-perfume-kf3-16x9-v1`. Set confirmed=true only after the user approves this quote.
 6. If `show_generation` is available, call `show_generation` once after the last `generate` with all the keyframe operation ids. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
@@ -59,7 +60,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 1. For a direct keyframe, call `get_asset` with kind generated and its generation id. For an imported Space keyframe, use the asset `import_asset` returned.
 2. Call `list_models` with mode `video_gen`. Pick a model whose limits fit each shot: frames, duration, references and audio. Compare prices as round 1 step 1 says.
 3. Use the keyframe as the start frame. Pass the product photo as a reference only if the model takes references with frames. Write a motion-only prompt, as `references/shot-grammar.md` shows.
-4. Call `quote_generation` for each shot at the same ratio, with enhancePrompt false. Show each item's credits and the round's total.
+4. Call `quote_generation` for each shot at the same ratio, with enhancePrompt false. If you have the brief, pass its snapshotId as memorySnapshotId. Show each item's credits and the round's total.
 5. Subtract round 1's charges from the allowance left. Compare the total with it, in credits. Ask for one approval of this round. Wait for the user.
 6. Call `generate` for each quote with its own key, for example `video-perfume-shot3-16x9-v1`. Set confirmed=true only after the user approves this quote.
 7. If `show_generation` is available, call `show_generation` once after the last `generate` with all the shot operation ids. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply. If the user asks to see a result again, give its link or look at it with `view_asset`. Do not call `show_generation` again for the same operation.

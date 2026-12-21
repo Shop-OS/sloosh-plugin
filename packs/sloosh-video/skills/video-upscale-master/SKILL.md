@@ -11,11 +11,12 @@ One run upscales one clip. The length, framing, frame rate and timing stay the s
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `run_space` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its file naming and delivery rules.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its file naming and delivery rules.
 - If the clip is not the user's own work or a Sloosh output, ask the user to confirm they may use and change it. Ask before any quote. If they decline or cannot confirm, stop.
 - If a real person is in the clip, ask the user to confirm the person agreed to an AI-enhanced video of them. Ask before any quote. Do not use a clip of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
@@ -34,7 +35,7 @@ To change what the clip shows, extend it or restyle it, follow the `video-extend
 4. Call `get_space` on the best matches. Choose by each Space's description: one that upscales one video and keeps its content. Offer one to three options in plain words. Let the user choose. Do not rule out a Space from its `list_spaces` entry alone.
 5. If no video Space fits, tell the user that Sloosh has no video upscale Space for this workspace yet. Then stop. This skill has no direct path. If the user wants a sharper still from the clip, such as a cover frame, mention the upscale and finish skill of the Sloosh image pack if it is installed.
 6. Call `get_space_input_schema` for the chosen Space. Map the clip and the target to its field ids. Use only the factors and sizes its options list. If the target is above the largest size the form allows, tell the user and choose the largest one that fits. If the clip is longer than the Space allows, ask the user for a shorter cut.
-7. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+7. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 8. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run. Offer a smaller factor or a shorter cut.
 9. Ask the user to approve this quote. Wait for the user.
 10. Call `run_space` with the quote and a stable idempotency key, for example `video-serum-hero-16x9-up2x-v1`. Set confirmed=true only after the user approves this quote.

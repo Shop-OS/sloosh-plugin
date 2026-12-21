@@ -50,7 +50,7 @@ codex mcp login sloosh
 | Skill | What it makes | Cost |
 |---|---|---|
 | start | The place to begin. It checks your connections, finds or makes your brand kit and audits your store's images. The audit scores your homepage, a collection and product pages, and gives a fix list that names the skill for each fix. Then it offers catalog images, launch ads, product page videos or a full launch set of all three. The audit is free. | Paid |
-| brand-kit | A brand kit file, sloosh-brand.md, with your voice, colours, type, logo, photo style and hero products. An on-brand test image is optional and paid. | Free |
+| brand-kit | A brand kit with your voice, colours, type, logo, photo style and hero products, saved to your workspace's brand memory. An on-brand test image is optional and paid. | Free |
 | catalog-shoot | Catalog and lifestyle images for several products, in the aspect ratios your channels use. | Paid |
 | pdp-video | Short product page videos, made from a start frame for each product. | Paid |
 | launch-ads | Ad images and ad copy for a launch, sized for each channel. The pack does not post the ads. | Paid |
@@ -59,10 +59,12 @@ Every skill runs in Claude Code, Cowork and the Claude app.
 
 ## Where the brand kit lives
 
-The brand kit is one file named sloosh-brand.md. Every skill reads the brand kit first. If no brand kit is found, the skill runs the brand-kit flow.
+Every skill reads your workspace's brand memory first: its brand kit and rules. If it is missing or empty, a sloosh-brand.md file, Project knowledge or pasted text works too. If no brand kit is found, the skill runs the brand-kit flow.
+
+The brand-kit skill saves the kit to your workspace's brand memory: the kit as a doc and its do and don't list as a rule. Later chats read it from there, with no Project. When a workspace admin runs it, the kit doc is marked read first, so every chat opens it. If the connection has no memory tools, the kit is one file named sloosh-brand.md:
 
 - Claude Code and Cowork: Claude writes sloosh-brand.md at the root of the project folder. Claude suggests a one-line pointer to it in CLAUDE.md, so later sessions find it.
-- Claude app: Claude gives you the file. Add it to the Project's knowledge, or save it to memory if memory is on. Claude does not say the brand kit is saved until you add it.
+- Claude app: Claude gives you the file. Add it to the Project's knowledge. Claude does not say the brand kit is saved until you add it.
 
 You can also paste the text of a brand kit into a conversation. To change the brand kit, ask Claude to update it. The Updated section records the date and the change.
 

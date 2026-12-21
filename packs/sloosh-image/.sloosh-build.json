@@ -1,10 +1,10 @@
 {
     "generatedFrom": "Shop-OS/shopos-backend-ts apps/spacelab-mcp/plugins",
     "files": {
-        "packs/sloosh-image/.claude-plugin/plugin.json": "a75391f3782c00e49334c2e20e77cb20286f8d909a4002e51eaefd9f394acc85",
+        "packs/sloosh-image/.claude-plugin/plugin.json": "e6232ce34416f33ac6e446984ccb03f49bd1174b8ce1fc43e28c31ec344b7855",
         "packs/sloosh-image/.mcp.json": "b221ca3a6962dcd6a3dcd08b9073f78d6f04507a2fbadfaaefad0dedbabd761f",
         "packs/sloosh-image/LICENSE": "c83345781c3f0bbfdbec98959117d197ea95712b141cc1f23f612fd62d7ed82f",
-        "packs/sloosh-image/README.md": "20f67d47f4341d9c7690c3377f881275a5546adfed2495be998cf449e04b5c16",
+        "packs/sloosh-image/README.md": "876e40aa249f6f14fd77ba893e58c445913a61f3bba10126b7a1dc8d01b19ba3",
         "packs/sloosh-image/assets/sloosh.png": "04015771db60ecee2a255396226c6a7a30c62c1d28f90a0d13604a0d60b2ee92",
         "packs/sloosh-image/evals/no-trigger-product-video/case.yaml": "3d200330893d2f3f57e26ba924f849117f1cc74a255b65858195500297e87ad8",
         "packs/sloosh-image/evals/no-trigger-product-video/graders/no-image-flow.md": "01219b0daf520bbc5dcd1072bf645e1d298b64cbab804b52992666441306ae2f",
@@ -128,16 +128,16 @@
         "packs/sloosh-image/evals/trigger-upscale-and-finish/mocks/sloosh/show_generation.md": "a5c99db01fe87fb433032e2d1165fe5880556969d4c5c186710c54a725b759e4",
         "packs/sloosh-image/evals/trigger-upscale-and-finish/mocks/sloosh/view_asset.md": "ef455e2af1c4c184d370c2f0024ce89579d7c92b3c68ae45fca9d79570640876",
         "packs/sloosh-image/evals/trigger-upscale-and-finish/prompt.md": "5d4962747fc4a0276cac73e7fb0e019fd80b671121778b1a3667ce420ed48de9",
-        "packs/sloosh-image/skills/background-swap-relight/SKILL.md": "fe2850bc8e4bca866bf247466a98c3e545239ca516a7f08451d7154f8fa7ec46",
+        "packs/sloosh-image/skills/background-swap-relight/SKILL.md": "8a2fbfd5b26bf47ef3d0cb81580e365627ac07b9a6e15b5b8f31a9e4afe426f1",
         "packs/sloosh-image/skills/background-swap-relight/references/routes-and-prompts.md": "758434532c3281fb1460c11edf9cf724ca7e391f2cb7a70e2f9ea07b553b1bd4",
-        "packs/sloosh-image/skills/image-edit-retouch/SKILL.md": "b1f606b36203e586666acbf2a26c82f13e6342005046c9fd1a7ec48898f5e2da",
+        "packs/sloosh-image/skills/image-edit-retouch/SKILL.md": "90f76a799c99e068a8078072833c0ce3c77ad9827a62f580a4b4970a5fa46336",
         "packs/sloosh-image/skills/image-edit-retouch/references/edit-prompts.md": "49251e17a1bb4755ebd6eb81c8297f47e0986151c99db16aab272ba7a20d2a4c",
-        "packs/sloosh-image/skills/reframe-outpaint/SKILL.md": "c6fcab9eeef7355a64f65d0b7ee11590a71ff27573996e11cf8ea569524b9b09",
+        "packs/sloosh-image/skills/reframe-outpaint/SKILL.md": "3f3649fb4303f41c638450091e9686ea743d9badd3d6eca0b6efcfae1aa151cf",
         "packs/sloosh-image/skills/reframe-outpaint/references/placements.md": "ecdb25fdc30196e17e513f1e17f340aaf9dbb7d5974761f3e3e0928210731dd6",
         "packs/sloosh-image/skills/reframe-outpaint/references/prompt-patterns.md": "2868478407988459f6c4e0f38c77b2d2c4f65fe7671e63c90cee3f32038a92c2",
-        "packs/sloosh-image/skills/style-reference-transfer/SKILL.md": "e420555c0b39ce7e3b74923519b4e7ea270afba45cadeb94048ea04b2162a939",
+        "packs/sloosh-image/skills/style-reference-transfer/SKILL.md": "812c4f901952ca631037c300de961f647f6256de4a62cd253a62fb0288b1e04b",
         "packs/sloosh-image/skills/style-reference-transfer/references/look-craft.md": "dd45a4fe898bae07f6f5bd887c79a416bf4b0196d45b00f92ed6e3cba23ea2a1",
-        "packs/sloosh-image/skills/upscale-and-finish/SKILL.md": "8747d7e770adad5254ef8bca2d1a51663f2ee03e390e47a22f4f3c9e56b8c117",
+        "packs/sloosh-image/skills/upscale-and-finish/SKILL.md": "f567a26255d4a08132643bb59c32a9e53958cd5ed7cc12c6a4977a864251408e",
         "packs/sloosh-image/skills/upscale-and-finish/references/finish-targets.md": "2aebe3411d4dbc36bcf0e6de27bfa61fcbdb264101d40163f15a8df2fe04bb35"
     }
 }

@@ -11,11 +11,12 @@ The result is a visualisation, not a measured plan. Tell the user this with the 
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its style words for a restyle.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its style words for a restyle.
 - Ask the user to confirm they may use the product photo and the room photo. A room photo from a customer or a third party needs that person's agreement. Ask before any quote. If the user declines or cannot confirm, explain why and stop.
 - If the room photo shows a person, ask the user to confirm that the person agreed to an AI edit of the photo, or offer to use a photo without people. Ask before any quote. Do not use a photo of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 - A customer's room photo is personal content. Use it only for this request. Do not reuse it for other work or suggest it as a sample.
@@ -33,7 +34,7 @@ The result is a visualisation, not a measured plan. Tell the user this with the 
 ## Space path
 
 1. Call `get_space_input_schema` for the chosen Space. Map the room photo, the product photo, the placement and any style words to its field ids. Ask only for missing fields.
-2. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+2. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 3. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 4. Ask the user to approve this quote. Wait for the user.
 5. Call `run_space` with the quote and a stable idempotency key, for example `ecom-sofa-livingroom-4x3-v1`. Set confirmed=true only after the user approves this quote.
@@ -47,7 +48,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 
 1. Call `list_models` with mode `image_gen`. Pick a model that takes two or more reference images, keeps a reference scene and supports the ratio. For a described room, one reference image is enough. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write the prompt from `references/room-prompts.md`. With a room photo, use the placement or restyle skeleton. Give the room as reference 1 and the product as reference 2. If the user has no room photo, use the described room skeleton. Give two scale cues: the size in cm and a reference object in the room. Base each cue on a size the user gave. If the user gave no size for the reference object or a hanging height, do not state a ratio or a height for it.
-3. Call `quote_generation` with the prompt, the chosen model and the ratio. Ask for two outputs. With a room photo, use the room's ratio and pass the room first and the product second as reference assets. For a described room, use the ratio the user chose and pass the product as the only reference asset. Set enhancePrompt to false so the scale and keep words stay word for word.
+3. Call `quote_generation` with the prompt, the chosen model and the ratio. If you have the brief, pass its snapshotId as memorySnapshotId. Ask for two outputs. With a room photo, use the room's ratio and pass the room first and the product second as reference assets. For a described room, use the ratio the user chose and pass the product as the only reference asset. Set enhancePrompt to false so the scale and keep words stay word for word.
 4. Show the credits. The allowance left from `get_connection` is in millicredits. Divide it by 1000 and compare it with the quote. If the quote is more, give the user the settings link and do not run.
 5. Ask the user to approve this quote. Wait for the user.
 6. Call `generate` with a stable idempotency key, for example `ecom-floorlamp-reading-corner-3x4-v1`. Set confirmed=true only after the user approves this quote.

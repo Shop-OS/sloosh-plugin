@@ -11,11 +11,12 @@ One pass makes one change. For two changes, do two passes, each on the latest ou
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its colours and label text as the target for colour and text fixes.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its colours and label text as the target for colour and text fixes.
 - Ask the user to confirm they own the image and any extra reference, such as a logo, or may use them. Ask before any quote. If they cannot confirm, stop.
 - If the image shows a person, ask the user to confirm that the person agreed to an AI edit of their photo. Ask before any quote. Do not edit a photo of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
@@ -31,7 +32,7 @@ One pass makes one change. For two changes, do two passes, each on the latest ou
 ## Space path
 
 1. Call `get_space_input_schema` for the chosen Space. Map the source image and the change to its field ids. Ask only for missing fields.
-2. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+2. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 3. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 4. Ask the user to approve this quote. Wait for the user.
 5. Call `run_space` with the quote and a stable idempotency key, for example `image-serum-cutout-1x1-v1`. Set confirmed=true only after the user approves this quote.
@@ -46,7 +47,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 
 1. Call `list_models` with mode `image_gen`. Pick a model that takes a reference image and supports the source ratio. If you will pass an extra reference, pick a model whose maxReferenceImages is at least 2, or has no cap. For text fixes, prefer a model whose description says it renders text well. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write the edit prompt from `references/edit-prompts.md`. Name the one change, then the keep-list, then "Do not add objects or text."
-3. Call `quote_generation` with the prompt, the chosen model and the source ratio. Pass the source as the first reference asset. Pass an extra reference, such as a logo, as the second. Set enhancePrompt to false so the keep-list stays word for word.
+3. Call `quote_generation` with the prompt, the chosen model and the source ratio. If you have the brief, pass its snapshotId as memorySnapshotId. Pass the source as the first reference asset. Pass an extra reference, such as a logo, as the second. Set enhancePrompt to false so the keep-list stays word for word.
 4. Show the credits. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the quote's credits with it. If the quote is more, give the user the settings link and do not generate. Ask the user to approve this quote. Wait for the user.
 5. Call `generate` with a stable idempotency key, for example `image-serum-label-fix-4x5-v1`. Set confirmed=true only after the user approves this quote.
 6. If `show_generation` is available, call `show_generation` once with the operation id. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply. Then use the output's generation id with kind generated for `view_asset`.

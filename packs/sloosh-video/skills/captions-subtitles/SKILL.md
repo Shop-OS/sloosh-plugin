@@ -11,11 +11,12 @@ One run captions one clip. This skill does not change the speech, add music, cut
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `run_space` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its fonts, colours and the spelling of brand and product names.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its fonts, colours and the spelling of brand and product names.
 - If a person speaks or appears in the clip, ask the user to confirm they may use the clip and that the person agreed to its use in this content. Ask before any quote. For a translated track, the person must agree to subtitles in that language. Do not caption a clip of a child or of a public figure for an ad. If the user declines or cannot confirm, explain why and stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
 
@@ -27,7 +28,7 @@ One run captions one clip. This skill does not change the speech, add music, cut
 4. Call `get_space` on the best matches. Choose by each Space's description: burned-in captions, styled subtitles, word highlights or a translated subtitle track. Offer one to three options in plain words. Let the user choose. Do not rule out a Space from its `list_spaces` entry alone.
 5. If no Space fits, tell the user that Sloosh has no captions Space for this workspace yet. Then stop. This skill has no direct path. Do not call `quote_generation` or `generate` to make captions. A video model redraws the frames and cannot burn exact words.
 6. Call `get_space_input_schema` for the chosen Space. Map the clip and the brief to its field ids. Use only the languages, styles and positions its options list. If the spoken language is not offered, tell the user and ask which offered language to use.
-7. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+7. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 8. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 9. Ask the user to approve this quote. Wait for the user.
 10. Call `run_space` with the quote and a stable idempotency key, for example `video-serum-testimonial-9x16-v1`. Set confirmed=true only after the user approves this quote.

@@ -11,11 +11,12 @@ This skill makes images and a labelled list. It does not upload anything to a ma
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its colours and photo style for the secondary images.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its colours and photo style for the secondary images.
 - Ask the user to confirm they own the product photos or have the right to use them. Ask before any quote. If they cannot confirm, explain why and stop.
 - If the user gives a photo of a real person, ask them to confirm that the person agreed to appear in AI-made images. Do not use a photo of a child or of a public figure. If the user declines, explain why and stop.
 - If the user gives a third-party image or a competitor listing as a style reference, ask them to confirm they may use it. Never copy its text, logo or layout. If they decline, stop.
@@ -38,7 +39,7 @@ This skill makes images and a labelled list. It does not upload anything to a ma
 1. Call `list_spaces` with the search term listing and output type image. Look for a Space that makes a listing set or a white-background product set from one product photo.
 2. Choose by each Space's description from `get_space`. Offer one to three options in plain words. If none fits, use the direct path. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 3. Call `get_space_input_schema` for the chosen Space. Map the product photo and the facts to its field ids. Ask only for missing fields.
-4. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+4. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 5. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. If the maximum hold is more than the allowance left, give the user the settings link and do not run.
 6. Ask the user to approve this quote. Wait for the user.
 7. Call `run_space` with the quote and a stable idempotency key, for example `ecom-serum-listing-set-1x1-v1`. Set confirmed=true only after the user approves this quote.
@@ -52,7 +53,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 
 1. Call `list_models` with mode `image_gen`. Pick a model that takes a reference image, supports 1:1 and gives the largest output size. For callouts, pick one whose description says it renders short text well. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write one prompt for each slot from `references/image-slots.md`. Pass the product photo as a reference asset in each quote. For the box image, also pass the photos of the items in the box. Check the model's reference image limit in `list_models`. If the box items exceed it, describe the extra items in words.
-3. Call `quote_generation` for each slot, at 1:1. Plan at most 8 generations per round.
+3. Call `quote_generation` for each slot, at 1:1. If you have the brief, pass its snapshotId as memorySnapshotId. Plan at most 8 generations per round.
 4. Show the user each slot with its credits and the round's total.
 5. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Subtract the hold of any Space run and the credits of earlier rounds in this conversation. If the total is more than the rest, give the settings link and do not run.
 6. If the total fits, ask for one approval of this round. Wait for the user.
