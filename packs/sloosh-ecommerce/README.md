@@ -1,17 +1,17 @@
 # Sloosh ecommerce
 
-![Sloosh](assets/sloosh.png)
+![One photo in. A full listing out.](assets/banner.png)
 
-Sloosh ecommerce makes the images that marketplaces and online stores need. It adds ten skills to the core Sloosh plugin. Four skills make marketplace images: listing sets, white-background main images, multi-angle views and colourways. Three skills make apparel images: ghost mannequin shots, virtual try-on and lookbook sets. Three skills make store and category images: food photos, products in a room and collection banners. They use a published Sloosh Space when one fits, and make the images directly when none does. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
+Sloosh ecommerce makes the images that marketplaces and online stores need. It adds ten skills to the core Sloosh plugin. Four skills make marketplace images: listing sets, white-background main images, multi-angle views and colourways. Three skills make apparel images: ghost mannequin shots, virtual try-on and lookbook sets. Three skills make store and category images: food photos, products in a room and collection banners. They use a published Sloosh Space when one fits, and make the images directly when none does. Your agent shows you the quoted credits for each round of work and asks for your approval before it spends.
 
-The pack never uploads to a marketplace, a store or a delivery app. Marketplace rules change often. Claude tells you which rules it applies, and you check the marketplace's current image spec before you upload. For one packshot or one lifestyle shot, use the core plugin's product imagery skill.
+The pack never uploads to a marketplace, a store or a delivery app. Marketplace rules change often. Your agent tells you which rules it applies, and you check the marketplace's current image spec before you upload. For one packshot or one lifestyle shot, use the core plugin's product imagery skill.
 
 ## What you need
 
 - The core Sloosh plugin, installed and connected to your Sloosh workspace. This pack uses the Sloosh tools from the core plugin.
 - A Sloosh workspace with spending enabled. You set the daily allowance in Sloosh settings.
-- The right to use every product, room, pose and reference photo that you give Claude. Claude asks you to confirm this before it quotes any work that uses them.
-- The agreement of each real person in a photo that you give Claude. Claude does not use a photo of a child or of a public figure.
+- The right to use every product, room, pose and reference photo that you give your agent. Your agent asks you to confirm this before it quotes any work that uses them.
+- The agreement of each real person in a photo that you give your agent. Your agent does not use a photo of a child or of a public figure.
 
 ## Install in Claude Code
 
@@ -43,6 +43,14 @@ codex plugin add sloosh-ecommerce@sloosh
 codex mcp login sloosh
 ```
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill amazon-listing-pack collection-banner colourway-variants fashion-lookbook-set food-photo-studio ghost-mannequin product-in-room product-multi-angle virtual-try-on white-background-compliance -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What it makes | Cost |
@@ -64,15 +72,15 @@ Every skill reads your workspace's brand memory first: its brand kit and rules. 
 
 ## What the pack sends and reads
 
-The pack runs no code on its own. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
+The pack runs no code on its own. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
 
-The pack reads only what you give it: product photos, room photos, person and pose photos, product facts and dish ingredients that you paste or upload. It does not read your store, your marketplace account or your sales data. It does not upload to a marketplace, a store or a delivery app. The images have no added text, so a store's own headline or a marketplace's rules stay in your control. Claude uses a customer's own photo only for the request that customer made, and never reuses it for other work.
+The pack reads only what you give it: product photos, room photos, person and pose photos, product facts and dish ingredients that you paste or upload. It does not read your store, your marketplace account or your sales data. It does not upload to a marketplace, a store or a delivery app. The images have no added text, so a store's own headline or a marketplace's rules stay in your control. Your agent uses a customer's own photo only for the request that customer made, and never reuses it for other work.
 
-Claude uses only the facts you give and the label on the product. It does not invent a feature, a size, a claim or a review. Generated colours are a guide, not a colour-matched sample. A room scene is a visual guide, not a measured plan. A view that your photo does not show, such as the back of a product, is inferred, and Claude tells you so.
+Your agent uses only the facts you give and the label on the product. It does not invent a feature, a size, a claim or a review. Generated colours are a guide, not a colour-matched sample. A room scene is a visual guide, not a measured plan. A view that your photo does not show, such as the back of a product, is inferred, and your agent tells you so.
 
 ## Spending
 
-Planning costs nothing. This includes the image set plan, the shot list, the marketplace rules and a check of a main image you already have. The skills that make images use the credits and the daily spending allowance of the workspace you connect. Claude gets a quote before it makes anything. Claude groups the work into rounds of up to eight items. For each round, Claude shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, Claude gives you the Sloosh settings link and does not run the round. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+Planning costs nothing. This includes the image set plan, the shot list, the marketplace rules and a check of a main image you already have. The skills that make images use the credits and the daily spending allowance of the workspace you connect. Your agent gets a quote before it makes anything. Your agent groups the work into rounds of up to eight items. For each round, your agent shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, your agent gives you the Sloosh settings link and does not run the round. You set the daily allowance in Sloosh settings. Your agent cannot raise it, buy credits or change your plan.
 
 ## Example prompts
 

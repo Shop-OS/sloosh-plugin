@@ -1,5 +1,7 @@
 # Sloosh for Blender
 
+![Plan the shot. Then make it real.](assets/banner.png)
+
 Plan a shot in your own Blender with Claude, then turn the previz into a finished video with Sloosh. Claude blocks the scene at real scale, sets the camera move, checks the frames and renders a short grey previz clip. Sloosh then makes the finished video from it, following the same camera path, framing and layout. You approve the price before anything is generated.
 
 This pack needs the core `sloosh` plugin, which connects Claude to your Sloosh workspace.

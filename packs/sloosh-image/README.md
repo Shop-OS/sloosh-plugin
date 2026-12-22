@@ -1,8 +1,8 @@
 # Sloosh image editing
 
-![Sloosh](assets/sloosh.png)
+![Fix one thing. Leave the rest.](assets/banner.png)
 
-Sloosh image editing helps you edit and finish images you already have. It adds five skills to the core Sloosh plugin. They retouch one thing in a photo, swap and relight a background, reframe a picture to a new shape, shoot your product in the look of a style reference and upscale a finished image for print or hero use. They use a published Sloosh Space when one fits, and make the edit directly when none does. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
+Sloosh image editing helps you edit and finish images you already have. It adds five skills to the core Sloosh plugin. They retouch one thing in a photo, swap and relight a background, reframe a picture to a new shape, shoot your product in the look of a style reference and upscale a finished image for print or hero use. They use a published Sloosh Space when one fits, and make the edit directly when none does. Your agent shows you the quoted credits for each round of work and asks for your approval before it spends.
 
 Each skill keeps what you did not ask to change. The pack never posts images and never changes a store or an ad account. For a brand-new product photo, use the core plugin's product imagery skill. For more rounds on an image Sloosh just made, use the core plugin's creative iteration skill.
 
@@ -10,8 +10,8 @@ Each skill keeps what you did not ask to change. The pack never posts images and
 
 - The core Sloosh plugin, installed and connected to your Sloosh workspace. This pack uses the Sloosh tools from the core plugin.
 - A Sloosh workspace with spending enabled. You set the daily allowance in Sloosh settings.
-- The right to use and edit every image that you give Claude, including scene photos, logos and style references. Claude asks you to confirm this before it quotes any work that uses them.
-- The consent of each person shown in a photo to an AI edit of that photo. Claude asks you to confirm this before it quotes. The skills do not edit photos of children or public figures.
+- The right to use and edit every image that you give your agent, including scene photos, logos and style references. Your agent asks you to confirm this before it quotes any work that uses them.
+- The consent of each person shown in a photo to an AI edit of that photo. Your agent asks you to confirm this before it quotes. The skills do not edit photos of children or public figures.
 
 ## Install in Claude Code
 
@@ -43,6 +43,14 @@ codex plugin add sloosh-image@sloosh
 codex mcp login sloosh
 ```
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill background-swap-relight image-edit-retouch reframe-outpaint style-reference-transfer upscale-and-finish -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What it makes | Cost |
@@ -59,13 +67,13 @@ Every skill reads your workspace's brand memory first: its brand kit and rules. 
 
 ## What the pack sends and reads
 
-The pack runs no code on its own. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images it makes in your workspace.
+The pack runs no code on its own. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images it makes in your workspace.
 
 The pack reads only what you give it: the photos, scene photos, light references, style references and logos that you paste, upload or link. It does not read your store, ad accounts or analytics. It does not post or upload images anywhere outside your Sloosh workspace. It imports an image into Sloosh only when you own it or have the right to use it. It does not copy another brand's logo, mascot or campaign from a style reference.
 
 ## Spending
 
-Every skill in this pack uses the credits and the daily spending allowance of the workspace you connect. Claude gets a quote before it makes anything. Claude groups the work into rounds of up to eight items. For each round, Claude shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, Claude gives you the Sloosh settings link and does not run the round. Each fix after a result needs a new quote and a new approval. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+Every skill in this pack uses the credits and the daily spending allowance of the workspace you connect. Your agent gets a quote before it makes anything. Your agent groups the work into rounds of up to eight items. For each round, your agent shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, your agent gives you the Sloosh settings link and does not run the round. Each fix after a result needs a new quote and a new approval. You set the daily allowance in Sloosh settings. Your agent cannot raise it, buy credits or change your plan.
 
 ## Example prompts
 

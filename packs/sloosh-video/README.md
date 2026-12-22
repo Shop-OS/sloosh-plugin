@@ -1,8 +1,8 @@
 # Sloosh video
 
-![Sloosh](assets/sloosh.png)
+![One photo. A proper film.](assets/banner.png)
 
-Sloosh video helps you make and change product videos in the chat. It adds ten skills to the core Sloosh plugin. Four skills make new video: multi-shot product films, product effect clips, transitions from one frame to another and microdrama series in episodes. Six skills work from a clip or a person you already have: motion copies, talking-head clips, captions and subtitles, clip extends, edits and restyles, soundtracks and voiceovers, and upscales. They use a published Sloosh Space when one fits, and make the clip directly when none does. Captions, soundtracks and upscales use a published Space only. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
+Sloosh video helps you make and change product videos in the chat. It adds ten skills to the core Sloosh plugin. Four skills make new video: multi-shot product films, product effect clips, transitions from one frame to another and microdrama series in episodes. Six skills work from a clip or a person you already have: motion copies, talking-head clips, captions and subtitles, clip extends, edits and restyles, soundtracks and voiceovers, and upscales. They use a published Sloosh Space when one fits, and make the clip directly when none does. Captions, soundtracks and upscales use a published Space only. Your agent shows you the quoted credits for each round of work and asks for your approval before it spends.
 
 Everything runs in Sloosh, so nothing renders on your computer. The pack never posts videos. Only the microdrama skill joins clips, into the cut of each episode. It adds audio to a clip only through a published Space. You cut the clips together in your own editor. For one plain clip from a prompt or a product image, use the core plugin's product video skill.
 
@@ -10,8 +10,8 @@ Everything runs in Sloosh, so nothing renders on your computer. The pack never p
 
 - The core Sloosh plugin, installed and connected to your Sloosh workspace. This pack uses the Sloosh tools from the core plugin.
 - A Sloosh workspace with spending enabled. You set the daily allowance in Sloosh settings.
-- The right to use every photo, clip and reference video that you give Claude. Claude asks you to confirm this before it quotes any work that uses them.
-- The consent of every real person who appears in your photos or clips. Claude asks you to confirm it before any quote. The pack does not use a child or a public figure.
+- The right to use every photo, clip and reference video that you give your agent. Your agent asks you to confirm this before it quotes any work that uses them.
+- The consent of every real person who appears in your photos or clips. Your agent asks you to confirm it before any quote. The pack does not use a child or a public figure.
 
 ## Install in Claude Code
 
@@ -43,6 +43,14 @@ codex plugin add sloosh-video@sloosh
 codex mcp login sloosh
 ```
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill captions-subtitles cinematic-product-film microdrama motion-replicate product-animation soundtrack-and-voice talking-head-video transitions-and-morphs video-extend-edit video-upscale-master -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What it makes | Cost |
@@ -58,7 +66,7 @@ codex mcp login sloosh
 | soundtrack-and-voice | A music bed, an original soundtrack or a voiceover added to a clip you already have, through a published Space. | Paid |
 | video-upscale-master | A sharper, larger version of an existing clip, such as 1080p, 2K or 4K, from a published upscale Space, with the same length, framing and timing. | Paid |
 
-The storyboard of a product film costs nothing. Claude asks you to approve it before it quotes the keyframes. Captions and subtitles need a published captions Space in your workspace. When none exists, Claude tells you and makes nothing. Soundtracks, voiceovers and upscales work the same way.
+The storyboard of a product film costs nothing. Your agent asks you to approve it before it quotes the keyframes. Captions and subtitles need a published captions Space in your workspace. When none exists, your agent tells you and makes nothing. Soundtracks, voiceovers and upscales work the same way.
 
 ## Where the brand kit lives
 
@@ -66,15 +74,15 @@ Every skill reads your workspace's brand memory first: its brand kit and rules. 
 
 ## What the pack sends and reads
 
-The pack runs no code on its own. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images, clips and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
+The pack runs no code on its own. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images, clips and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
 
 The pack reads only what you give it: product photos, clips, scripts, frames and reference videos that you paste or upload. It does not post or upload to any social or ad account. It imports a reference clip into Sloosh only when you own it or have the right to use it. It drops the logo, on-screen text, watermark and voice of a reference clip. It never removes a watermark or a rights mark from your clip.
 
-Claude cannot watch a video. It checks stills and asks you to watch each clip and check it against a short list.
+Your agent cannot watch a video. It checks stills and asks you to watch each clip and check it against a short list.
 
 ## Spending
 
-Every skill in this pack uses the credits and the daily spending allowance of the workspace you connect. Claude gets a quote before it makes anything. Claude groups the work into rounds of up to eight items. For each round, Claude shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, Claude gives you the Sloosh settings link and does not run the round. A re-shoot or a fix is new work with a new quote and a new approval. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+Every skill in this pack uses the credits and the daily spending allowance of the workspace you connect. Your agent gets a quote before it makes anything. Your agent groups the work into rounds of up to eight items. For each round, your agent shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, your agent gives you the Sloosh settings link and does not run the round. A re-shoot or a fix is new work with a new quote and a new approval. You set the daily allowance in Sloosh settings. Your agent cannot raise it, buy credits or change your plan.
 
 ## Example prompts
 

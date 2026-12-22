@@ -2,7 +2,7 @@
 
 ![Sloosh](assets/sloosh.png)
 
-Sloosh makes product images, ad variants, short videos and voiceovers. This plugin connects Claude to your Sloosh workspace so you can do that from chat:
+Sloosh makes product images, ad variants, short videos and voiceovers. This plugin connects your agent to your Sloosh workspace so you can do that from chat:
 
 - Generate images, video clips and audio from a prompt or your own files.
 - Find, run and review published Sloosh Spaces, ready-made recipes with a form of inputs, and build, test and publish your own Space on a canvas.
@@ -12,7 +12,7 @@ Sloosh makes product images, ad variants, short videos and voiceovers. This plug
 
 It adds ten skills: product imagery, ad variants, published Spaces, product video, UGC storyboards, video remixes, creative iteration, batch runs, asset management and a skill router that picks the skill for a request that names none.
 
-Sloosh uses the credits and the daily spending allowance of the workspace you connect. Claude shows you the quoted credits and asks for your approval before any paid work. Sloosh blocks paid calls above your "Ask before spending more than" amount until you approve. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+Sloosh uses the credits and the daily spending allowance of the workspace you connect. Your agent shows you the quoted credits and asks for your approval before any paid work. Sloosh blocks paid calls above your "Ask before spending more than" amount until you approve. You set the daily allowance in Sloosh settings. Your agent cannot raise it, buy credits or change your plan.
 
 ## Install
 
@@ -24,9 +24,9 @@ You can also add Sloosh as a custom connector without the skills. In Claude, ope
 
 ## What the plugin sends
 
-The plugin runs no code on your computer and ships no scripts. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, files and choices you give it, using the access you grant when you connect. Sloosh stores the images, videos and audio it makes in your workspace.
+The plugin runs no code on your computer and ships no scripts. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, files and choices you give it, using the access you grant when you connect. Sloosh stores the images, videos and audio it makes in your workspace.
 
-- Voice cloning uploads the voice samples you give it. Claude asks you to confirm you are the speaker or have the speaker's consent before it clones. Sloosh stores the cloned voice in your workspace, under My voices in Sloosh Studio's Audio page (https://sloosh.ai/studio/audio), where you can delete it.
+- Voice cloning uploads the voice samples you give it. Your agent asks you to confirm you are the speaker or have the speaker's consent before it clones. Sloosh stores the cloned voice in your workspace, under My voices in Sloosh Studio's Audio page (https://sloosh.ai/studio/audio), where you can delete it.
 - Calypso runs editing scripts on your files in a private Sloosh sandbox on Sloosh servers, for your session only, and saves the finished video to your library.
 - Importing a social post fetches the public Instagram or X post you paste and saves its media to your workspace.
 - Importing a link fetches the public file at the HTTPS link you give and saves it to your workspace.
