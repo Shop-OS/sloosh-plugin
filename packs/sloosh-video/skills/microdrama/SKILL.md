@@ -1,6 +1,6 @@
 ---
 name: microdrama
-description: Turn a story idea or a script into a short episodic drama series with Sloosh, with one cast that keeps the same faces and voices in every episode. It plans the series, writes each episode script, draws reference sheets for the cast, places and props, then makes a storyboard, one clip per shot and the final cut of each episode, with a price and the user's approval before each paid stage. Use when the user asks for a microdrama, a mini drama series, a short vertical drama, episodes with a recurring cast or says turn my story into a series, and the Sloosh microdrama tools are connected. Not for one product film or ad (use cinematic-product-film), one talking clip of a real person (use talking-head-video) or captions on a clip the user already has (use captions-subtitles).
+description: Your story, in episodes, with a cast that keeps its faces and voices. Scripts, characters, storyboards, clips and the final cut, with a price and your yes before each paid stage. Use for a microdrama, a mini series or "turn my story into a series". Not for one product film (cinematic-product-film).
 ---
 
 # Microdrama

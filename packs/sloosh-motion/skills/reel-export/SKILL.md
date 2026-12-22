@@ -1,6 +1,6 @@
 ---
 name: reel-export
-description: Turn a finished horizontal or square video into a 1080x1920 vertical file for Reels, TikTok or Shorts on the user's computer with ffmpeg. Adds a two-line hook and logo tiles inside the safe zone, encodes the file so it uploads cleanly, and checks it with ffprobe. Also reframes the reel's own cover or poster still to 9:16 with Sloosh. Use when the user wants an existing video made vertical, exported for Reels or TikTok, a hook added over a wide clip, a washed-out upload fixed, or the reel's cover still made vertical, and the Sloosh tools are connected. Not for making a new film or reel (use sloosh-motion-director), a new generated clip (product-video), beat-synced captions (kinetic-typography), one product photo (product-imagery) or sets of ad images in several sizes (ad-variants).
+description: Your wide video, ready for Reels. Makes a finished film vertical at 1080x1920, adds a hook and logo in the safe zone, and fixes washed-out uploads. Use for "make this vertical" or a Reels, TikTok or Shorts export. Runs on your computer. Not for a new reel (reels-shorts-clip) or one still image (reframe-outpaint).
 ---
 
 # Reel export

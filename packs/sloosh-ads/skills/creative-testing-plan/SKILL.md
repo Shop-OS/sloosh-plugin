@@ -1,6 +1,6 @@
 ---
 name: creative-testing-plan
-description: Turn a batch of Sloosh ad creatives into a test plan before launch, with one variable per comparison, ad names that match the generation idempotency keys, an ad-set map, metrics and thresholds, minimum volume, run length and what each outcome decides next. It orders tests by evidence tier when the budget is small and makes no new creatives. Use when the user asks how to test or A/B their ad creatives, how to name or structure the ad sets, or which variants to run first, and the Sloosh tools are connected. Not for making the creatives and not for judging results that are already in.
+description: You have the ads. Now test them properly. One change per comparison, clear ad names, an ad-set map, budgets, run length and what each result means. Use for "how do we A/B test these?" or "which do we run first?" Not for making ads or judging results (creative-performance-retro).
 ---
 
 # Creative testing plan

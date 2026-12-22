@@ -1,6 +1,6 @@
 ---
 name: white-background-compliance
-description: Make, check and fix a marketplace main image with Sloosh, with the product alone on pure white to every edge, centred and filling about 85% of a square frame, with clean edges, the true label and no text, props, badges or watermarks. It turns a product photo or phone photo into a white-background cut-out or a white studio shot with a faint contact shadow, and checks an existing main image against common Amazon, Flipkart, Walmart or eBay white-background rules. Use when the user asks for a white background, a cut-out or background removal onto white for a marketplace main image, an Amazon main image or a white-background compliance check or fix, and the Sloosh tools are connected. Not for a styled packshot or scene (product-imagery), the full listing set (amazon-listing-pack), a garment shaped as if worn (ghost-mannequin), other angles (product-multi-angle), or a cut-out on a transparent background or another one-off edit, which the Sloosh image pack handles.
+description: Pure white, properly centred, nothing for the marketplace to moan about. Makes, checks or fixes a main image against common Amazon, Flipkart, Walmart and eBay rules. Use for a white background main image or a compliance check. Not for the full listing (amazon-listing-pack) or a transparent cut-out (image-edit-retouch).
 ---
 
 # White background compliance

@@ -1,6 +1,6 @@
 ---
 name: merch-packaging-mockups
-description: Put an existing logo or finished artwork onto photoreal mockups with Sloosh, such as caps, tees, totes and mugs, pouches, bottles and labels, a box folded from a dieline, business cards, a magazine cover, or billboard and poster scenes. Use when the user has a logo or artwork and asks for merch or packaging mockups, to see what the box or label would look like, or to show the design in a real-world scene, and the Sloosh tools are connected. Not for designing a new logo (use logo-from-brief), a brand board or style tile (use brand-board), or photos of a real product the user already makes (use product-imagery).
+description: See your logo out in the world. Caps, tees, totes, mugs, pouches, bottles, boxes from a dieline, business cards, billboards. Use for merch or packaging mockups, or "what would the box look like?" Not for photos of a product you already make (product-imagery).
 ---
 
 # Merch and packaging mockups

@@ -1,6 +1,6 @@
 ---
 name: video-upscale-master
-description: Upscale or enhance a finished video clip with Sloosh by running a published upscale Space, to make it sharper and bigger, such as 1080p, 2K or 4K, with the same length, framing and timing. Use when the user has a clip and asks for a sharper, larger, higher-resolution, 4K or deliverable version of it, and the Sloosh tools are connected. Not for changing what the clip shows, extending it or restyling it (use video-extend-edit), for captions (use captions-subtitles), for a new clip (use product-video) or for a still image (use the upscale and finish skill of the Sloosh image pack).
+description: Same video, sharper and bigger. Takes a finished clip to 1080p, 2K or 4K and touches nothing else. Use for "make it 4K" or a higher-resolution version. Not for images (upscale-and-finish), HDR or smoother frames (draft-and-finish) or changing the clip (video-extend-edit).
 ---
 
 # Video upscale and master

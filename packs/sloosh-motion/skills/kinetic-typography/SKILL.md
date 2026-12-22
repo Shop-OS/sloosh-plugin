@@ -1,6 +1,6 @@
 ---
 name: kinetic-typography
-description: Make text-led motion films on the user's computer where type is the whole picture, or add a beat-synced caption layer to another motion film. Covers announcements, offers, quotes, manifestos, lyric videos, stat promos, "we make" reels and end cards, in six presets (Bold Poster, Swiss Clean, Editorial Serif, Lyric/Beat, Variable Stretch, Scroll List), with brand fonts set in code. Pure code by default, with no paid generations. Use when the user says kinetic type, typographic video, text animation, motion poster, lyric video, quote video, word-by-word, offer or sale reel, manifesto, "animate this line" or "add captions to the beat". It works without Sloosh; with Sloosh connected it can add a photo plate behind the type, an animated plate or an ink-flow transition between two short lines. Needs the sloosh-motion-director skill. Not for a chart (animated-chart), a morph (morph-shapeshift), making a finished video vertical (reel-export) or captions on raw talking-to-camera footage (auto-edit).
+description: The words are the whole show. Moving type for announcements, offers, quotes, manifestos, lyric videos and end cards, or captions on the beat. Use for kinetic type, text animation or "animate this line". Pure code, no paid generations, works without Sloosh. Needs sloosh-motion-director. Not for charts (animated-chart) or raw footage (auto-edit).
 ---
 
 # Kinetic typography

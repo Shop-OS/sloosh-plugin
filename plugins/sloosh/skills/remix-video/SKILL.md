@@ -1,6 +1,6 @@
 ---
 name: remix-video
-description: Remix a short video clip with the Sloosh Shadow Clone Space, so a new character plays the clip with the same motion, framing and timing. Use when the user wants to remix, recreate or clone a video, a Reel or a TikTok with their own character or model, from a clip file or an Instagram or X post link, and the Sloosh tools are connected.
+description: Same video, new star. Puts your character into a short clip with the same motion, framing and timing. Use to remix, recreate or clone a Reel, TikTok or video with your own character, from a file or an Instagram or X link. Not for swapping in a product (motion-replicate) or remaking an ad (recreate-ad).
 ---
 
 # Remix a video

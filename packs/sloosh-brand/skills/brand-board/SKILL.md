@@ -1,6 +1,6 @@
 ---
 name: brand-board
-description: Make a visual brand board with Sloosh from a logo, a few business facts and colour choices. It makes three to six image pages, such as a palette page with hex codes, a type page, a mood page, a logo lockup page or a one-page style tile. Use when the user asks for a brand board, a style tile, a one-page visual identity overview or to see what the chosen brand looks like, and the Sloosh tools are connected. Not for exploring several possible directions before one is chosen (use moodboard-exploration), the brand kit as text (use brand-kit-extract), a new logo (use logo-from-brief) or applied mockups (use merch-packaging-mockups).
+description: See your whole brand on a few pages. Makes 3 to 6 images with palette and hex codes, type, mood and logo, or a one-page style tile. Use for a brand board or style tile once the look is chosen. Still deciding? That's moodboard-exploration. Want the rules as text? That's brand-kit-extract.
 ---
 
 # Brand board

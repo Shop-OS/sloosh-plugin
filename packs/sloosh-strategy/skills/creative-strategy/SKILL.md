@@ -1,6 +1,6 @@
 ---
 name: creative-strategy
-description: Turn a vague creative request into a confirmed brief, then into three to five creative territories so a team can pick one direction before any spend. Each territory has a visual world, a hook family, the proof it leans on, the deliverables, the Sloosh skills that make them, a cost tier and its main risk. Use when the user wants a creative direction, territories, a big idea, a campaign concept, how a launch or season should look and feel, or to turn a half brief into a creative direction, and the Sloosh tools are connected. Not for a ranked sheet of single ad concepts (the ad concepts skill in the Sloosh ads pack), a dated launch calendar (use launch-campaign-plan), a teardown of competitor ads (use competitor-creative-teardown) or running a plan across rounds (use campaign-orchestrator).
+description: From "we need something cool" to a real brief and three to five directions you can choose between, before spending a thing. Use for a creative direction, a big idea, a campaign concept or half a brief. Not for a list of single ads (ad-concepts) or dates (launch-campaign-plan).
 ---
 
 # Creative strategy

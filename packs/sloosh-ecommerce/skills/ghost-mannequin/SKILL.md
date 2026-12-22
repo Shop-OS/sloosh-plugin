@@ -1,6 +1,6 @@
 ---
 name: ghost-mannequin
-description: Make ghost mannequin (invisible mannequin) apparel photos with Sloosh from on-model, hanger, dummy or flat-lay photos of a garment. The garment is filled out as if an invisible body wears it, on white or light grey, with its true colour, print, seams and trims. It makes a front view, and back or inside-neck views when the user has those photos. Use when the user wants a garment on its own without the model, hanger or dummy, shaped as if worn, for a product page, a marketplace listing or a catalogue range, and the Sloosh tools are connected. Not for a garment shown on a person (virtual-try-on or fashion-lookbook-set), not for a non-apparel product on white (white-background-compliance or product-imagery) not for new colours of the garment (colourway-variants) and not for other angles of a non-worn product from one photo (product-multi-angle).
+description: The clothes look worn, but nobody's there. Turns on-model, hanger or flat-lay photos into clean invisible mannequin shots with true colour and seams. Use for a garment on its own for a product page or listing. Not for clothes on a person (virtual-try-on).
 ---
 
 # Ghost mannequin

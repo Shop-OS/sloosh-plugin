@@ -1,6 +1,6 @@
 ---
 name: reels-shorts-clip
-description: Make one vertical 9:16 social clip of up to 15 seconds with Sloosh for Instagram Reels, TikTok or YouTube Shorts, from a product photo or an approved still. It plans a hook for the first 3 seconds, makes the clip, then adds captions or a soundtrack only through published Spaces that fit. Use when the user asks for a Reel, a TikTok, a Short, a vertical clip for social or to make a still postable, and the Sloosh tools are connected. Not for a product clip that is not for a vertical social feed, such as a 16:9 hero or a product page loop (use product-video), a creator talking to camera (use ugc-storyboard), a multi-shot launch film (use launch-film in the sloosh-launch-film pack) or a vertical version of a video the user already has (use the sloosh-motion reel-export skill if it is installed).
+description: One vertical clip, up to 15 seconds, hook in the first 3. Made from a product photo or a still you like. Use for a Reel, TikTok or Short, or to make a still postable. Not for making a finished video vertical (reel-export), a person talking (ugc-storyboard) or a product page loop (product-video).
 ---
 
 # Reels and Shorts clip

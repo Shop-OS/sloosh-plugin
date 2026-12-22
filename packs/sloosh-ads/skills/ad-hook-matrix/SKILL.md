@@ -1,6 +1,6 @@
 ---
 name: ad-hook-matrix
-description: Test three ad hooks against each other with Sloosh. One product photo and three short headlines become a grid of ad images, each hook in the same studio, lifestyle and handheld framings, plus a test map that changes one thing at a time. Use when the user wants to compare hooks or headlines before any ad runs, asks which hook or headline will win before launch, or wants a quick hook test grid before paying for final ads, and the Sloosh tools are connected. Not for finished ads in every placement size, for writing new hooks from nothing (use ad-copy-variations), for planning budgets and run time of a test or for judging ad results that are already in.
+description: Three hooks walk into a studio. One product photo and three headlines become a grid of ad images, so you can compare hooks fairly before paying for final ads. Use for "which hook or headline is better?" before launch. Not for writing hooks (ad-copy-variations) or reading results (creative-performance-retro).
 ---
 
 # Ad hook matrix

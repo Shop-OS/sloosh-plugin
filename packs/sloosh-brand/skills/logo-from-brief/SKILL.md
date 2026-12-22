@@ -1,6 +1,6 @@
 ---
 name: logo-from-brief
-description: Make new logo concepts with Sloosh from a brand name and a short brief, such as wordmark, lettermark, symbol plus wordmark or emblem directions, as PNG images. Then refine the chosen concept and make mono, lockup and icon-only variations. Use when the user asks for a new logo, logo ideas, a wordmark, a brand mark or a logo redesign, and the Sloosh tools are connected. Not for an existing logo placed on products or profiles (use merch-packaging-mockups or social-profile-kit), a moving logo (use logo-animation), an icon set (use brand-icon-set), a full brand board (use brand-board) or a vector SVG file, which Sloosh does not make.
+description: A brand name goes in, logo ideas come out. Wordmarks, lettermarks, symbols and emblems, then the one you like in mono, lockup and icon versions. Use for a new logo, a wordmark or a redesign. PNG only, no SVG. Not for putting a logo on things (merch-packaging-mockups) or moving it (logo-animation).
 ---
 
 # Logo from brief

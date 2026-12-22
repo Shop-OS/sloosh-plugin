@@ -1,6 +1,6 @@
 ---
 name: talking-head-video
-description: Make a real person on camera say a script with Sloosh. It voices and lip-syncs an existing face clip, dubs a talking clip into another language, recuts one talking clip into several camera angles, makes a short speaking clip from one photo, or has a character from a photo speak a voice track in a scene the user picks (AI Avatar). It can speak in the person's own cloned voice when a Space takes a voice track. Use when the user wants a spokesperson or founder clip, new words on a face video, a dub with matching lips, a talking clip from a headshot, a talking avatar or podcast-style clip, a voice note turned into a talking video, or to make a person say a script, and the Sloosh tools are connected. Not for a creator-style product ad (use ugc-storyboard or the UGC ad skill in the Sloosh Ads pack), a product clip with no person (product-video), captions on a finished clip (captions-subtitles) or a local cut of raw talking footage the user shot (the auto-edit skill of the Sloosh motion pack).
+description: Get a face to say the words, with lips that match. Works from a clip or one photo, for new lines, lip-synced dubs, extra camera angles or a talking avatar. Use for a founder or spokesperson clip, or a talking headshot. Not for editing footage you shot (auto-edit) or a dub without lip sync (dub-and-revoice).
 ---
 
 # Talking head video

@@ -1,6 +1,6 @@
 ---
 name: captions-subtitles
-description: Burn word-timed captions or styled subtitles into an existing video that has speech, by running a published captions or subtitles Space with Sloosh. Makes a clip that reads on mute for Reels, Shorts, TikTok and feed ads, in the spoken language or a language the Space offers. Use when the user already has a talking clip and asks to add captions or subtitles, make it watchable on mute, or add karaoke-style word highlights, and the Sloosh tools are connected. Not for making the clip itself or changing what is said (use talking-head-video or product-video), and not for type-only motion films timed to a beat (use the kinetic typography skill of the Sloosh motion pack), and not for a full local edit of raw talking-to-camera footage with cuts and captions (use the auto-edit skill of the Sloosh motion pack).
+description: Because most people watch on mute. Burns word-timed captions or styled subtitles into a talking video. Use to add captions, subtitles or karaoke-style highlights to a clip you have. Not for a new spoken language (dub-and-revoice) or a full edit of raw footage (auto-edit).
 ---
 
 # Captions and subtitles

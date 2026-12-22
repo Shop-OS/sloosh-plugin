@@ -1,6 +1,6 @@
 ---
 name: creative-iteration
-description: Improve an image or video that Sloosh already made and the user has seen, in up to 3 rounds. It fixes one thing with an edit, re-rolls near a good option, blends two results, tries another model or seed, or goes back a step, with a quote for each round. Use when the user reacts to a Sloosh result, such as "the label is wrong", "more like the second one", "try again but warmer" or "make the video slower", and the Sloosh tools are connected. Not for a first image or clip (use product-imagery or product-video), and not for a retouch of a photo or a change to a clip the user brought (use the sloosh-image image-edit-retouch skill or the sloosh-video video-extend-edit skill if it is installed).
+description: Nearly there, just one more go. Fixes, re-rolls, blends or steps back on something Sloosh made and you've seen, up to 3 rounds, with a price each time. Use for "the label is wrong", "more like the second one" or "warmer". Not for photos or clips you brought (image-edit-retouch, video-extend-edit).
 ---
 
 # Creative iteration

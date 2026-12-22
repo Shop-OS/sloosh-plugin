@@ -1,6 +1,6 @@
 ---
 name: before-after-ad
-description: Make a split-screen before and after ad image with Sloosh from a product photo and the real problem it solves, through a published before and after Space or a direct two-panel render, with truthful panels and careful claim copy. Use when the user asks for a before and after ad, a transformation ad, a problem and solution split screen or an ad that shows the difference a product makes, and the Sloosh tools are connected. Not for a competitor comparison or an old way versus new way table, a customer review card, a video transformation or a general set of ad variants.
+description: The problem on one side, your product's fix on the other. Makes a split-screen before and after ad image, and keeps the claim truthful. Use for a before and after, transformation or problem and solution ad. Not for us vs them (comparison-ad) or a before and after video (transitions-and-morphs).
 ---
 
 # Before and after ad

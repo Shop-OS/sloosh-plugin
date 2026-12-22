@@ -1,6 +1,6 @@
 ---
 name: product-multi-angle
-description: Turn one product photo into a matching set of still views with Sloosh, such as front, three-quarter, side, back and top-down, with the shape, colours, logo and parts kept the same and the scale and backdrop matched across the set, for a product page gallery, a marketplace listing or a 360-style set of stills. Use when the user has one photo of a product and asks for other angles, the back or the side of it, a five-view set or a gallery from that single photo, and the Sloosh tools are connected. Not for a new scene or a lifestyle shot (product-imagery), the same product in other colours (colourway-variants), a turning or orbit video (product-video), or a full marketplace image set with infographics (amazon-listing-pack).
+description: You shot the front. Get the sides, back and top too, as matching stills. Use for other angles, a five-view set, a product gallery or 360-style stills from one photo. Not for a spinning video (product-animation) or new colours (colourway-variants).
 ---
 
 # Product multi-angle

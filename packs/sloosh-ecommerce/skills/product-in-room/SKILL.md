@@ -1,6 +1,6 @@
 ---
 name: product-in-room
-description: Place a furniture, lighting, rug, art or decor product into a real room photo with Sloosh at true scale, with the room's own light, perspective and floor shadows, or restyle that room around the product. It makes see-it-in-your-space product page images and room visualiser results for a customer's own photo. Use when the user has a floor- or wall-scale home product and a room photo, or describes a room and wants the product shown at its real size in it, and the Sloosh tools are connected. Not for small products on a tabletop, a studio scene or a general lifestyle scene with no room or true-scale need (product-imagery), several products on one store banner set (collection-banner), a room makeover with no product (published-spaces), or a small product or portrait composited into a scene photo with no scale need (use the sloosh-image background-swap-relight skill if it is installed).
+description: Will that sofa fit? Puts furniture, lights, rugs, art or decor into a real room photo at true size, with the room's own light. Use for see-it-in-your-space images or restyling a room round a product. Not for small tabletop products or a general lifestyle scene (product-imagery).
 ---
 
 # Product in room

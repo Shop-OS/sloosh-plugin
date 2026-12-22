@@ -1,6 +1,6 @@
 ---
 name: testimonial-ads
-description: Turn real customer reviews the user supplies into testimonial ad images with Sloosh. Each card carries one review word for word, the reviewer's first name or handle and the product. It uses a published review card Space or a direct render. Use when the user wants testimonial ads, review ads, social proof statics, quote cards or to put a customer review on an ad image, and the Sloosh tools are connected. Real reviews with the user's permission only. Not for invented reviews, side-by-side comparisons, before and after ads or creator-style video.
+description: Let your customers do the talking. Turns real reviews into ad images, word for word, with the reviewer's name. Use for review ads, testimonial ads, quote cards or social proof. Real reviews with permission only, never made up.
 ---
 
 # Testimonial ads

@@ -1,6 +1,6 @@
 ---
 name: soundtrack-and-voice
-description: Add a music bed, an original soundtrack or a voiceover to a video clip the user already has, by running a published soundtrack, music or voiceover Space with Sloosh. Also makes a voiceover audio file from an approved script, in a stock voice or the workspace's own cloned voice. Use when the user asks to add music, a soundtrack, a score, narration or a voiceover under a clip, to make a silent clip sound finished, to put a music bed under a talking clip, or to turn a script into a voiceover file, and the Sloosh tools are connected. Not for making a person on camera say a script with matching lips or a dub (use talking-head-video), for burned-in captions (use captions-subtitles), or for making the clip itself (use product-video).
+description: Your clip is too quiet. Use to add music, a score or a voiceover to a video you already have, or to turn a script into a voiceover file, in a stock voice or your own cloned one. Not for music with no video (music-and-sound), lips that match (talking-head-video) or captions (captions-subtitles).
 ---
 
 # Soundtrack and voice

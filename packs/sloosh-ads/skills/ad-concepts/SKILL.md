@@ -1,6 +1,6 @@
 ---
 name: ad-concepts
-description: Turn a product, its buyers and the proof behind it into a ranked sheet of 6 to 12 ad concepts. Each concept is one testable hypothesis. It has a segment, a motivation in the buyer's words, an awareness stage, a format, a hook family, a visual direction and the Sloosh skill that makes it. Use when the user wants ad ideas, concepts or which angles to test before any ad is made, which new ad angles to make, or a creative roadmap from evidence or a finished retro, and the Sloosh tools are connected. For finished ad images, use the ad-variants skill. To judge pasted ad results, use the creative-performance-retro skill. It writes no final ad copy, makes no images or videos and plans no test. Not for an overall creative direction or campaign territories (use the sloosh-strategy creative-strategy skill if it is installed) or for ordering and structuring a test of creatives that already exist (use creative-testing-plan).
+description: Got a product but no ad ideas? Get 6 to 12 ranked concepts, each one a bet you can test, with the buyer, the hook and the skill that makes it. Use for "what ads should we make?", new angles or a creative roadmap. Text only. Not for one big campaign direction (creative-strategy) or making the ads (ad-variants).
 ---
 
 # Ad concepts

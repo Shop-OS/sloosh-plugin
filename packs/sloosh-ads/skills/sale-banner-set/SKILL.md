@@ -1,6 +1,6 @@
 ---
 name: sale-banner-set
-description: Make a matching set of Sloosh sale or offer banners from one product photo and the user's exact offer text. It writes the offer into each image, in square, portrait 4:5, story 9:16 and landscape sizes, plus a wide email header with alt text when the offer goes out by email. It uses a published Space first, or a square master and then the other sizes. Use when the user wants sale banners, offer or discount graphics, promo banners for a store, email or ads, a newsletter header for a sale, or one offer in all sizes, and the Sloosh tools are connected. Not for ad sets in several angles or hooks (ad-variants), festival-themed creatives with no offer (seasonal-creatives), resizing a banner the user already has (reference-ad-remix), or a store or email hero banner with no offer text (the sloosh-ecommerce collection-banner skill, if installed).
+description: One offer, every size. Makes matching sale banners from a product photo and your exact offer text, square, portrait, story and landscape, plus an email header. Use for sale, discount or promo banners. Not for a festival look with no offer (seasonal-creatives) or a store banner with no text (collection-banner).
 ---
 
 # Sale banner set

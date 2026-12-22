@@ -1,6 +1,6 @@
 ---
 name: comparison-ad
-description: Make an us-vs-them comparison ad image with Sloosh from a product photo and four to six true, sourced comparison rows, through a published comparison Space or a direct render of a check and cross table. Use when the user wants a comparison ad, an us vs them or old way vs new way creative, a feature table ad or a David vs Goliath static, and the Sloosh tools are connected. Not for before and after transformations, general ad sets in several sizes or ad copy alone.
+description: Us vs them, with receipts. Makes a comparison ad image from a product photo and four to six true, sourced rows. Use for us vs them, old way vs new way, a feature table or a David vs Goliath ad. Not for before and after (before-after-ad).
 ---
 
 # Comparison ad

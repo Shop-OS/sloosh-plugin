@@ -1,6 +1,6 @@
 ---
 name: ugc-storyboard
-description: Plan a short UGC-style product video as a storyboard, then make its shots as separate Sloosh images or clips in two approved rounds. Use when the user wants to plan a UGC ad or creator-style video shot by shot, or wants a storyboard for a creator-style or handheld product video, and the Sloosh tools are connected. Not for one finished UGC ad from a single run with a creator photo (use the sloosh-ads ugc-video-ad skill if it is installed), for one product clip (use product-video) to run a Space the user names (use published-spaces), or a 15 to 60 s cinematic or commercial product film of several shots (use the sloosh-video cinematic-product-film skill if it is installed).
+description: Plan the creator-style video shot by shot, then make it. You approve the storyboard first and the shots after. Use for a UGC ad, or a handheld product video you want to steer. Have a creator photo and want it done in one run? That's ugc-video-ad. Something more cinematic? That's cinematic-product-film.
 ---
 
 # UGC storyboard

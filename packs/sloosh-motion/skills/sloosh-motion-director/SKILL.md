@@ -1,6 +1,6 @@
 ---
 name: sloosh-motion-director
-description: Direct a stylised short motion film (6-30 s) on the user's computer: a beat-synced promo or teaser, a hype edit, a software film, kinetic type, glitch, morph or dot matrix, or a film that matches a reference video. It picks one of the seven sloosh-motion style skills. It writes a treatment with a beat map, builds type and UI layers in HTML, composites in Python, synthesises the sound, checks every frame, and makes missing shots with Sloosh in quoted rounds. Needs a coding agent on the user's computer with Python 3, ffmpeg and Playwright. Use when the user asks for a stylised motion film, a reel cut to a track, a film that mixes several looks, or make it like this reference, and the Sloosh tools are connected. Not for one generated photo or clip (product-imagery or product-video), a voice-over launch film over 30 s (sloosh-launch-film pack), a code-built film with no voice-over (motion-film-code), raw talking-head footage (auto-edit) or a vertical version of a finished video (reel-export).
+description: The director for stylised motion films. Plans the beats, picks the look, builds the type, sound and edit, and checks the frames, for 6 to 30 second pieces. Use for a promo cut to a track, a film that mixes looks, or "make it like this reference". Needs a coding agent on your computer. Not for one clip (product-video).
 ---
 
 # Motion director

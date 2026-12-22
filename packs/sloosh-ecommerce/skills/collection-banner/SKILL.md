@@ -1,6 +1,6 @@
 ---
 name: collection-banner
-description: Make one wide Sloosh store banner that shows two to four products together on one shared set, with a clean empty zone left for the store's own headline. It suits a homepage hero, a collection or category header or an email hero, in a wide desktop size with a matching mobile 4:5 version. Use when the user wants a homepage, collection or category banner, or one hero shot of several products from a range together, and the Sloosh tools are connected. Not for one product on its own (product-imagery), not for a banner with the headline or offer written into the image (ad-variants), not for one product placed in a room scene (product-in-room), and not for separate product page photos of each product in a collection (the Shopify pack's catalog-shoot skill).
+description: Two to four products, one wide shot, and room for your headline. Comes in desktop and mobile. Use for a homepage hero, a collection or category banner, or an email hero. Not for text or an offer in the image (sale-banner-set) or one product alone (product-imagery).
 ---
 
 # Collection banner

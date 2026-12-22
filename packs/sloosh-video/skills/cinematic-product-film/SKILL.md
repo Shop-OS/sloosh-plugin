@@ -1,6 +1,6 @@
 ---
 name: cinematic-product-film
-description: Plan and generate a multi-shot cinematic product film with Sloosh, all in the chat with no local render. It writes a 4 to 8 shot storyboard, makes one keyframe still per shot, then animates each shot from its keyframe with one look carried through every shot, and delivers the clips in order for the user's editor. Use when the user wants a 15 to 60 second commercial or brand film made of several generated shots that cut together, from product photos and a mood brief, and the Sloosh tools are connected. Not for one clip (use product-video), a single move from one still to another (use transitions-and-morphs), a creator-style UGC ad (use ugc-storyboard), or a code-rendered film with typography on the user's computer (use launch-film in the sloosh-launch-film pack, or product-reveal in the sloosh-motion pack).
+description: A proper little commercial. Storyboard, one still per shot, then 4 to 8 moving shots with one look, ready for your editor. Use for a 15 to 60 second brand or product film. Nothing to install. Not for one clip (product-video), a creator-style ad (ugc-storyboard) or a film with type and voiceover (launch-film).
 ---
 
 # Cinematic product film

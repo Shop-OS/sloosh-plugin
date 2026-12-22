@@ -1,6 +1,6 @@
 ---
 name: ad-copy-variations
-description: Write ad copy at volume for one ad concept from real customer language. It writes a text table of hooks in visual, spoken and caption columns, headlines by awareness stage, primary text, descriptions and calls to action inside Meta, TikTok, Google, LinkedIn and Pinterest limits. Each variant gets a test hypothesis. It writes text only and costs nothing. Use when the user wants ad copy, hooks, headlines, primary text, Google ad headlines or captions for an ad, or wants ad copy that sounds machine-written rewritten, and the Sloosh tools are connected. Not for ad images, a rendered grid of hook images to compare before launch (use ad-hook-matrix), ad concepts (use ad-concepts), a timed video script with beats and voiceover lines (use script-writer) or landing page and email copy.
+description: Lots of ad copy, in words your customers really use. Hooks, headlines, primary text and CTAs that fit Meta, TikTok, Google, LinkedIn and Pinterest limits. Use for ad copy, captions, or copy that sounds like a robot wrote it. Free, text only. Not for a timed video script (script-writer) or a grid of hook images (ad-hook-matrix).
 ---
 
 # Ad copy variations

@@ -1,6 +1,6 @@
 ---
 name: creative-performance-retro
-description: Turn the results of ads that already ran into a verdict per creative (scale, iterate, kill or continue) and briefs for the next Sloosh round. It reads the pasted or attached results by creative name, with metrics such as hook rate, hold rate, CTR, CVR, CPA, conversions or spend. It shows the funnel stage where each creative lost the viewer, the learnings tied to each hypothesis and the skill that makes each brief. It never calls a winner on thin data and makes no new creatives. Use when the user shares performance numbers from ads that already ran, asks which creative or hook won in those results, wants a creative retro or review, or asks what to make next based on results, and the Sloosh tools are connected. Not for planning a test before launch, not for building a new hook test grid, not for making the ads and not for attribution or pixel questions.
+description: The ads ran. So, what happened? Reads your CTR, CPA, hook rate or spend and says scale, iterate, kill or keep going for each ad, then briefs the next round. Never calls a winner on thin data. Use for "which ad won?", "which do we kill?" or a creative retro. Not for planning a test (creative-testing-plan).
 ---
 
 # Creative performance retro

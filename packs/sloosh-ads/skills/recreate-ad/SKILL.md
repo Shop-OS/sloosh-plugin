@@ -1,6 +1,6 @@
 ---
 name: recreate-ad
-description: Recreate an ad the user shares, as an upload or an Instagram Reel, Instagram post or X link, for their own product with Sloosh. It breaks the ad down into its hook, timed beats and layout, remakes each beat's keyframe with the user's product, and finishes it as one joined video or as a reusable canvas. It borrows the structure, pacing and layout, never the logos, people, characters or copy. Use when the user shares an ad or a Reel link and asks for one like it for their product, or asks to break down and remake an ad, and the Sloosh tools are connected. Not for a still ad remixed into one layout (use reference-ad-remix), ad variants without a reference ad, or a dance or motion copy with a character (use remix-video).
+description: Saw an ad you love? Get one like it for your product. Share an upload, an Instagram link or an X link and it rebuilds the hook, beats and layout shot by shot, never the logos, people or copy. Use for "make this ad, but ours". Not for a still ad layout (reference-ad-remix) or copying a dance (remix-video).
 ---
 
 # Recreate an ad

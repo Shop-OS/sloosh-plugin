@@ -1,6 +1,6 @@
 ---
 name: food-photo-studio
-description: Turn a phone photo of a real dish, drink or packaged food into commercial food photography with Sloosh, with tidy plating, studio or natural light and the same ingredients, in menu, delivery app, Instagram and story sizes, or one matching look across a whole menu. Use when the user wants food photos, menu images, delivery app images, restaurant, cafe or cloud kitchen visuals or wants a dish to look appetising, and the Sloosh tools are connected. Not for a general product packshot or lifestyle shot of a non-food product (product-imagery), an ad with a price or offer written into the image (ad-variants), or a packaged food on a plain white marketplace background (white-background-compliance).
+description: Your phone photo, but now people are hungry. Turns a real dish, drink or packaged food into proper food photography, same ingredients, tidier plate. Use for menus, delivery apps, restaurants, cafes and cloud kitchens. Not for products you can't eat (product-imagery).
 ---
 
 # Food photo studio
