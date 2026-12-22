@@ -1,43 +1,37 @@
-# Sloosh plugins
+# Sloosh for Claude
 
-![Sloosh](assets/sloosh.png)
+![Tell Claude the idea. Sloosh makes it.](assets/readme/hero.png)
 
-Sloosh makes product images, ad variants and short product videos, and runs the published Sloosh Spaces in your workspace. This plugin connects Claude to your Sloosh workspace and adds ten skills: product imagery, ad variants, published Spaces, product video, UGC storyboards, video remixes, creative iteration, batch runs, asset management and a skill router. Creative iteration takes the next round on a Sloosh result you have seen. Batch runs run one published Space over a list of items. The router picks the skill for a request that names none.
+Product photos, ads, films, brand kits and plans, made from a chat. The skills know how to make them well. Your brand memory, the Warehouse, keeps them looking like you.
 
-This marketplace also has eleven packs. Each pack is a separate plugin that needs this core plugin:
+**[Install](#install)** · **[Pick a pack](#pick-a-pack)** · **[Startups](#starting-a-company)** · **[Try saying](#try-saying)** · **[What it sends](#what-the-plugin-sends)** · **[Docs](https://sloosh.ai/docs/mcp)**
 
-- [Sloosh for Shopify stores](#sloosh-for-shopify-stores) (`sloosh-shopify`) makes catalog images, launch ads with copy and short product page videos for the products in a Shopify store.
-- [Sloosh motion films](#sloosh-motion-films) (`sloosh-motion`) makes stylised short films on your computer, such as product reveals, beat-synced edits and software walkthroughs, with a style guide from a reference video and a catalog of named motion effects.
-- [Sloosh launch films](#sloosh-launch-films) (`sloosh-launch-film`) directs and renders a SaaS or product launch film with Remotion on your computer, cut to your voiceover.
-- [Sloosh for Blender](#sloosh-for-blender) (`sloosh-blender`) plans a shot in your own Blender and turns the previz into a finished video that follows its camera move.
-- [Sloosh performance ads](#sloosh-performance-ads) (`sloosh-ads`) plans, writes, makes and tests performance ads, such as hook grids, comparison ads, seasonal creatives and creative test plans.
-- [Sloosh video](#more-packs) (`sloosh-video`) makes product films, product animations, morphs, motion copies, talking-head clips, captions, soundtracks and voiceovers, upscales, edits or extensions of your clips and, in preview, microdrama series.
-- [Sloosh image editing](#more-packs) (`sloosh-image`) retouches, swaps and relights backgrounds, reframes and outpaints, transfers a reference style and upscales your images.
-- [Sloosh ecommerce](#more-packs) (`sloosh-ecommerce`) makes marketplace and storefront images, such as listing sets, white-background images, colourways, try-on and lookbooks.
-- [Sloosh brand](#more-packs) (`sloosh-brand`) builds a brand kit, logos, icon sets, brand boards, moodboards, mockups and social profile kits, and checks work against the brand.
-- [Sloosh social](#more-packs) (`sloosh-social`) makes carousels, Reels and Shorts clips, YouTube thumbnails and animated greeting cards with an original song.
-- [Sloosh strategy](#more-packs) (`sloosh-strategy`) plans creative work: a creative strategy, competitor teardowns, launch campaign plans and a campaign run in rounds.
+## Install
 
-Sloosh uses the credits and the daily spending allowance of the workspace you connect. Claude shows you the quoted credits and asks for your approval. Sloosh blocks paid calls above your "Ask before spending more than" amount until you approve. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
-
-## Install in Claude Code
-
-Run this in Claude Code:
+In Claude Code:
 
 ```
 /plugin install sloosh --marketplace Shop-OS/sloosh-plugin
 ```
 
-On an older Claude Code, add the marketplace first:
+Then run `/mcp`, select sloosh and sign in. Now ask for something:
+
+> Make a studio photo of my water bottle on a clean white background.
+
+<details>
+<summary><b>An older Claude Code</b></summary>
+
+Add the marketplace first:
 
 ```
 /plugin marketplace add Shop-OS/sloosh-plugin
 /plugin install sloosh@sloosh
 ```
 
-Then run `/mcp`, select sloosh and sign in to Sloosh to authorize the workspace you want to use.
+</details>
 
-## Install in the Claude app
+<details>
+<summary><b>The Claude app</b></summary>
 
 1. Download the Sloosh plugin ZIP from the Sloosh MCP page.
 2. In Claude, open Customize, then Plugins, then select Add and Upload plugin. Choose the ZIP.
@@ -46,15 +40,21 @@ Then run `/mcp`, select sloosh and sign in to Sloosh to authorize the workspace 
 
 On a Team or Enterprise plan, an Owner must add the Sloosh connector for the organization before members can connect.
 
-## Use the connector without the plugin
+</details>
 
-You can also add Sloosh as a custom connector. In Claude, open Customize, then Connectors, and add a custom connector with this URL: https://mcp.sloosh.ai/mcp. Sign in to Sloosh and authorize your workspace. You get the Sloosh tools without the skills.
+<details>
+<summary><b>The connector without the plugin</b></summary>
 
-## Use the skills in other agents
+In Claude, open Customize, then Connectors, and add a custom connector with this URL: https://mcp.sloosh.ai/mcp. Sign in to Sloosh and authorize your workspace. You get the Sloosh tools without the skills.
+
+</details>
+
+<details>
+<summary><b>Codex, Cursor, Gemini CLI and other agents</b></summary>
 
 Each skill is a folder with a SKILL.md file in the open Agent Skills format. Other coding agents can install some or all of the skills. The skills call the Sloosh tools. First connect the Sloosh server in that agent, then install the skills. In Claude Code, use the plugin. Do not also copy the skills into `~/.claude/skills`.
 
-### Connect the Sloosh server
+#### Connect the Sloosh server
 
 Add the Sloosh server with this URL: https://mcp.sloosh.ai/mcp. Then sign in to Sloosh and authorize your workspace.
 
@@ -63,7 +63,7 @@ Add the Sloosh server with this URL: https://mcp.sloosh.ai/mcp. Then sign in to 
 - Gemini CLI: run `gemini mcp add --transport http -s user sloosh https://mcp.sloosh.ai/mcp`. Start Gemini CLI in a folder that you trust, then run `/mcp auth sloosh`.
 - Muse Code: add `"sloosh":{"transport":"streamable_http","url":"https://mcp.sloosh.ai/mcp","enabled":true,"mode":"optional"}` to the `mcp_servers` block in `~/.config/muse/settings.json`. A new file must also set `"schema_version": 1`. Then run `muse mcp login sloosh`.
 
-### Install skills with the skills CLI
+#### Install skills with the skills CLI
 
 List the skills in this repository:
 
@@ -86,7 +86,7 @@ Some skills hand work to other skills. Install them together:
 - `ad-variants` and `ugc-storyboard` can use `published-spaces`.
 - `product-imagery`, `product-video`, `ad-variants` and `published-spaces` hand changes to a result you have seen to `creative-iteration`.
 
-### Install the plugin in Codex
+#### Install the plugin in Codex
 
 Codex can install the whole plugin from this repository, with the ten skills and the Sloosh server:
 
@@ -96,76 +96,110 @@ codex plugin add sloosh@sloosh
 codex mcp login sloosh
 ```
 
-## Video remixes
+</details>
+
+## How it works
+
+![You say yes before it spends. Ask, see the price, make it, keep it.](assets/readme/how.png)
+
+| | |
+|---|---|
+| **Ask** | Say what you need in your own words. The router picks the skill. |
+| **See the price** | Claude shows the credits and waits for your yes. Planning is free. |
+| **Make it** | Sloosh makes it in your workspace. Say what to change and it keeps the rest. |
+| **Keep it** | Approve a rule once. Every later piece follows it. |
+
+Sloosh uses the credits and the daily spending allowance of the workspace you connect. Sloosh blocks paid calls above your "Ask before spending more than" amount until you approve. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+
+## Start here
+
+Three installs cover most teams:
+
+```
+/plugin install sloosh@sloosh
+/plugin install sloosh-startup@sloosh
+/plugin install sloosh-warehouse@sloosh
+```
+
+The first one makes things. The second decides what to make. The third remembers what you decided. Add other packs when a job needs them. Claude tells you which.
+
+## Starting a company
+
+![Start with your website. We'll find the next step. Know, read, position, kit, launch, run, learn.](assets/readme/startup.png)
+
+Say "Here is our website. Where do we start?" Claude works out which stage you are at, does the next useful thing and keeps a one-page plan.
+
+| Stage | What you get | Skills it uses |
+|---|---|---|
+| **Know** | Your brand kit, and what you can prove | `brand-kit-extract`, `brand-truth` |
+| **Read** | How a brand grows, and what its buyers say | `rev-growth`, `competitor-creative-teardown` |
+| **Position** | Why you, in one sentence | `brand-truth`, `creative-strategy` |
+| **Kit** | A logo, product images and profiles that match | `product-imagery`, `social-profile-kit`, `recurring-cast` |
+| **Launch** | A dated plan, a film and the ads | `launch-campaign-plan`, `explainer-video`, `ad-variants` |
+| **Run** | Three bets, each with a number that ends it | `ad-concepts`, `creative-testing-plan` |
+| **Learn** | One honest page a week | `warehouse-week`, `creative-performance-retro` |
+
+## Pick a pack
+
+Each pack is a separate plugin and needs the core plugin. Install one with its name, such as `/plugin install sloosh-ads@sloosh`. In Codex, use `codex plugin add sloosh-ads@sloosh`.
+
+### Decide
+
+| Pack | What it does |
+|---|---|
+| [`sloosh-startup`](packs/sloosh-startup/README.md) | Takes a company from a website to a weekly rhythm. Finds and checks outside skills when Sloosh has none. |
+| [`sloosh-strategy`](packs/sloosh-strategy/README.md) | Creative strategy, competitor teardowns, launch plans, campaigns in rounds. Its planning is free. |
+| [`sloosh-taste`](packs/sloosh-taste/README.md) | One clear creative choice before you spend, and a separate review after. |
+
+### Make
+
+| Pack | What it does |
+|---|---|
+| `sloosh` | The core. Product images, ad variants, short videos, remixes, Spaces, batches, fixes. |
+| [`sloosh-ads`](packs/sloosh-ads/README.md) | Hook grids, comparison and testimonial ads, seasonal creatives, test plans, growth teardowns. Never posts. |
+| [`sloosh-brand`](packs/sloosh-brand/README.md) | Brand kits, logos, icons, brand boards, mockups, social profiles. |
+| [`sloosh-ecommerce`](packs/sloosh-ecommerce/README.md) | Listing sets, white backgrounds, colourways, try-on, lookbooks. |
+| [`sloosh-shopify`](packs/sloosh-shopify/README.md) | Catalog images, launch ads and product page videos for a Shopify store. Reads only. |
+| [`sloosh-image`](packs/sloosh-image/README.md) | Retouching, new backgrounds, reframing, style transfer, upscaling. |
+| [`sloosh-social`](packs/sloosh-social/README.md) | Carousels, Reels and Shorts, thumbnails, greeting cards with a song. |
+| [`sloosh-video`](packs/sloosh-video/README.md) | Product films, talking heads, captions, soundtracks, upscales and, in preview, microdramas. |
+| [`sloosh-studio`](packs/sloosh-studio/README.md) | Music, dubbing, cheap video drafts, recurring characters, new Spaces, explainers. |
+
+### Make on your computer
+
+These run commands on your computer, so they need an agent such as Claude Code. They ask before they install anything.
+
+| Pack | What it does | What it needs |
+|---|---|---|
+| [`sloosh-motion`](packs/sloosh-motion/README.md) | Stylised short films: reveals, beat-synced edits, kinetic type | Python 3.9 or later with numpy, OpenCV and SciPy, ffmpeg, Playwright |
+| [`sloosh-launch-film`](packs/sloosh-launch-film/README.md) | A launch film cut to your voiceover, in Remotion | Node.js, ffmpeg, Python 3 with numpy and Pillow. Larger companies need a Remotion licence |
+| [`sloosh-blender`](packs/sloosh-blender/README.md) | A shot planned in your own Blender, then a finished video | Claude Code, Node.js 20 or later, Blender 4.2 or later |
+
+### Remember
+
+| Pack | What it does |
+|---|---|
+| [`sloosh-warehouse`](packs/sloosh-warehouse/README.md) | Decision traces, approved rules, a tidy Warehouse with a map for agents, and a weekly review. |
+
+## Try saying
+
+- "Here is our website. Where do we start?"
+- "Use Sloosh to run /rev-growth on [brand]."
+- "Create three 9:16 ad variants for my summer sale on this sneaker."
+- "Turn my latest product image into a short video clip."
+- "Write a UGC storyboard for my face serum and make the shots."
+- "The label on that last image is wrong. Fix it and keep the rest."
+- "Find a Space in my workspace that makes product ad grids and tell me what a run costs."
+- "Dub our launch film into Spanish."
+- "Save what we decided today."
+- "How did we run this week?"
+
+<details>
+<summary><b>Remixing a video</b></summary>
 
 The remix skill runs the Shadow Clone Space on a short clip you give it. Your character takes the place of the person in the clip, with the same motion, camera and timing. The clip must be 4 to 30 seconds long and at most 64 MiB, as an .mp4 or .mov file. Upload the file, share a direct link to it, or paste a link to a public Instagram Reel or post or an X post, and Sloosh imports the clip. TikTok and YouTube links do not work yet: save the clip with the platform's own option first.
 
-## Sloosh for Shopify stores
-
-Sloosh for Shopify stores turns the products in a Shopify store into catalog images, launch ads with copy and short product page videos, from a brand kit that it saves once. It reads products and basic shop information only and never changes the store. It needs this core plugin. Install it after the core plugin:
-
-```
-/plugin install sloosh-shopify@sloosh
-```
-
-In Codex, run `codex plugin add sloosh-shopify@sloosh`. See [packs/sloosh-shopify/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-shopify/README.md) for its skills and how it gets products.
-
-## Sloosh motion films
-
-Sloosh motion films makes stylised short films on your computer: product reveals, beat-synced edits, software walkthroughs and feature announcements, kinetic typography, glitch, dot-matrix and morph films. When a shot is missing, Claude can make stills and clips with Sloosh after you approve each round's quote. The films render locally, so the pack runs in a coding agent that can run commands on your computer, such as Claude Code. It needs Python 3.9 or later with numpy, OpenCV and SciPy, ffmpeg, and Playwright with its Chromium browser. The agent asks you before it installs anything. It needs this core plugin. Install it after the core plugin:
-
-```
-/plugin install sloosh-motion@sloosh
-```
-
-In Codex, run `codex plugin add sloosh-motion@sloosh`. See [packs/sloosh-motion/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-motion/README.md) for its skills and how a film is made.
-
-## Sloosh launch films
-
-Sloosh launch films directs and renders a SaaS or product launch film with Remotion on your computer, cut to your voiceover, with a match cut on every scene change. It runs in a coding agent that can run commands on your computer, such as Claude Code. It needs Node.js, ffmpeg, and Python 3 with numpy and Pillow. It transcribes the voiceover with whisper-cpp and a speech model. The agent asks you before it installs either. It can use Sloosh images and clips for missing shots after you approve each quote. Remotion is free for individuals, non-profits and for-profit companies with up to three employees. Larger for-profit companies need a Remotion company license. It needs this core plugin. Install it after the core plugin:
-
-```
-/plugin install sloosh-launch-film@sloosh
-```
-
-In Codex, run `codex plugin add sloosh-launch-film@sloosh`. See [packs/sloosh-launch-film/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-launch-film/README.md) for what it needs and how a film is made.
-
-## Sloosh for Blender
-
-Sloosh for Blender plans a shot in your own Blender, then turns the previz into a finished video that follows its camera path, framing and layout. Claude blocks the scene, sets the camera move, checks the frames and renders a short grey clip in a Blender it starts in the background on your computer. You approve the price before anything is generated. It bundles a local server that runs only in Claude Code (Codex installs the skill but not the server), so it needs Claude Code with Node.js 20 or later, and Blender 4.2 or later. It needs this core plugin. Install it after the core plugin:
-
-```
-/plugin install sloosh-blender@sloosh
-```
-
-See [packs/sloosh-blender/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-blender/README.md) for what runs on your computer.
-
-## Sloosh performance ads
-
-Sloosh performance ads plans, writes, makes and tests performance ads. Its planning skills write ad concepts, ad copy, short video scripts, creative test plans and results retros, and cost nothing. Its making skills make hook grids, sale banners, before and after ads, comparison ads, reference ad remixes, recreated ads from a Reel or X link, testimonial ads and creator-style video ads, after you approve each round's quote. It never posts ads and never reads your ad accounts. It needs this core plugin. Install it after the core plugin:
-
-```
-/plugin install sloosh-ads@sloosh
-```
-
-In Codex, run `codex plugin add sloosh-ads@sloosh`. See [packs/sloosh-ads/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-ads/README.md) for its skills.
-
-## More packs
-
-These packs each need this core plugin. Install the ones you want after the core plugin, for example:
-
-```
-/plugin install sloosh-video@sloosh
-```
-
-In Codex, run `codex plugin add <pack>@sloosh`. Each pack's README lists its skills:
-
-- `sloosh-video`: [packs/sloosh-video/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-video/README.md)
-- `sloosh-image`: [packs/sloosh-image/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-image/README.md)
-- `sloosh-ecommerce`: [packs/sloosh-ecommerce/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-ecommerce/README.md)
-- `sloosh-brand`: [packs/sloosh-brand/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-brand/README.md)
-- `sloosh-social`: [packs/sloosh-social/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-social/README.md)
-- `sloosh-strategy`: [packs/sloosh-strategy/README.md](https://github.com/Shop-OS/sloosh-plugin/blob/main/packs/sloosh-strategy/README.md). Its skills plan work and cost nothing.
+</details>
 
 ## What the plugin sends
 
@@ -178,19 +212,8 @@ The core plugin runs no code on your computer and ships no scripts. Claude calls
 
 Each pack's README says what that pack sends and reads.
 
-## Example prompts
-
-- "Make a studio photo of my water bottle on a clean white background."
-- "Create three 9:16 ad variants for my summer sale on this sneaker."
-- "Find a Space in my workspace that makes product ad grids and tell me what a run costs."
-- "Turn my latest product image into a short video clip."
-- "Write a UGC storyboard for my face serum and make the shots."
-- "Remix this 15-second dance clip with my brand character."
-- "The label on that last image is wrong. Fix it and keep the rest."
+One pack has a hook. In Claude Code, `sloosh-warehouse` prints a fixed reminder after Sloosh work so Claude offers a save. It reads nothing and sends nothing. [See what it runs](packs/sloosh-warehouse/hooks/hooks.json).
 
 ## Support
 
-- Documentation: https://sloosh.ai/docs/mcp
-- Support: https://sloosh.ai/docs/support
-- Privacy policy: https://sloosh.ai/privacy-policy
-- Terms of use: https://sloosh.ai/terms-of-use
+[Documentation](https://sloosh.ai/docs/mcp) · [Support](https://sloosh.ai/docs/support) · [Privacy policy](https://sloosh.ai/privacy-policy) · [Terms of use](https://sloosh.ai/terms-of-use)
