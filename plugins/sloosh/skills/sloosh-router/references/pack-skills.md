@@ -20,6 +20,9 @@ Install a pack in Claude Code with /plugin install and the pack name, such as /p
 | `reference-ad-remix` | The user's product in the layout of an ad they share | Paid |
 | `testimonial-ads` | Review card ads that quote real reviews word for word | Paid |
 | `ugc-video-ad` | A finished creator-style ad from one Space run with a creator photo | Paid |
+| `script-writer` | A short video script with a hook, a middle and a call to action | Free |
+| `rev-growth` | A teardown of how a brand markets and grows, from its website, with a public link to share. It shows a plan with the likely cost and the most it can cost, and starts on one yes | Paid |
+| `recreate-ad` | The user's product in a recreated version of a Reel or X video they link | Paid |
 
 ## sloosh-brand: Sloosh brand
 
@@ -145,3 +148,39 @@ Raw talking-to-camera footage that the user shot goes to auto-edit, not to talki
 | `auto-edit` | A finished captioned cut of the user's own talking-to-camera footage: pauses and false starts cut, camera moves, kinetic type and a mastered mix | Paid |
 | `long-video-to-shorts` | Several vertical shorts cut from one long talking video the user owns: ranked best moments, a crop that follows the face, captions | Free |
 | `reel-export` | A vertical 1080x1920 file from a finished horizontal or square video | Paid |
+
+## sloosh-startup: Sloosh startup
+
+| Skill | Use it for | Cost |
+|---|---|---|
+| `startup-operator` | A founder with a wide goal: which stage they are at, the next step and a one-page plan | Free |
+| `brand-truth` | Who the product is for, the position, what can be claimed and the proof | Free |
+| `skill-finder` | An outside skill for a job Sloosh does not do, checked before it is installed | Free |
+
+## sloosh-studio: Sloosh studio
+
+| Skill | Use it for | Cost |
+|---|---|---|
+| `music-and-sound` | A music track or a sound effect on its own, with no video | Paid |
+| `dub-and-revoice` | A finished video in other languages, with subtitle files, or with new voices. A person on camera who needs matching lips goes to talking-head-video (sloosh-video) | Paid |
+| `draft-and-finish` | Cheap video drafts, then one final in full quality; HDR, frame rate and depth | Paid |
+| `recurring-cast` | The same character, product or place across many images and videos | Paid |
+| `space-builder` | A new reusable Space with a form, built from a result that worked | Paid tests |
+| `explainer-video` | A 15 to 60 second explainer from a website, rendered on Sloosh servers | Paid |
+
+## sloosh-taste: Sloosh taste
+
+| Skill | Use it for | Cost |
+|---|---|---|
+| `creative-contract` | One clear creative choice in six lines, before anything is made | Free |
+| `taste-review` | A verdict of keep, fix or remake on finished work, from a separate reviewer | Free |
+
+## sloosh-warehouse: Sloosh warehouse
+
+These skills read and write the workspace's brand memory.
+
+| Skill | Use it for | Cost |
+|---|---|---|
+| `warehouse-save` | A decision trace of the session, and new rules the user approves | Free |
+| `warehouse-sweep` | A tidy Warehouse and one map that agents read first | Free |
+| `warehouse-week` | A weekly page on the bets, where the effort went and what to do next | Free |
