@@ -1,6 +1,6 @@
 ---
 name: warehouse-week
-description: Tell a team how they ran their week, from the decision traces, results and rules in their Sloosh Warehouse: which bets they tested, where the effort went, what they learned and the one thing to do next. Use when the user asks for a weekly review, "how did we run this week", "what did we learn", or wants one every week. Not for results on a single batch of ads (creative-performance-retro in sloosh-ads) or tidying documents (warehouse-sweep).
+description: How did we do this week, really? One page on your bets, where the time went, what you learned and what to do next, from your Sloosh Warehouse. Use for a weekly review or "what did we learn?" Not for one batch of ad results (creative-performance-retro) or tidying up (warehouse-sweep).
 ---
 
 # The weekly review

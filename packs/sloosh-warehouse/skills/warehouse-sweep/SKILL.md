@@ -1,6 +1,6 @@
 ---
 name: warehouse-sweep
-description: Tidy the Sloosh Warehouse and rebuild its map, so people and agents find the right document first time. Finds duplicates, rules that disagree, stale facts, misfiled items and missing descriptions, then fixes only what the user approves. Use when the user asks to clean, organise, audit or index the Warehouse or brand memory, or says agents keep using the wrong or an old file. Not for saving a session (warehouse-save) or media files in the library (asset-manager).
+description: Two price lists, and Claude keeps quoting the old one? Time for a sweep. Finds duplicates, clashing rules and stale facts in the Sloosh Warehouse, fixes what you approve and redraws the map. Use to clean, organise or audit brand memory. Not for media files (asset-manager) or saving a session (warehouse-save).
 ---
 
 # Sweep the Warehouse

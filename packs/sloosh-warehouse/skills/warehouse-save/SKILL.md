@@ -1,6 +1,6 @@
 ---
 name: warehouse-save
-description: Save what a session decided to the Sloosh Warehouse, so the next one starts smarter. Writes a decision trace, and turns corrections, approvals and uploads into rules the user approves. Use at the end of a piece of Sloosh work, after several rounds of feedback, when the user uploads brand files or results, or when they say "remember this", "save this" or "log what we did". Not for tidying the Warehouse (warehouse-sweep) or a look back over the week (warehouse-week).
+description: Don't make Claude learn it twice. Saves what you decided, corrected and approved to the Sloosh Warehouse, with a short trace of why. Use at the end of a piece of work, or for "remember this", "save this" or "log what we did". Not for tidying up (warehouse-sweep) or the weekly review (warehouse-week).
 ---
 
 # Save to the Warehouse
