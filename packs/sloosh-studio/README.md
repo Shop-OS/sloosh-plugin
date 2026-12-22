@@ -1,6 +1,6 @@
 # Sloosh studio
 
-![You bring the idea. We'll bring the crew.](assets/banner.png)
+![You bring the idea. We’ll bring the crew.](assets/banner.png)
 
 Sloosh can do more than pictures. This pack adds the sound, the languages, the cheap first drafts, the faces that come back and the tools your team can reuse.
 
@@ -20,6 +20,14 @@ In the Claude app, open Customize, then Plugins. Add the marketplace Shop-OS/slo
 
 In Codex, run `codex plugin marketplace add Shop-OS/sloosh-plugin`, then `codex plugin add sloosh@sloosh` and `codex plugin add sloosh-studio@sloosh`.
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill draft-and-finish dub-and-revoice explainer-video music-and-sound recurring-cast space-builder -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What you get | Cost |
@@ -37,11 +45,11 @@ The core Sloosh plugin, connected, with spending turned on. Building Spaces also
 
 ## What it sends and reads
 
-The pack runs no code on your computer. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts and files you give it. Explainer videos render on Sloosh servers. Claude asks for consent before it uses a real person's face or voice.
+The pack runs no code on your computer. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts and files you give it. Explainer videos render on Sloosh servers. Your agent asks for consent before it uses a real person's face or voice.
 
 ## Spending
 
-Planning and quotes are free. Making something uses the credits and daily limit of the workspace you connect. Claude shows the price and asks before each piece of paid work. You set the daily limit in Sloosh settings. Claude cannot raise it.
+Planning and quotes are free. Making something uses the credits and daily limit of the workspace you connect. Your agent shows the price and asks before each piece of paid work. You set the daily limit in Sloosh settings. Your agent cannot raise it.
 
 ## Try saying
 
