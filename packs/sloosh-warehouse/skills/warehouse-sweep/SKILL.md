@@ -1,6 +1,6 @@
 ---
 name: warehouse-sweep
-description: Two price lists, and Claude keeps quoting the old one? Time for a sweep. Finds duplicates, clashing rules and stale facts in the Sloosh Warehouse, fixes what you approve and redraws the map. Use to clean, organise or audit brand memory. Not for media files (asset-manager) or saving a session (warehouse-save).
+description: Two price lists, and your agent keeps quoting the old one? Time for a sweep. Finds duplicates, clashing rules and stale facts in the Sloosh Warehouse, fixes what you approve and redraws the map. Use to clean, organise or audit brand memory. Not for media files (asset-manager) or saving a session (warehouse-save).
 ---
 
 # Sweep the Warehouse

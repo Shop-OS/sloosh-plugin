@@ -1,6 +1,6 @@
 ---
 name: warehouse-save
-description: Don't make Claude learn it twice. Saves what you decided, corrected and approved to the Sloosh Warehouse, with a short trace of why. Use at the end of a piece of work, or for "remember this", "save this" or "log what we did". Not for tidying up (warehouse-sweep) or the weekly review (warehouse-week).
+description: Don't make your agent learn it twice. Saves what you decided, corrected and approved to the Sloosh Warehouse, with a short trace of why. Use at the end of a piece of work, or for "remember this", "save this" or "log what we did". Not for tidying up (warehouse-sweep) or the weekly review (warehouse-week).
 ---
 
 # Save to the Warehouse
