@@ -1,6 +1,6 @@
 ---
 name: space-builder
-description: Build a reusable Sloosh Space from something that worked once, so anyone on the team can fill in a form and get the same quality. Plans the steps, starts from a template, tests cheaply and prepares it to publish to the workspace. Use when the user wants to turn a prompt or a process into a tool, template, recipe or workflow, make the same thing for many products, or build a canvas. Not for running a Space that exists (published-spaces) or running one over a list (batch-pipeline).
+description: It worked once. Make it a button. Turns a good prompt or process into a Sloosh Space your team can fill in and run. Use to build a template, tool, recipe or workflow. Not for running a Space that exists (published-spaces) or running one over a list (batch-pipeline).
 ---
 
 # Build a Space

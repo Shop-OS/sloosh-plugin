@@ -1,6 +1,6 @@
 ---
 name: music-and-sound
-description: Make a music track or a sound effect on its own with Sloosh, ready to lay under a film, an ad, a podcast or a game. Use when the user asks for background music, a jingle, a loop, a whoosh, an impact or room sound with no video. Not for a voiceover file or adding sound to a clip they already have (soundtrack-and-voice in sloosh-video), changing the language or voice in a video (dub-and-revoice) or a greeting card with a song (musical-card in sloosh-social).
+description: Just the sound, no video needed. Makes a music track, jingle, loop, whoosh, impact or room tone. Use for background music or a sound effect as its own file. Already have the clip, or need a voiceover? That's soundtrack-and-voice.
 ---
 
 # Music and sound

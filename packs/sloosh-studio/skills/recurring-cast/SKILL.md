@@ -1,6 +1,6 @@
 ---
 name: recurring-cast
-description: Keep the same character, product or place in every Sloosh image and video by saving it once as a named element and reusing it. Builds a reference sheet, tests that it holds, and files it by name. Use when the user wants a mascot, a brand character, a model who comes back, a hero product or a set used across a campaign or series, or says "the face keeps changing". Not for one image (product-imagery), a person speaking on camera (talking-head-video) or an episodic series (microdrama), both in sloosh-video.
+description: '"Why does her face keep changing?" Not any more. Saves a character, product or place once and reuses it in every image and video. Use for a mascot, a returning model, a hero product or a set across a campaign. Not for one image (product-imagery) or an episodic series (microdrama).'
 ---
 
 # Recurring cast

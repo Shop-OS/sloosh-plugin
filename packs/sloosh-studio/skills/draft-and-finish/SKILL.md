@@ -1,6 +1,6 @@
 ---
 name: draft-and-finish
-description: Try a video idea as a cheap low-resolution draft with Sloosh, choose the one that works, then render only that one in full quality, and finish it with HDR, a higher frame rate or a depth map. Use when the user wants to test several video ideas without paying full price for each, says "show me a rough version first", or needs a finished clip smoother, in HDR or as a depth pass. Not for sharpening alone (video-upscale-master in sloosh-video) or one simple clip (product-video).
+description: Try it cheap, then finish the good one. Makes rough low-res drafts of your video ideas and renders only the winner in full. Also does HDR, smoother frames and depth maps. Use for "show me a rough version first". Not for making a clip sharper (video-upscale-master) or one simple clip (product-video).
 ---
 
 # Draft and finish

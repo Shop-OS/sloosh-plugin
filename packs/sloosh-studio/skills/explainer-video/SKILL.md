@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: Make a finished 15 to 60 second product explainer with Sloosh: script, voice, motion graphics and music, built from a website and a few images. Sloosh renders it on its own servers, so nothing is installed. Use when the user wants a video that explains a product, app, feature or idea, or shows how something works. Not for a film rendered on their own computer (launch-film in sloosh-launch-film), a cinematic product shot (cinematic-product-film in sloosh-video) or a remix of a reference video (Calypso).
+description: '"So what does your product do?" Answer it in 15 to 60 seconds, with a script, voice, motion graphics and music, from your website. Use for a video that explains a product, app or idea. Nothing to install. Not for a film built on your own computer (launch-film) or a cinematic product film (cinematic-product-film).'
 ---
 
 # Explainer video

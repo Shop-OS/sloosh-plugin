@@ -1,6 +1,6 @@
 ---
 name: dub-and-revoice
-description: Put a finished video into another language, or give the people in it new voices, with Sloosh. Dubbing keeps the speakers' timing and returns subtitle files. Use when the user wants an ad, a demo or a founder video in Spanish, Hindi, German or another market's language, or wants a different voice or new lines in a clip they own. Not for a voice track alone (soundtrack-and-voice), captions in the same language (captions-subtitles) or a person on camera who needs matching lips (talking-head-video), both in sloosh-video.
+description: Your video, now in Hindi. Or Spanish, or German. Dubs a finished video with the speakers' timing and gives you subtitle files, or swaps the voice. Use for another language or a new voice in a clip you own. Lips need to match? That's talking-head-video. Same-language captions? That's captions-subtitles.
 ---
 
 # Dub and revoice
