@@ -5,7 +5,7 @@
         "url": "https://sloosh.ai"
     },
     "metadata": {
-        "description": "The Sloosh plugins for Claude: product images, ad variants, product videos, Sloosh Spaces and creative iteration, plus packs for Shopify stores, stylised motion films, launch films, performance ads, video, image editing, ecommerce and marketplace images, brand, social content and creative strategy."
+        "description": "The Sloosh plugins for Claude: product images, ad variants, product videos, Sloosh Spaces and creative iteration, plus packs for Shopify stores, stylised motion films, launch films, performance ads, video, image editing, ecommerce and marketplace images, brand, social content, creative strategy, startups, taste, studio sound and dubbing, and Warehouse care."
     },
     "plugins": [
         {
@@ -59,14 +59,34 @@
             "description": "Make social content with Sloosh: carousels, Reels and Shorts clips, and YouTube thumbnails. The assistant asks for your approval before any paid work."
         },
         {
+            "name": "sloosh-startup",
+            "source": "./packs/sloosh-startup",
+            "description": "Take a startup from a website to a weekly rhythm: brand truth, the next best step, and vetted outside skills when Sloosh has none. All skills are free."
+        },
+        {
             "name": "sloosh-strategy",
             "source": "./packs/sloosh-strategy",
             "description": "Plan creative work with Sloosh: a creative strategy from a brief, competitor creative teardowns, launch campaign plans and a campaign run across rounds. The assistant asks for your approval before any paid work."
         },
         {
+            "name": "sloosh-studio",
+            "source": "./packs/sloosh-studio",
+            "description": "Make music, sound, dubs, cheap video drafts, recurring characters, reusable Spaces and explainer videos with Sloosh. The assistant asks for your approval before any paid work."
+        },
+        {
+            "name": "sloosh-taste",
+            "source": "./packs/sloosh-taste",
+            "description": "Commit to one clear creative choice before you spend, and get a separate read-only review after. Both skills are free."
+        },
+        {
             "name": "sloosh-video",
             "source": "./packs/sloosh-video",
             "description": "Make product films, animations, morphs, motion copies, talking-head clips, captions and video edits and extensions with Sloosh. The assistant asks for your approval before any paid work."
+        },
+        {
+            "name": "sloosh-warehouse",
+            "source": "./packs/sloosh-warehouse",
+            "description": "Keep what your team decides. Save decision traces and approved rules to the Sloosh Warehouse, tidy it, map it for agents and review each week. All skills are free. One hook prints a reminder."
         }
     ]
 }

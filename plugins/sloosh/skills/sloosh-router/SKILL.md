@@ -70,6 +70,13 @@ These come with the core Sloosh plugin.
 
 For a short request that fits one row, follow the `product-imagery` skill, the `ad-variants` skill, the `product-video` skill, the `ugc-storyboard` skill, the `remix-video` skill, the `published-spaces` skill, the `creative-iteration` skill, the `batch-pipeline` skill or the `asset-manager` skill directly.
 
+## Goals wider than one output
+
+- A founder or a small team with a wide goal, such as "set us up", "help us launch" or "what should we do next?": startup-operator (sloosh-startup). It places the company, picks the next step and keeps the plan.
+- "Everything we make looks generic", or a hero, a launch film or a campaign that must stand out: creative-contract (sloosh-taste) before anything is made, then taste-review (sloosh-taste) after.
+- "Tear down our marketing", "/rev-growth" or a brand's website and how it grows: rev-growth (sloosh-ads). It shows its plan, the likely cost and the most it can cost before it starts.
+- "Save this", "log what we did", "clean up our brand memory" or "how did we run this week?": warehouse-save, warehouse-sweep or warehouse-week (sloosh-warehouse). All are free.
+
 ## Common chains
 
 Each step is its own skill with its own quote and approval. Name the pack of each pack skill.
@@ -81,15 +88,17 @@ Each step is its own skill with its own quote and approval. Name the pack of eac
 - Product launch: creative-strategy (sloosh-strategy), then `product-imagery`, then `ad-variants` and cinematic-product-film (sloosh-video), then creative-testing-plan (sloosh-ads). For a dated plan of every asset, use launch-campaign-plan (sloosh-strategy).
 - A Shopify store: start (sloosh-shopify). It audits the store and offers catalog images, launch ads and product page videos.
 - Motion film in the style of a reference: reference-to-motion, then sloosh-motion-director, then reel-export (sloosh-motion) for a vertical file.
+- A startup from its website: brand-truth, then startup-operator (sloosh-startup), then rev-growth (sloosh-ads), then the step the plan names.
+- One film for several markets: explainer-video, then dub-and-revoice (sloosh-studio).
 - Finished clip for social: captions-subtitles or soundtrack-and-voice (sloosh-video), then video-upscale-master (sloosh-video) for a sharper file.
 
 ## What no skill makes yet
 
-- A music track, a voice track or sound effects on their own, with no video. soundtrack-and-voice (sloosh-video) adds sound only to a clip the user has.
-- A new reusable recipe of the user's own. The `published-spaces` skill and the `batch-pipeline` skill run only Spaces that already exist.
 - A batch with no published Space that fits, outside a Shopify store. For a Shopify store, use catalog-shoot or pdp-video in the sloosh-shopify pack.
 
-Tell the user in plain words. Offer the nearest skill, such as `product-video` to make a clip first, then soundtrack-and-voice (sloosh-video) to add sound to it.
+- Jobs outside creative work, such as search ranking, email sending, conversion tracking, pricing or building a website.
+
+Tell the user in plain words. Offer the nearest skill. For a job outside creative work, skill-finder (sloosh-startup) can look for a good outside skill, check it and ask before it installs anything. Offer it once.
 
 ## Rights and consent
 
