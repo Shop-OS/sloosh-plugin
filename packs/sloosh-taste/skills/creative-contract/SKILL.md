@@ -1,6 +1,6 @@
 ---
 name: creative-contract
-description: Commit to one clear creative choice before anything is made with Sloosh, in six lines the user can agree or change. Names the look everyone in the category uses, refuses it, and sets the claim, the proof, the one bold move and the palette. Use before a hero image, an ad set, a film, a deck or a brand page that must stand out, or when the user says results look generic, safe or AI-made. Not for judging finished work (taste-review) or full campaign directions (creative-strategy in sloosh-strategy).
+description: Pick a side before you spend. Names the look everyone in your category uses, refuses it, and agrees one bold move with you in six lines. Use before a hero image, ad set, film or page that must stand out, or when work looks generic or AI-made. Not for judging finished work (taste-review) or full campaign directions (creative-strategy).
 ---
 
 # The creative contract

@@ -1,6 +1,6 @@
 ---
 name: taste-review
-description: A second pair of eyes on finished creative work. Judges images, ads, video frames, decks or pages against the brief and the brand, finds the marks of generic or AI-made work, and answers keep, fix or remake with a short list of fixes. Use after Sloosh makes something and before the user sees or ships it, or when they ask "is this good?", "which one?" or "why does this look AI?". Not for checking brand rules alone (brand-consistency-check in sloosh-brand) or making the fix (creative-iteration).
+description: A blunt friend with good eyes. Judges finished images, ads, video frames, decks or pages, spots what looks generic or AI-made, and says keep, fix or remake. Use for "is this good?", "which one?" or "why does this look AI?" Not for brand rules only (brand-consistency-check) or making the fix (creative-iteration).
 ---
 
 # Taste review
