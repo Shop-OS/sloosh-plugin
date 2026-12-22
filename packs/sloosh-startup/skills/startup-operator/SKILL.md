@@ -1,6 +1,6 @@
 ---
 name: startup-operator
-description: Run a startup's brand and marketing work with Sloosh from first link to weekly rhythm: know the brand, read the market, take a position, make the kit, launch, test, learn. Works out which stage the company is at, does the next useful thing and keeps the plan in the Warehouse. Use when a founder or small team says "set us up", "where do we start?", "help us launch or grow", "what should we do next?" or gives a website and a wide goal. Not for one clear output (sloosh-router or the making skill).
+description: New company, no idea what to do first? Start here. Works out your stage from your website, does the next useful thing, and keeps a one-page plan from brand to launch to weekly tests. Use for "set us up", "where do we start?" or "what next?" Not for one clear job (sloosh-router).
 ---
 
 # The startup operator

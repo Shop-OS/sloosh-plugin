@@ -1,6 +1,6 @@
 ---
 name: skill-finder
-description: Find a skill for a job Sloosh does not do itself, such as SEO, email, pricing, analytics or building a website. Checks what is installed, then a reviewed shortlist, then public skills on the web, reads what it finds, and recommends at most two with their risks. Installs only after a yes. Use when no Sloosh skill fits, or when the user asks "is there a skill for this?", "find me a skill" or wants a found skill checked for safety. Not for choosing between Sloosh skills (sloosh-router).
+description: Sloosh can't do that, but someone's skill can. Looks for one for SEO, email, pricing, analytics or websites, reads it first, and suggests two at most with their risks. Installs only after your yes. Use for "is there a skill for this?" or "is this skill safe?" Not for picking a Sloosh skill (sloosh-router).
 ---
 
 # Find the right skill

@@ -1,6 +1,6 @@
 ---
 name: brand-truth
-description: Write the facts every other piece of work leans on: what the product is, who buys it, the words they use, what it beats, what can be claimed and the proof. Drafts it from the site and files, has the user correct it, and saves it to the Sloosh Warehouse. Use when starting with a company, when copy or ads sound vague or make claims nobody checked, or for positioning, ideal customer or messaging. Not for colours, fonts and logos (brand-kit-extract in sloosh-brand).
+description: What are we, really? Writes down what you sell, who buys it, the words they use, what you beat and what you can prove, then saves it to the Warehouse. Use for positioning, ideal customer or messaging, or when claims go unchecked and copy sounds vague. Not for colours, fonts and logos (brand-kit-extract).
 ---
 
 # Brand truth
