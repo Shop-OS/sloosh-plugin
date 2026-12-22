@@ -1,8 +1,8 @@
 # Sloosh brand
 
-![Sloosh](assets/sloosh.png)
+![Look like yourself. Everywhere.](assets/banner.png)
 
-Sloosh brand helps you build a brand and keep it consistent. It adds nine skills to the core Sloosh plugin. Two skills work with the brand kit: one builds the kit from your website, brand guide or logo, and one checks finished images against it. These two cost nothing. Seven skills make brand work: logo concepts, brand boards, moodboards, icon sets, social profile kits, merch and packaging mockups and logo animations. They use a published Sloosh Space when one fits, and make the image or clip directly when none does. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
+Sloosh brand helps you build a brand and keep it consistent. It adds nine skills to the core Sloosh plugin. Two skills work with the brand kit: one builds the kit from your website, brand guide or logo, and one checks finished images against it. These two cost nothing. Seven skills make brand work: logo concepts, brand boards, moodboards, icon sets, social profile kits, merch and packaging mockups and logo animations. They use a published Sloosh Space when one fits, and make the image or clip directly when none does. Your agent shows you the quoted credits for each round of work and asks for your approval before it spends.
 
 Sloosh makes PNG images and video clips, not vector files. A designer can trace an approved logo or icon to SVG. The pack never posts to social platforms and never changes your website or store. For on-brand product photos, use the core plugin's product imagery skill. For posts and ads, use the core plugin's ad variants skill.
 
@@ -10,8 +10,8 @@ Sloosh makes PNG images and video clips, not vector files. A designer can trace 
 
 - The core Sloosh plugin, installed and connected to your Sloosh workspace. This pack uses the Sloosh tools from the core plugin.
 - A Sloosh workspace with spending enabled, for the skills that make images and clips. You set the daily allowance in Sloosh settings.
-- The right to use every logo, artwork, photo, brand guide and style reference that you give Claude. Claude asks you to confirm this before it imports or quotes any work that uses them.
-- The consent of any real person whose face appears in a logo, mascot photo or reference. Claude asks you to confirm this too.
+- The right to use every logo, artwork, photo, brand guide and style reference that you give your agent. Your agent asks you to confirm this before it imports or quotes any work that uses them.
+- The consent of any real person whose face appears in a logo, mascot photo or reference. Your agent asks you to confirm this too.
 
 ## Install in Claude Code
 
@@ -43,6 +43,14 @@ codex plugin add sloosh-brand@sloosh
 codex mcp login sloosh
 ```
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill brand-board brand-consistency-check brand-icon-set brand-kit-extract logo-animation logo-from-brief merch-packaging-mockups moodboard-exploration social-profile-kit -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What it makes | Cost |
@@ -59,7 +67,7 @@ codex mcp login sloosh
 
 ## Where the brand kit lives
 
-The brand-kit-extract skill saves the brand kit to your workspace's brand memory: the kit as a doc and its do and don't list as a rule. Later chats read it from there, with no Project. When a workspace admin runs it, the kit doc is marked read first, so every chat opens it. It uses the same format as the brand kit from the Shopify pack. For a Shopify store, use the brand kit skill in the Shopify pack. Claude shows you the draft kit and saves it only after you approve it.
+The brand-kit-extract skill saves the brand kit to your workspace's brand memory: the kit as a doc and its do and don't list as a rule. Later chats read it from there, with no Project. When a workspace admin runs it, the kit doc is marked read first, so every chat opens it. It uses the same format as the brand kit from the Shopify pack. For a Shopify store, use the brand kit skill in the Shopify pack. Your agent shows you the draft kit and saves it only after you approve it.
 
 If the connection has no memory tools, the skill writes the brand kit as a sloosh-brand.md file:
 
@@ -70,13 +78,13 @@ Every skill reads your workspace's brand memory first: its brand kit and rules. 
 
 ## What the pack sends and reads
 
-The pack runs no code on its own. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
+The pack runs no code on its own. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
 
 The pack reads only what you give it: logos, artwork, brand guides, brand text, product photos, finished images and the website pages you name. It does not post or upload to social platforms, and it does not change your website or store. It imports a logo, artwork or reference image into Sloosh only after you confirm you own it or have the right to use it. The brand-consistency-check skill adds an image to your Sloosh library only to look at it.
 
 ## Spending
 
-The brand-kit-extract and brand-consistency-check skills cost nothing. The skills that make images and clips use the credits and the daily spending allowance of the workspace you connect. Claude gets a quote before it makes anything. Claude groups the work into rounds of up to eight items. For each round, Claude shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, Claude gives you the Sloosh settings link and does not run the round. A changed brief or each new refine round needs a new quote and a new approval. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+The brand-kit-extract and brand-consistency-check skills cost nothing. The skills that make images and clips use the credits and the daily spending allowance of the workspace you connect. Your agent gets a quote before it makes anything. Your agent groups the work into rounds of up to eight items. For each round, your agent shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, your agent gives you the Sloosh settings link and does not run the round. A changed brief or each new refine round needs a new quote and a new approval. You set the daily allowance in Sloosh settings. Your agent cannot raise it, buy credits or change your plan.
 
 ## Example prompts
 

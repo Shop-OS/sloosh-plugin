@@ -1,6 +1,6 @@
 # Sloosh strategy
 
-![Sloosh](assets/sloosh.png)
+![Think first. Thinking is free.](assets/banner.png)
 
 Sloosh strategy helps you plan creative work before you spend. It adds four skills to the core Sloosh plugin. Three skills plan: a creative strategy from a brief, a teardown of competitor ads and a dated launch campaign plan. The fourth skill runs a campaign across rounds and sends each round to the skill that makes it. All four skills cost nothing. When a campaign runs, the producing skills show you the quoted credits for each round and ask for your approval before they spend.
 
@@ -10,7 +10,7 @@ The pack never posts ads, never reads your ad accounts and never changes a campa
 
 - The core Sloosh plugin, installed and connected to your Sloosh workspace. This pack uses the Sloosh tools from the core plugin.
 - A Sloosh workspace with spending enabled, for the rounds that make images and videos. You set the daily allowance in Sloosh settings.
-- The right to use every image, review and reference that you give Claude. Claude asks you to confirm this before it quotes any work that uses them.
+- The right to use every image, review and reference that you give your agent. Your agent asks you to confirm this before it quotes any work that uses them.
 
 ## Install in Claude Code
 
@@ -42,6 +42,14 @@ codex plugin add sloosh-strategy@sloosh
 codex mcp login sloosh
 ```
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill campaign-orchestrator competitor-creative-teardown creative-strategy launch-campaign-plan -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What it makes | Cost |
@@ -59,13 +67,13 @@ Every skill reads your workspace's brand memory first: its brand kit and rules. 
 
 ## What the pack sends and reads
 
-The pack runs no code on its own. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
+The pack runs no code on its own. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
 
 The pack reads only what you give it: briefs, product images, reviews, offers, dates and the competitor ads or public pages that you paste, upload or link. It does not search for, log in to or scrape ad accounts. It does not read analytics. It does not post or upload to ad accounts, even when an ads connector is present. It never sends a competitor ad to Sloosh. Competitor ads stay in the chat, and the teardown never copies a competitor's logo, copy, people or product shots.
 
 ## Spending
 
-The planning skills cost nothing. When the campaign orchestrator runs a round, the producing skills use the credits and the daily spending allowance of the workspace you connect. Claude gets a quote before it makes anything. Claude groups the work into rounds of up to eight items. For each round, Claude shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, Claude proposes cuts or gives you the Sloosh settings link, and does not run the round. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+The planning skills cost nothing. When the campaign orchestrator runs a round, the producing skills use the credits and the daily spending allowance of the workspace you connect. Your agent gets a quote before it makes anything. Your agent groups the work into rounds of up to eight items. For each round, your agent shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, your agent proposes cuts or gives you the Sloosh settings link, and does not run the round. You set the daily allowance in Sloosh settings. Your agent cannot raise it, buy credits or change your plan.
 
 ## Example prompts
 

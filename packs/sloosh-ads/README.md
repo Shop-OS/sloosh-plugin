@@ -1,8 +1,8 @@
 # Sloosh performance ads
 
-![Sloosh](assets/sloosh.png)
+![Ads people stop scrolling for.](assets/banner.png)
 
-Sloosh performance ads helps you plan, write, make and test performance ads. It adds fifteen skills to the core Sloosh plugin. Five skills plan and write: ad concepts, ad copy, short video scripts, creative test plans and results retros. These five cost nothing. One skill researches how a brand grows and writes a playbook from it. Nine skills make ads: hook grids, sale banners, seasonal creatives, before and after ads, comparison ads, reference ad remixes, recreated ads, testimonial ads and creator-style video ads. Most use a published Sloosh Space when one fits, and make the ad directly when none does. Recreate an ad breaks a shared ad down into timed beats and remakes each one with your product. Claude shows you the quoted credits for each round of work and asks for your approval before it spends.
+Sloosh performance ads helps you plan, write, make and test performance ads. It adds fifteen skills to the core Sloosh plugin. Five skills plan and write: ad concepts, ad copy, short video scripts, creative test plans and results retros. These five cost nothing. One skill researches how a brand grows and writes a playbook from it. Nine skills make ads: hook grids, sale banners, seasonal creatives, before and after ads, comparison ads, reference ad remixes, recreated ads, testimonial ads and creator-style video ads. Most use a published Sloosh Space when one fits, and make the ad directly when none does. Recreate an ad breaks a shared ad down into timed beats and remakes each one with your product. Your agent shows you the quoted credits for each round of work and asks for your approval before it spends.
 
 The pack never posts ads, never reads your ad accounts and never changes a campaign. For simple resized or restyled variants of one ad, use the core plugin's ad variants skill.
 
@@ -10,7 +10,7 @@ The pack never posts ads, never reads your ad accounts and never changes a campa
 
 - The core Sloosh plugin, installed and connected to your Sloosh workspace. This pack uses the Sloosh tools from the core plugin.
 - A Sloosh workspace with spending enabled, for the skills that make ads. You set the daily allowance in Sloosh settings.
-- The right to use every image, review and reference ad that you give Claude. Claude asks you to confirm this before it quotes any work that uses them.
+- The right to use every image, review and reference ad that you give your agent. Your agent asks you to confirm this before it quotes any work that uses them.
 
 ## Install in Claude Code
 
@@ -42,6 +42,14 @@ codex plugin add sloosh-ads@sloosh
 codex mcp login sloosh
 ```
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill ad-concepts ad-copy-variations ad-hook-matrix before-after-ad comparison-ad creative-performance-retro creative-testing-plan recreate-ad reference-ad-remix rev-growth sale-banner-set script-writer seasonal-creatives testimonial-ads ugc-video-ad -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What it makes | Cost |
@@ -68,13 +76,13 @@ Every skill reads your workspace's brand memory first: its brand kit and rules. 
 
 ## What the pack sends and reads
 
-The pack runs no code on its own. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
+The pack runs no code on its own. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp with the prompts, images and choices you give it, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace.
 
 The pack reads only what you give it: product images, reviews, offers, reference ads and results that you paste or upload. It does not read ad accounts or analytics. It does not post or upload to ad accounts, even when an ads connector is present. It imports a reference ad into Sloosh only when you own it or have the right to use it. Recreate an ad is the exception: it sends the ad you share to Sloosh for a breakdown, and for another brand's ad it borrows only the structure and pacing, never the logos, people or copy. The growth teardown is the other exception: Sloosh collects a brand's public pages, ads and posts and saves them to your workspace's Warehouse, marked as another brand's work to use for structure only.
 
 ## Spending
 
-The planning skills cost nothing. The skills that make ads use the credits and the daily spending allowance of the workspace you connect. Claude gets a quote before it makes anything. Claude groups the work into rounds of up to eight items. For each round, Claude shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, Claude gives you the Sloosh settings link and does not run the round. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+The planning skills cost nothing. The skills that make ads use the credits and the daily spending allowance of the workspace you connect. Your agent gets a quote before it makes anything. Your agent groups the work into rounds of up to eight items. For each round, your agent shows the quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, your agent gives you the Sloosh settings link and does not run the round. You set the daily allowance in Sloosh settings. Your agent cannot raise it, buy credits or change your plan.
 
 ## Example prompts
 

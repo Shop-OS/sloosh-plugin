@@ -1,8 +1,8 @@
 # Sloosh launch films
 
-![Sloosh](assets/sloosh.png)
+![The big one. Cut to your voice.](assets/banner.png)
 
-Sloosh launch films directs and renders a SaaS or product launch film with Remotion on your computer. It adds one skill to the core Sloosh plugin. Claude transcribes your voiceover, plans the film on its word timings, builds each scene in a Remotion project and puts a match cut on every scene change. It adds sound only from your own effects library, and masters the film to 1080p or 4K. When a shot is missing, Claude can make a product image or a short clip with Sloosh. Claude shows you the quoted credits for each piece of Sloosh work and asks for your approval before it spends.
+Sloosh launch films directs and renders a SaaS or product launch film with Remotion on your computer. It adds one skill to the core Sloosh plugin. Your agent transcribes your voiceover, plans the film on its word timings, builds each scene in a Remotion project and puts a match cut on every scene change. It adds sound only from your own effects library, and masters the film to 1080p or 4K. When a shot is missing, your agent can make a product image or a short clip with Sloosh. Your agent shows you the quoted credits for each piece of Sloosh work and asks for your approval before it spends.
 
 The pack never posts a film and never uploads to a social account.
 
@@ -10,12 +10,12 @@ The pack never posts a film and never uploads to a social account.
 
 - A coding agent that runs commands on your own computer, such as Claude Code. The film renders locally. In the Claude app, use the core Sloosh plugin's product video skill for a single clip instead.
 - Node.js with `npx`, ffmpeg, and Python 3 with numpy and Pillow.
-- whisper-cpp and a speech model, to transcribe the voiceover. Claude asks you before it installs either.
+- whisper-cpp and a speech model, to transcribe the voiceover. Your agent asks you before it installs either.
 - A Remotion company license if your company is for-profit and has more than three employees. Remotion is free for individuals, non-profits and companies with up to three employees.
 - For Sloosh shots: the core Sloosh plugin, installed and connected, and a Sloosh workspace with spending enabled.
-- The right to use every recording, video, logo, image and sound that you give Claude.
+- The right to use every recording, video, logo, image and sound that you give your agent.
 
-Claude asks you before it installs anything. The pack's scripts never download or install anything by themselves.
+Your agent asks you before it installs anything. The pack's scripts never download or install anything by themselves.
 
 ## Install in Claude Code
 
@@ -38,6 +38,14 @@ codex plugin add sloosh-launch-film@sloosh
 codex mcp login sloosh
 ```
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill launch-film -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What it makes | Cost |
@@ -46,11 +54,11 @@ codex mcp login sloosh
 
 ## What the pack sends and reads
 
-The skill includes scripts and a Remotion project template. They run on your computer only when you ask for a film. They read the voiceover, videos, images and sound effects in the folder you name. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp only for the images and clips you approve, with the prompts and images you give it. Sloosh stores the images and videos it makes in your workspace.
+The skill includes scripts and a Remotion project template. They run on your computer only when you ask for a film. They read the voiceover, videos, images and sound effects in the folder you name. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp only for the images and clips you approve, with the prompts and images you give it. Sloosh stores the images and videos it makes in your workspace.
 
 ## Spending
 
-The film itself costs no Sloosh credits. Each Sloosh image or clip for a missing shot uses the credits and the daily spending allowance of the workspace you connect. Claude gets a quote first, shows you the quoted credits and asks for your approval. You set the daily allowance in Sloosh settings. Claude cannot raise it, buy credits or change your plan.
+The film itself costs no Sloosh credits. Each Sloosh image or clip for a missing shot uses the credits and the daily spending allowance of the workspace you connect. Your agent gets a quote first, shows you the quoted credits and asks for your approval. You set the daily allowance in Sloosh settings. Your agent cannot raise it, buy credits or change your plan.
 
 ## Example prompts
 

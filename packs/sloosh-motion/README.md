@@ -1,8 +1,8 @@
 # Sloosh motion films
 
-![Sloosh](assets/sloosh.png)
+![Short films that move on the beat.](assets/banner.png)
 
-Sloosh motion films makes stylised short films on your computer: product reveals, beat-synced edits, software walkthroughs and feature announcements, kinetic typography, glitch, dot-matrix and morph films. It also edits your own talking-to-camera footage into a finished cut. It adds sixteen skills to the core Sloosh plugin. One skill directs the film and picks the style. Seven skills make each style. One skill builds a film entirely in code, in Remotion or HTML pages. One skill edits a talking-head take: it cuts pauses and false starts and adds captions, camera moves and kinetic type. One skill cuts a long talking video, such as a podcast, into several vertical shorts, and edits each one with that skill. Five skills help around the film: animated charts, still plates, vertical exports, a style guide and shot list from a reference video, and a catalog of named motion effects. The style guide and the catalog cost nothing and work in any host. Claude plans the film on a beat grid, builds the type and interface layers as HTML, composites the frames in Python, adds synthesised sound and checks the result with ffmpeg. When a shot is missing, Claude can make stills and clips with Sloosh. Claude shows you the quoted credits for each round of Sloosh work and asks for your approval before it spends.
+Sloosh motion films makes stylised short films on your computer: product reveals, beat-synced edits, software walkthroughs and feature announcements, kinetic typography, glitch, dot-matrix and morph films. It also edits your own talking-to-camera footage into a finished cut. It adds sixteen skills to the core Sloosh plugin. One skill directs the film and picks the style. Seven skills make each style. One skill builds a film entirely in code, in Remotion or HTML pages. One skill edits a talking-head take: it cuts pauses and false starts and adds captions, camera moves and kinetic type. One skill cuts a long talking video, such as a podcast, into several vertical shorts, and edits each one with that skill. Five skills help around the film: animated charts, still plates, vertical exports, a style guide and shot list from a reference video, and a catalog of named motion effects. The style guide and the catalog cost nothing and work in any host. Your agent plans the film on a beat grid, builds the type and interface layers as HTML, composites the frames in Python, adds synthesised sound and checks the result with ffmpeg. When a shot is missing, your agent can make stills and clips with Sloosh. Your agent shows you the quoted credits for each round of Sloosh work and asks for your approval before it spends.
 
 The pack never posts a film and never uploads to a social account. Every number in an animated chart stays exactly as you give it.
 
@@ -12,13 +12,13 @@ The pack never posts a film and never uploads to a social account. Every number 
 - Python 3.9 or later with numpy, OpenCV and SciPy, and ffmpeg.
 - Playwright with its Chromium browser, to render the HTML type layers, charts and overlays.
 - For auto-edit and long-video-to-shorts: macOS on Apple Silicon with the Xcode command line tools. Apple Vision makes the speaker matte and the face and hand tracks. On another system, auto-edit makes only the transcript and the cut, and long-video-to-shorts makes centre-cropped shorts without captions.
-- For auto-edit and long-video-to-shorts: a local speech-to-text model on your computer, such as mlx-whisper or faster-whisper with its model folder. Claude asks you before it installs a transcriber or downloads a speech model.
-- For a Remotion film only: Node.js. Claude asks you before it adds Remotion to the film project. Remotion needs a company license for companies with more than three employees.
+- For auto-edit and long-video-to-shorts: a local speech-to-text model on your computer, such as mlx-whisper or faster-whisper with its model folder. Your agent asks you before it installs a transcriber or downloads a speech model.
+- For a Remotion film only: Node.js. Your agent asks you before it adds Remotion to the film project. Remotion needs a company license for companies with more than three employees.
 - Optional: rembg for product cutouts, and Kokoro or Piper for a voice-over.
 - For Sloosh shots: the core Sloosh plugin, installed and connected, and a Sloosh workspace with spending enabled.
-- The right to use every photo, logo, video, track and reference that you give Claude. Claude asks you to confirm this before it quotes any work that uses them.
+- The right to use every photo, logo, video, track and reference that you give your agent. Your agent asks you to confirm this before it quotes any work that uses them.
 
-Claude asks you before it installs anything, and it suggests a virtual environment. The pack's scripts never download or install anything by themselves.
+Your agent asks you before it installs anything, and it suggests a virtual environment. The pack's scripts never download or install anything by themselves.
 
 ## Install in Claude Code
 
@@ -52,6 +52,14 @@ codex plugin add sloosh-motion@sloosh
 codex mcp login sloosh
 ```
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill animated-chart aura-farming-edit auto-edit dot-matrix-particles glitch-fx kinetic-typography long-video-to-shorts morph-shapeshift motion-effects-library motion-film-code motion-plates product-reveal reel-export reference-to-motion saas-product-video sloosh-motion-director -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What it makes | Cost |
@@ -68,32 +76,32 @@ codex mcp login sloosh
 | motion-plates | Matched still plates in 16:9, 9:16 and 1:1: backgrounds with room for type, textures, cut-outs and logos in a material. | Paid |
 | motion-film-code | A motion film built entirely in code, with no voice-over: a type, UI or vector-logo sting, a seamless loop, or a scored 20 to 45 s film with exact UI and words. It renders in Remotion or HTML seek(t) pages on your computer, with optional Sloosh plates and clips. | Paid |
 | auto-edit | A finished vertical or wide cut of your own talking-to-camera footage, edited on your computer: pauses and false starts cut, word-by-word captions, camera moves, depth of field, kinetic type and a mastered mix. A Sloosh world edit of the room and sound from a Space are optional. | Paid |
-| long-video-to-shorts | Several vertical shorts cut from one long talking video you own, such as a podcast or a webinar, on your computer: Claude ranks the best moments, you choose, and each short gets a crop that follows the speaker's face and word-by-word captions. Paid steps happen only inside auto-edit, with their own approval. An optional voiceover comes from the soundtrack-and-voice skill in the sloosh-video pack, with its own quote and approval. | Free |
+| long-video-to-shorts | Several vertical shorts cut from one long talking video you own, such as a podcast or a webinar, on your computer: your agent ranks the best moments, you choose, and each short gets a crop that follows the speaker's face and word-by-word captions. Paid steps happen only inside auto-edit, with their own approval. An optional voiceover comes from the soundtrack-and-voice skill in the sloosh-video pack, with its own quote and approval. | Free |
 | reel-export | A 1080x1920 vertical version of a finished video, with a hook and logos in the safe zone. A vertical cover still from Sloosh is paid. | Free |
 | reference-to-motion | A style guide and a shot list from a reference video you own or may study: pacing, cuts, camera, type, colour, sound and what not to copy. It hands the plan to motion-replicate or a film skill. | Free |
 | motion-effects-library | A lookup catalog of over 400 named motion effects: what each one looks like, when to use it, its timing and the skill that makes it. | Free |
 
 ## Where the brand kit lives
 
-Every skill reads your workspace's brand memory first: its brand kit and rules. If it is missing or empty, a sloosh-brand.md file, Project knowledge or pasted text works too. Claude uses its colours, fonts and logo. A brand kit is optional.
+Every skill reads your workspace's brand memory first: its brand kit and rules. If it is missing or empty, a sloosh-brand.md file, Project knowledge or pasted text works too. Your agent uses its colours, fonts and logo. A brand kit is optional.
 
 ## How a film is made
 
-1. Claude asks for the brief: the product, the words, the format (9:16, 16:9, 1:1 or 4:5), the length and any music you have.
-2. Claude sets up a film folder in your project. It holds the timeline, the type layers, the fonts, the shots and the output.
-3. Claude writes the treatment and the timeline on the beat grid and makes placeholder shots, so you can see the cut before any spending.
-4. If shots are missing, Claude plans Sloosh stills or clips in rounds of up to eight, quotes each round and waits for your approval.
-5. Claude renders, mixes the sound and checks every frame of the final file.
+1. Your agent asks for the brief: the product, the words, the format (9:16, 16:9, 1:1 or 4:5), the length and any music you have.
+2. Your agent sets up a film folder in your project. It holds the timeline, the type layers, the fonts, the shots and the output.
+3. Your agent writes the treatment and the timeline on the beat grid and makes placeholder shots, so you can see the cut before any spending.
+4. If shots are missing, your agent plans Sloosh stills or clips in rounds of up to eight, quotes each round and waits for your approval.
+5. Your agent renders, mixes the sound and checks every frame of the final file.
 
 ## What the pack sends and reads
 
-The film work runs on your computer and stays in your project folder. Claude calls the Sloosh server at https://mcp.sloosh.ai/mcp only for Sloosh stills, clips and plates, with the prompts and images you approve, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace, and Claude downloads the ones the film uses into the film folder.
+The film work runs on your computer and stays in your project folder. Your agent calls the Sloosh server at https://mcp.sloosh.ai/mcp only for Sloosh stills, clips and plates, with the prompts and images you approve, using the access you grant when you connect. Sloosh stores the images and videos it makes in your workspace, and your agent downloads the ones the film uses into the film folder.
 
 The pack reads only what you give it: photos, logos, screens, videos, tracks, numbers and references that you paste or upload. It does not post films or upload them to a social account.
 
 ## Spending
 
-Sloosh uses the credits and the daily spending allowance of the workspace you connect. Claude gets a quote for each item before it makes anything. For each round, Claude shows each item with its quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, Claude gives you the Sloosh settings link and does not run the round. Claude cannot raise the allowance, buy credits or change your plan. A film made only from your own photos and footage costs nothing in Sloosh. Animated charts, kinetic type and vertical exports cost nothing unless you ask for a Sloosh still or plate.
+Sloosh uses the credits and the daily spending allowance of the workspace you connect. Your agent gets a quote for each item before it makes anything. For each round, your agent shows each item with its quoted credits and the round total, and asks for one approval. A Space run also shows the most it can hold. If the round total is more than the allowance left today, your agent gives you the Sloosh settings link and does not run the round. Your agent cannot raise the allowance, buy credits or change your plan. A film made only from your own photos and footage costs nothing in Sloosh. Animated charts, kinetic type and vertical exports cost nothing unless you ask for a Sloosh still or plate.
 
 ## Fonts and third-party code
 
