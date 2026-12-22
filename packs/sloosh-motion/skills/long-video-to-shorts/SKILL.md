@@ -1,6 +1,6 @@
 ---
 name: long-video-to-shorts
-description: Cut one long talking video the user owns, such as a podcast, a webinar, an interview or a vlog, into several vertical shorts for Reels, TikTok and YouTube Shorts on the user's own computer. It transcribes the whole video locally, ranks the strongest self-contained moments, lets the user pick them, then hands each one to the auto-edit skill for a 9:16 crop that follows the speaker's face, word-by-word captions and a clean mix. It can add an optional voiceover through the soundtrack-and-voice skill. Use when the user wants clips, highlights or shorts pulled out of a long recording and can run shell commands on a Mac. Not for one short raw take (use auto-edit), a vertical re-export of one finished video (reel-export), a new clip from a product photo (reels-shorts-clip) or a public video the user does not own.
+description: One long podcast in, a week of shorts out. Finds the best moments in your podcast, webinar, interview or vlog, you pick, and it makes vertical clips with captions on your Mac. Use for clips or highlights from a long recording you own. Not for one short take (auto-edit).
 ---
 
 # Long video to shorts

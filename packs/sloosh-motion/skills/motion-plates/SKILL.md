@@ -1,6 +1,6 @@
 ---
 name: motion-plates
-description: Make the still plates for a motion film with Sloosh: backgrounds and hero surfaces with an empty zone for type, seamless textures, product cut-outs on a transparent background, 3D-look hero renders and logos in a material. It makes matched sets in 16:9, 9:16 and 1:1, up to 4K, with each file named by shot id for a code, Remotion or After Effects edit. Use when a motion brief lists plates, or a motion designer wants backgrounds, surfaces, textures or cut-outs to animate over, and the Sloosh tools are connected. Not for a finished motion film (use the sloosh-motion-director skill), a product photo as the final deliverable (use product-imagery) or finished ad images (use ad-variants).
+description: The backgrounds your motion designer keeps asking for. Matched plates with space for type, seamless textures, product cut-outs and 3D-look heroes, up to 4K, named by shot. Use for stills to animate over in code, Remotion or After Effects. Not for the finished film (sloosh-motion-director) or product photos (product-imagery).
 ---
 
 # Motion plates

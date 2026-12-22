@@ -1,6 +1,6 @@
 ---
 name: blender-previz
-description: Plan a shot in the user's own Blender and turn the previz into a finished video with Sloosh that follows its camera move. Use when the user asks for a previz, a camera move such as a dolly, orbit, crane, truck or flyover, a shot blocked in 3D or in Blender, or a video whose camera path must follow a plan, even if they never say previz or Blender. Not for a clip from a prompt or a still with no planned camera path (use product-video), for an edit of a clip the user already has, or for a motion film rendered in code.
+description: Plan the camera move in your own Blender, then let Sloosh make it look real. Use for a previz, dolly, orbit, crane, truck or flyover, or any video where the camera must follow a path, even if nobody says Blender. Not for a simple clip from a photo (product-video).
 ---
 
 # Previz in Blender

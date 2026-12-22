@@ -1,6 +1,6 @@
 ---
 name: reframe-outpaint
-description: Change only the frame of one existing finished image with Sloosh and keep its pixels or its layout, such as outpainting a landscape photo to a 9:16 story, extending a background so the product is not at the edge, or recomposing one finished ad for another placement size. Use when the user already has the finished image and wants that same picture in a new aspect ratio or a larger frame, such as make it vertical, extend the background or fit this ad to Stories, and the Sloosh tools are connected. Not for new ad creative made from product photos, with a fresh plate and copy for each placement (use ad-variants), for higher resolution (use upscale-and-finish) or for changing what is in the picture (use image-edit-retouch).
+description: Same picture, new shape. Turns a landscape into a story, adds room round the product, or refits a finished ad to another size. Use for "make it vertical", "extend the background" or "fit this to Stories". Not for a new ad from product photos (ad-variants) or more pixels (upscale-and-finish).
 ---
 
 # Reframe and outpaint

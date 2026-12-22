@@ -1,6 +1,6 @@
 ---
 name: carousel-builder
-description: Make a swipe-through carousel post of 4 to 10 slides with Sloosh, for Instagram or a LinkedIn document post. All slides share one look, and the cover stops the scroll on its own. It starts from product photos and the story to tell. Use when the user asks for a carousel, a slide-by-slide post, a swipe post or to break a list, tips or a walkthrough into slides, and the Sloosh tools are connected. Not for one ad image or one ad in several sizes (use ad-variants) or a single product photo (use product-imagery).
+description: Keep them swiping. Makes a 4 to 10 slide carousel for Instagram or LinkedIn, one look throughout, with a cover that stops the scroll. Use for a carousel, a swipe post, or turning a list or tips into slides. Not for one image (ad-variants).
 ---
 
 # Carousel builder

@@ -1,6 +1,6 @@
 ---
 name: social-profile-kit
-description: Make a matching set of social profile images with Sloosh from a logo and brand colours, such as a circle-safe profile picture, Instagram highlight covers and banners for LinkedIn, X, YouTube and Facebook, with the pixel size to export each one to. Use when the user asks for a profile picture, highlight covers, a channel banner, a LinkedIn or X header or to set up or refresh their social profiles, and the Sloosh tools are connected. Not for posts or ads (use ad-variants), a new logo (use logo-from-brief) or the icon set itself (use brand-icon-set).
+description: Your profiles, all dressed the same. A profile picture that survives the circle crop, highlight covers, and banners for LinkedIn, X, YouTube and Facebook in the right sizes. Use for setting up or refreshing social profiles. Not for posts or ads (ad-variants).
 ---
 
 # Social profile kit

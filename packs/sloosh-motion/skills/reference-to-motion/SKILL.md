@@ -1,6 +1,6 @@
 ---
 name: reference-to-motion
-description: Study a reference video, reel or ad that the user owns or may study, and write a style guide and a shot list for the user's own piece. The guide covers pacing, cuts and transitions, camera moves, type, colour and light, sound and the one idea of the reference. It takes the grammar, never the content, copy, logos, music or people. Then it hands off, to the sloosh-video motion-replicate skill to give the same moves to the user's subject, or to sloosh-motion-director or one sloosh-motion style skill to make a new film in that style. Use when the user says break down this reference, analyse this reel, what makes this ad work, match this style or copy the rhythm of this edit and wants the plan first. It works in any chat app, makes no images or videos and spends nothing. Not for making the film now (sloosh-motion-director), copying the moves onto a subject now (motion-replicate) or restyling the user's own clip (video-extend-edit).
+description: Why does this video work so well? Breaks down a reel or ad into pacing, cuts, camera, type and sound, then writes a shot list for yours. Use for "break down this reference" or "match this style" when you want the plan first. Free, makes no video. Want the moves copied right now? That's motion-replicate.
 ---
 
 # Reference to motion

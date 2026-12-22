@@ -1,6 +1,6 @@
 ---
 name: fashion-lookbook-set
-description: Make a fashion lookbook or on-model catalogue set with Sloosh that reads as one shoot. The same model wears one or more garments across a planned shot list of studio poses, editorial locations or a pose contact sheet, with the same face, the same light and optional short lookbook clips. Use when the user wants a lookbook, an on-model catalogue shoot for a collection, editorial fashion frames or several matching poses of a garment on a model, and the Sloosh tools are connected. Not for one garment shown once on one person (the virtual try-on skill), the garment alone with no model (the ghost mannequin skill or product-imagery), an ad with text in the image (ad-variants), or product photos of many store products with no model (the Shopify catalog shoot skill, if installed).
+description: One model, one shoot, a whole lookbook. Same face and light across studio poses, editorial spots or a contact sheet, with short clips if you want them. Use for a lookbook, on-model catalogue or several poses. Not for one garment on one person (virtual-try-on) or no model at all (ghost-mannequin).
 ---
 
 # Fashion lookbook set

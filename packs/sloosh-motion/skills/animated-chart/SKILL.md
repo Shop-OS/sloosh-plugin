@@ -1,6 +1,6 @@
 ---
 name: animated-chart
-description: Make an animated bar chart, trend line, count-up number, before-and-after stat or milestone reveal as a short seamless loop built in code. Every value stays exactly as the user gave it. It delivers an HTML page that plays the loop, plus an MP4 and a GIF when a coding agent runs on the user's computer. Use when the user asks to animate a chart, a graph, a KPI, a results post, growth numbers or a milestone such as followers, revenue or customers, for a post, a Reel or a deck. It works without Sloosh. It can add one infographic still or one background plate when the Sloosh tools are connected. Not for AI video of data (the values would change), a type-only stat promo or offer reel with no chart (use kinetic-typography), a static ad layout (use ad-variants) or a dashboard inside a product demo (use saas-product-video).
+description: Make your numbers move without changing a single one. Bars, trend lines, count-ups and milestones as a short loop, built in code. Use to animate a chart, KPI, growth number or follower milestone for a post or deck. Works without Sloosh. Not for a stat that's only words (kinetic-typography).
 ---
 
 # Animated chart

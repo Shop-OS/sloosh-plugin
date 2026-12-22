@@ -1,6 +1,6 @@
 ---
 name: transitions-and-morphs
-description: Make one short generated clip with Sloosh that moves from a start frame to an end frame. Use it for a colourway change, a before-and-after, a day-to-dusk shift, a pose-to-pose move or a match-cut bridge between two shots. Use when the user has or wants two frames and asks for the motion between them or a morph from frame A to frame B, and the Sloosh tools are connected. Not for animating a single image (use product-video), a multi-look morph film or a shape, logo or UI morph rendered in code on the user's computer (use morph-shapeshift in the sloosh-motion pack), or planning and joining the cuts of a film (use launch-film in the sloosh-launch-film pack).
+description: You have frame A and frame B. This makes the bit in between. Use for a colour change, before and after, day to dusk, a new pose or a match cut, as one short clip. Not for a film full of morphs (morph-shapeshift) or moving a single photo (product-video).
 ---
 
 # Transitions and morphs

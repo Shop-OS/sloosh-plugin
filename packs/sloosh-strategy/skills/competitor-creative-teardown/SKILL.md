@@ -1,6 +1,6 @@
 ---
 name: competitor-creative-teardown
-description: Tear down competitor ads that the user pastes, or public pages they link, into an inventory, a pattern table, the gaps and 3 to 6 concept seeds that borrow structure and never assets. Each ad is read for its hook, format, proof, offer, visual world and likely funnel role. Use when the user shares a set of rival or competitor ads, ad library screenshots or a rival's reel and asks what they are doing, what repeats or what we can learn from them, and the Sloosh tools are connected. Not for angles from our own reviews and proof (use the creative-strategy skill), not for remixing one shared ad into our own product (the reference ad remix skill in the Sloosh Ads pack, if installed), not for a comparison ad against a named rival, and not for pricing or positioning research. It makes no images or videos.
+description: What are your rivals' ads up to? Paste a few and see the hooks, offers and patterns, the gaps they left, and 3 to 6 ideas for you. Use for competitor ads or ad library screenshots. Text only. Not for how a whole brand grows (rev-growth) or remaking one ad (reference-ad-remix).
 ---
 
 # Competitor creative teardown

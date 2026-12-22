@@ -1,6 +1,6 @@
 ---
 name: brand-kit-extract
-description: Build or update a brand kit from brand material outside Shopify, such as a website, a PDF or pasted brand guide, logo files or brand text, and save it to the workspace's brand memory or a sloosh-brand.md file. It records the colours, fonts, voice, photo style, rules, channels and Sloosh reference assets in the same format as the Shopify brand kit, so later Sloosh work stays on brand. Use when the user wants to pull their brand from a website or a brand guide into a kit, has no brand kit yet and wants one from their colours or logo, or wants to update the kit after a rebrand, and the Sloosh tools are connected. For a Shopify store, use the brand kit skill in the Sloosh for Shopify pack instead. Not for on-brand images from an existing kit (use product-imagery), a visual brand board image (use brand-board), a new logo (use logo-from-brief) or a check of finished work against the kit (use brand-consistency-check).
+description: Point it at your website, brand PDF or logo and get a brand kit back, with colours, fonts, voice, photo style and rules. Saved, so later work stays on brand. Use for "pull our brand from our site", a first kit or a rebrand. On Shopify? Use brand-kit. Not for positioning and proof (brand-truth).
 ---
 
 # Brand kit extract

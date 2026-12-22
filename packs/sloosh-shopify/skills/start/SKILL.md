@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start here to use Sloosh with a Shopify store. It checks the connections, finds or makes the brand kit, audits the store's images for free and offers catalog images, launch ads or product page videos. Use when the user wants to set up Sloosh for their Shopify store, asks what Sloosh can do for their store, asks for a store audit or what imagery their store is missing, or wants catalog images, ads and clips together for several store products, and the Sloosh tools are connected. Not for one kind of asset alone (use catalog-shoot, launch-ads or pdp-video), and not for SEO, speed or checkout.
+description: Got a Shopify store? Start here. Checks your setup, sorts out the brand kit, looks over your store's images for free and shows what's missing. Use to set up Sloosh for a store, audit store images, or get photos, ads and clips together. Not for SEO, speed or checkout.
 ---
 
 # Sloosh for Shopify: start

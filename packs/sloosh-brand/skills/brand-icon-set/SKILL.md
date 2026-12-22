@@ -1,6 +1,6 @@
 ---
 name: brand-icon-set
-description: Make a matching set of brand icons with Sloosh from a logo and a list of icon names, drawn in the logo's colours and stroke style, as grid sheets of up to nine icons each. It suits trust and feature icons for a product page, story highlight icons and app or site pictograms. The icons come as PNG images, not vector files. Use when the user asks for icons, an icon set, pictograms or icons that match the logo, and the Sloosh tools are connected. Not for a new logo (use logo-from-brief), profile images, banners or highlight covers laid out for a channel (use social-profile-kit), or a brand overview page (use brand-board).
+description: Icons that look like they belong to your logo. Makes a matching set in its colours and line style, up to nine a sheet, as PNGs. Use for icons, pictograms, trust badges or story highlight icons. No vector files. Not for a logo (logo-from-brief) or finished highlight covers (social-profile-kit).
 ---
 
 # Brand icon set

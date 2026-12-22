@@ -1,6 +1,6 @@
 ---
 name: product-video
-description: Make one short product clip with Sloosh from a prompt or a product image, such as a hero clip, a short ad shot or a plain product page loop. It can open on the user's exact still and add only motion, or use product photos as references. Use when the user asks for a product video, a clip, or to animate a product image, make a photo move or bring a still to life, and the Sloosh tools are connected. Not for a creator-style UGC ad (use ugc-storyboard). Not for a launch film, a named product effect such as an exploded view or a 360 spin, a person speaking to camera, a film of several shots, a change to a clip the user already has, a morph, a Reel with a hook or videos for several store products; those are Sloosh pack skills (see sloosh-router).
+description: Bring the photo to life. One short product clip from an image or a prompt, for a hero, an ad shot or a page loop. Use for a product video, or "animate this" and "make it move". Not for tricks like a 360 spin (product-animation), a Reel with a hook (reels-shorts-clip) or a film of several shots (cinematic-product-film).
 ---
 
 # Product video

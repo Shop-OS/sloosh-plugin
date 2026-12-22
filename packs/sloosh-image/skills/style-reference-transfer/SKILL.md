@@ -1,6 +1,6 @@
 ---
 name: style-reference-transfer
-description: Shoot the user's product in the look of one to four style reference images, such as a mood board, an editorial still or a frame from a video. The palette, colour grade, light, lens, set and mood come from the references. The product and its label come from the user's own photo. Use when the user says "in the style of", "match this look" or "make ours feel like these", or sends mood images with a product photo, and the Sloosh tools are connected. Not for a plain packshot or lifestyle shot with no reference look (use the product-imagery skill), a retouch of one photo (image-edit-retouch), only a new background or the light of one reference photo on an existing photo (background-swap-relight), or a shared ad whose layout and copy structure the user wants for their product (use the sloosh-ads reference-ad-remix skill if it is installed).
+description: '"Make ours feel like these." Shoots your product in the palette, light, lens and mood of one to four reference images. Use for "in the style of" or "match this look". Your product and label stay yours. Not for copying an ad''s layout (reference-ad-remix) or a plain product shot (product-imagery).'
 ---
 
 # Style reference transfer

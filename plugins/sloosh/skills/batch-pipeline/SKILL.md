@@ -1,6 +1,6 @@
 ---
 name: batch-pipeline
-description: Run one published Sloosh Space over many inputs, such as a list of products, a folder of product photos or the rows of a table, with one run per item, in rounds of at most 8 runs with one approval per round. Use when the user wants the same Space or recipe on every item, says for all 40 products, every colour, the whole catalogue or batch, and the Sloosh tools are connected. Not for one run of a Space (use published-spaces), not for a single direct image (use product-imagery), not for changes to a result the user has already seen (use creative-iteration), and not to build a new Space, which this skill does not do.
+description: Do that again, 40 more times. Runs one Sloosh Space over a list of products, a photo folder or a table, 8 at a time, with your yes for each round. Use for "all 40 products", "every colour" or "the whole catalogue". Just once? That's published-spaces. Need to build the Space? That's space-builder.
 ---
 
 # Batch pipeline

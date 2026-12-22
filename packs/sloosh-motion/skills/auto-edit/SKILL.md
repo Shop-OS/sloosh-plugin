@@ -1,6 +1,6 @@
 ---
 name: auto-edit
-description: Edit raw footage the user owns of a person talking to camera into a finished vertical or wide cut on the user's own computer. It transcribes the take locally with word timings, cuts false starts and pauses, mattes the speaker, then adds word-by-word captions, camera moves, depth of field, kinetic type and a mastered mix. A paid Sloosh video edit can rebuild the room around the speaker with lip sync kept, and a published Space can supply sound. Use when the user wants a selfie or talking-head take auto-edited, a jump-cut caption edit, a world-edit hook or a kinetic type hook, and can run shell commands on a Mac. Not for a new talking clip from a photo or a script (use talking-head-video), captions alone on a clip in the cloud (captions-subtitles), extending or restyling a clip in the cloud (video-extend-edit), a words-only film (kinetic-typography), a vertical re-export of a finished video (reel-export), a new film from scratch (sloosh-motion-director) or a hype edit of photos (aura-farming-edit).
+description: You talk to camera, it does the edit. Cuts the pauses and flubbed takes, then adds word-by-word captions, camera moves and clean sound, on your Mac. Use for a raw selfie or talking-head take. Not for captions only (captions-subtitles), a long podcast (long-video-to-shorts) or a made-up talking clip (talking-head-video).
 ---
 
 # Auto edit

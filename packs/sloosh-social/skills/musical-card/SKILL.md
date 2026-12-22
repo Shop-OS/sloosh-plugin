@@ -1,6 +1,6 @@
 ---
 name: musical-card
-description: Make a short animated greeting card with an original song with Sloosh, for one person and one occasion. It writes new lyrics from the user's details, makes the song, makes one to three illustrated stills, animates them into a short clip and puts the song on the clip where a published Space or the user's own computer can do it. Use when the user asks for a musical card, a singing greeting, an animated birthday, anniversary, wedding, graduation or farewell card with a song, or a personal song with a video for someone, and the Sloosh tools are connected. Not for a product clip for a social feed (use reels-shorts-clip), a music bed or voiceover added to a video the user already has (use soundtrack-and-voice in the sloosh-video pack) or a song with no video.
+description: A singing card for one very lucky person. Writes a song from your details, draws it, animates it and puts the two together. Use for a birthday, anniversary, wedding, graduation or farewell card with a song. Not for music on its own (music-and-sound) or under your own video (soundtrack-and-voice).
 ---
 
 # Musical card

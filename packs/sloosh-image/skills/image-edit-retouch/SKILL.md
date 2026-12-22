@@ -1,6 +1,6 @@
 ---
 name: image-edit-retouch
-description: Edit one thing in an image the user already has and keep the rest unchanged with Sloosh, such as removing an object, a price tag or a blemish, cutting the subject out on a transparent background, fixing or replacing label text, changing the colour of one item, retouching skin or adding a logo or prop. Use when the user asks to remove, fix, clean up, cut out, erase, retouch or change the colour of something in an existing photo, and the Sloosh tools are connected. Not for a new scene or new lighting (background-swap-relight), a new aspect ratio or a wider frame (reframe-outpaint), a larger or sharper file (upscale-and-finish), a look copied from a style reference (style-reference-transfer), a fix to an image Sloosh just made in this conversation (creative-iteration), a brand-new product photo (product-imagery), or the product in several colourways or a white-background marketplace main image (the Sloosh ecommerce pack, if installed).
+description: Fix one thing, leave the rest alone. Remove an object or price tag, cut out the subject, correct a label, change one colour, retouch skin, add a logo. Use for edits to a photo you bring. Fixing something Sloosh just made? That's creative-iteration. New background? That's background-swap-relight.
 ---
 
 # Image edit and retouch

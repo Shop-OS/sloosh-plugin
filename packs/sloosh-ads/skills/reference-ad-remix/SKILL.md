@@ -1,6 +1,6 @@
 ---
 name: reference-ad-remix
-description: Remix an ad the user shares for their own product with Sloosh. It puts the product into the reference layout, recomposes a finished ad the user owns into new sizes without cropping, or turns the reference style into a grid of directions or a headline poster. It borrows the layout, palette and rhythm, never the logos, characters or copy. Use when the user shares an ad and asks for one like this with their product, or asks to re-lay out their own finished ad for new sizes, and the Sloosh tools are connected. Not for ad variants or hook tests without a reference ad, sale banners or original concepts.
+description: Borrow the layout, bring your own product. Puts your product into the look of a still ad you share, or re-lays your finished ad for new sizes without cropping. Use for "one like this, with our product". Never takes logos or copy. Not for video ads (recreate-ad).
 ---
 
 # Reference ad remix

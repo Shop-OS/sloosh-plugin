@@ -1,6 +1,6 @@
 ---
 name: campaign-orchestrator
-description: Run a multi-step Sloosh campaign in rounds, so a launch, a sale or a content pack gets its stills, ads, clips and finishing work made in the right order, with one approval per round and inside the daily allowance. Each round goes to the skill that makes it, and only checked outputs feed the next round. Use when the user wants a plan made now that needs three or more producing steps, or steps that feed each other, such as a hero still that becomes a start frame, and the Sloosh tools are connected. Not for one output (use that skill directly, such as product-imagery or ad-variants), not for planning what to make and when (use launch-campaign-plan) and not for a creative direction (use creative-strategy). For a Shopify launch ad set with copy for each placement, use the sloosh-shopify launch-ads skill if it is installed. For catalog images, ads and clips for several products in a connected Shopify store, use the sloosh-shopify start skill if it is installed.
+description: Stills, ads and clips, made in the right order, with one yes from you per round. Runs a whole campaign and only passes checked work along. Use when a plan is ready to make and needs three or more steps. Not for the dated plan (launch-campaign-plan) or the idea (creative-strategy).
 ---
 
 # Campaign orchestrator

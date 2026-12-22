@@ -1,6 +1,6 @@
 ---
 name: ad-variants
-description: Make sets of product ad images with Sloosh in feed and story sizes, such as several angles or hooks for one offer, with an optional headline and call to action on the image. When the image needs words, it makes a clean plate for each placement first, then text variants on the chosen plate, and checks the spelling of every word. Use when the user wants ad creative, ad variants, the same ad in several aspect ratios or a headline on an ad image and the Sloosh tools are connected. Not for one product photo with no copy (use product-imagery) or for changes to an image Sloosh already made (use creative-iteration). Not for resizing a finished ad, a full store launch, sale banners, hook test grids, comparison, review or before and after ads; those are Sloosh pack skills (see sloosh-router).
+description: One offer, lots of ads. Makes sets of ad images with different angles or hooks in feed and story sizes, with a headline if you want one, and checks every word is spelled right. Use for ad creative or the same ad in several sizes. Not for one photo with no words (product-imagery) or sale banners (sale-banner-set).
 ---
 
 # Ad variants

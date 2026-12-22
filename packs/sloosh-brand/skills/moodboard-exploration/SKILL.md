@@ -1,6 +1,6 @@
 ---
 name: moodboard-exploration
-description: Explore visual directions with Sloosh before the user commits to one. It makes a quick moodboard of 3 to 9 small draft images across three or four contrasting directions, or a grid of variations of one product photo the user brings, then helps the user pick a direction and writes it up as a short direction note. Use when the user does not know what look they want, asks for a moodboard, asks to see some directions or options first, or wants one product photo tried in many settings, and the Sloosh tools are connected. Not for a board of a brand that is already chosen (use brand-board), logo concepts (use logo-from-brief), changes to an image Sloosh already made (use creative-iteration), final product photos (use product-imagery) or ad sets for a chosen offer (use ad-variants).
+description: Don't know what look you want? Good, start here. Makes 3 to 9 quick drafts in very different directions, helps you pick one, and writes it down. Use for a moodboard or "show me some options first". Not for a brand that is already chosen (brand-board) or final photos (product-imagery).
 ---
 
 # Moodboard exploration

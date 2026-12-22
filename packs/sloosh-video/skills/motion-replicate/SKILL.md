@@ -1,6 +1,6 @@
 ---
 name: motion-replicate
-description: Give the movement of a reference video clip to a new subject, the user's own character, creator, mascot or product, with Sloosh. The new subject takes over the clip's timing, choreography and camera. The skill either rebuilds the whole frame around the new subject (motion transfer) or replaces one person or object and keeps the rest (subject swap). Use when the user shares a clip and says copy the moves of this video, make our mascot do this dance, put our product into this clip, same motion with my character or this trend with me in it, and the Sloosh tools are connected. Not for animating a still with no reference clip (use product-video), for extending, fixing or restyling a clip while its own subject stays (use video-extend-edit), or for a stylised motion film made like a reference on the user's computer (the sloosh-motion plugin).
+description: Steal the moves, not the person. Gives a reference clip's motion, timing and camera to your character, mascot or product, or swaps one subject and keeps the rest. Use for "make our mascot do this dance" or "put our product in this clip". No reference clip? That's product-video.
 ---
 
 # Motion replicate

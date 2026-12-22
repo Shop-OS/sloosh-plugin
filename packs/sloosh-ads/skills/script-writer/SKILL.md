@@ -1,6 +1,6 @@
 ---
 name: script-writer
-description: Write a short-form video script for a product ad or social video from a brief of product, audience, platform, length of 15, 30 or 60 seconds and goal. It writes a hook for the first 2 seconds, timed beats with on-screen text and voiceover lines, a call to action and three alternative hooks, scores the script against a virality checklist and revises it once. It saves the user's edits as style rules in the brand kit and ends with a hand-off block that the ugc-storyboard skill reads without asking again. It writes text only and costs nothing. Use when the user wants a video script, a TikTok, Reels or Shorts script, a voiceover script, a hook and beats for a video ad, or wants to plan what a short video says before any shot is made. Not for ad copy, headlines or primary text for a post (use ad-copy-variations), ad concepts (use ad-concepts) or making the shots (use ugc-storyboard).
+description: A 15, 30 or 60 second video script that earns its first 2 seconds. Timed beats, voiceover lines, on-screen text, a CTA and three spare hooks. Use for a TikTok, Reels, Shorts, voiceover or video ad script. Free, text only. Not for written ad copy (ad-copy-variations) or making the shots (ugc-storyboard).
 ---
 
 # Script writer

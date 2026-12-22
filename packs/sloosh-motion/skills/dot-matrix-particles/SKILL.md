@@ -1,6 +1,6 @@
 ---
 name: dot-matrix-particles
-description: Make dot-matrix, LED-wall, halftone, ASCII, dither, LED scan-line, 3D point-cloud and particle assemble or dissolve films (6-15 s), or add one of these effects as a layer to another film. Sloosh makes only clean realistic footage on pure black; local code turns every frame into dots, builds an LED display face for the copy, flies particles into the wordmark and scores a minimal-techno track. Needs the sloosh-motion-director skill and a coding agent on the user's computer. Use when the user asks for dot matrix, halftone, LED or LED billboard, ASCII or terminal, dither or 1-bit, pixel dots or pixel art, particles, point cloud, 3D scan, hologram, thermal, made of dots, turns into dots, dissolves into particles or a data twin, or shares a reference like that, and the Sloosh tools are connected. Not for glitch, RGB split or datamosh (glitch-fx) or a logo or shape morph (morph-shapeshift).
+description: Everything is dots. LED walls, halftone, ASCII, dither, pixel art, point clouds, holograms, and things that dissolve into particles. Use for a 6 to 15 second film in that look, or to add it to another film. Runs on your computer and needs sloosh-motion-director. Not for glitch (glitch-fx) or morphs (morph-shapeshift).
 ---
 
 # Dot-matrix particles

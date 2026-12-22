@@ -1,6 +1,6 @@
 ---
 name: asset-manager
-description: Find, import, check and name the images, videos and audio files in the user's Sloosh workspace, so other skills get a correct asset reference. Use when the user asks to find an asset they made or uploaded before, such as the photo from yesterday or their logo, to bring a file or a public link into Sloosh, to see what an asset shows, to get the outputs of an earlier generation or Space run, or to save Sloosh files on their computer, and the Sloosh tools are connected. It makes nothing new and costs nothing. Not for new images or videos (use product-imagery or product-video), not for changes to a result (use creative-iteration) and not to run a ready-made recipe (use published-spaces).
+description: Where did that file go? Finds, brings in, checks and saves the images, videos and audio in your Sloosh library. Use for "find yesterday's photo", "upload this" or "download those". Free, makes nothing new. Not for tidying brand documents (warehouse-sweep).
 ---
 
 # Asset manager

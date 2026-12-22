@@ -1,6 +1,6 @@
 ---
 name: social-post-remix
-description: Preview. Turn a social video post into a new video for the user's own product or character with the Sloosh Calypso editor. It imports an Instagram or X post, studies its structure, pacing and shot types, and makes a new edit in that style. It never copies the post's footage or script. Use when the user shares an Instagram Reel, an Instagram post or an X post and wants a new video like it for their product, or asks to remix a social post into their own ad, and the Sloosh tools are connected. Needs the Calypso tools, which only some Sloosh connections have yet. Not for putting a new character into the same clip with the same motion (use the core remix-video skill).
+description: Preview. That post did numbers, so make your own version. Studies an Instagram or X video, then makes a new edit in that style with none of the original footage or script. Use for a new video for your product, based on a social post. Needs the Calypso tools, which only some accounts have. Not for a new character in the same clip (remix-video).
 ---
 
 # Social post remix

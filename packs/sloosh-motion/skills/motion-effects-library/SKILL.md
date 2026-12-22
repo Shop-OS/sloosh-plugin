@@ -1,6 +1,6 @@
 ---
 name: motion-effects-library
-description: Look up named motion effects for a video, an ad, a reel or a product film. The catalog holds over 400 named shots, transitions, type moves, interface moves, data moves and end cards. Each entry says what it looks like, when to use it, its timing and which sloosh-motion skill makes it. Use when the user asks for effect options, names an effect, asks what an effect looks like or how long it runs, wants a shortlist of moves for an opener, a transition or an outro, or wants a shot list of named moves for a motion piece. It makes no video and spends nothing. To make the chosen effect, hand off to the producing skill, such as kinetic-typography, saas-product-video, glitch-fx or sloosh-motion-director.
+description: '"What''s that effect called?" Look it up. Over 400 shots, transitions, type moves and end cards, with what each looks like, when to use it and who makes it. Use for effect ideas, names or a shot list of moves. Free, makes no video.'
 ---
 
 # Motion effects library

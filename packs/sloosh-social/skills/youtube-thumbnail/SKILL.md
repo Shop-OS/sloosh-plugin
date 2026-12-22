@@ -1,6 +1,6 @@
 ---
 name: youtube-thumbnail
-description: Make truthful, high-contrast YouTube thumbnails and vertical Shorts or Reels cover images with Sloosh, with one focal subject, an optional kept face or logo, a 3 to 5 word headline and variants that each test one change. Use when the user asks for a YouTube thumbnail, a Shorts or Reels cover or a cover image for a video, and the Sloosh tools are connected. Not for the Reels or Shorts clip itself (reels-shorts-clip), a carousel (carousel-builder), a product video clip (product-video), product photos (product-imagery) or ad images with an offer (ad-variants).
+description: Get the click without lying about it. High-contrast YouTube thumbnails and Shorts or Reels covers with one clear subject, a 3 to 5 word headline and versions to test. Use for a thumbnail or video cover. Not for the video itself (reels-shorts-clip).
 ---
 
 # YouTube thumbnail

@@ -1,6 +1,6 @@
 ---
 name: rev-growth
-description: Reverse-engineer how a brand grows with Sloosh, the REA growth teardown. It researches the brand's site, tech stack, traffic, search, ads, press mentions, social content per channel, backlinks, hiring and recent moves, saves every item to the Warehouse, then writes the customer path, a 10-play playbook that hands each play to a Sloosh skill with a starter prompt, and a content report per channel. Use when the user asks for a growth teardown, competitor research, ad library research, how does a brand grow (such as "how does Glossier grow"), how a competitor gets its customers, what a brand's content does on Instagram or TikTok, REA or rev-growth, or to reverse-engineer a brand's growth, for their own brand or a competitor, and the Sloosh tools are connected. Not for breaking down one ad (send that to reverse_ad through the recreate-ad skill) or for making ads from nothing (use ad-concepts).
+description: How does that brand grow? Take it apart and see. Digs through its site, ads, search, social, press and hiring, then hands you 10 plays to run, all saved to the Warehouse. Use for "how does Glossier grow?", a growth teardown, competitor research, REA or rev-growth. Not for one ad (recreate-ad).
 ---
 
 # Brand growth teardown

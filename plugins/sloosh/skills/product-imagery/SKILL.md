@@ -1,6 +1,6 @@
 ---
 name: product-imagery
-description: Make new product photos with Sloosh, such as studio packshots, lifestyle scenes and hero shots of the user's own product, with the label, logo, colour and shape kept exact. Use when the user asks for a product image, a packshot, a lifestyle shot, a hero image, to put their product in a new scene or to improve an image prompt, and the Sloosh tools are connected. Not for ad sets with copy or several placement sizes (use ad-variants), for video (use product-video) or for changes to an image Sloosh already made (use creative-iteration). Not for a whole store catalog, angle sets, colourways, marketplace white-background checks, or editing, relighting, reframing or upscaling an existing image; those are Sloosh pack skills (see sloosh-router).
+description: Product photos without the photo shoot. Packshots, lifestyle scenes and hero shots with your label, logo, colour and shape kept exact. Use for a product image, a new scene, or a better image prompt. Not for ads with words (ad-variants), fixing a Sloosh image (creative-iteration) or editing your own photo (image-edit-retouch).
 ---
 
 # Product imagery

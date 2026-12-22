@@ -1,6 +1,6 @@
 ---
 name: amazon-listing-pack
-description: Make a full marketplace listing image set with Sloosh from one product photo. The set has a white-background main image and square secondary images, such as a lifestyle scene, an in-hand scale shot, a macro detail, a feature callout image and a what's-in-the-box flat lay. Use when the user wants the whole set of listing images, or only the secondary or feature callout images for an existing listing, for one product on Amazon, Flipkart, Etsy or another marketplace, and the Sloosh tools are connected. Not for only the white main image (use white-background-compliance), a set of angles only (use product-multi-angle), a single packshot or lifestyle shot (use product-imagery) or paid ads (use ad-variants).
+description: One product photo in, a full marketplace listing out. White main image, lifestyle, in-hand, close-up, feature callouts and what's in the box. Use for Amazon, Flipkart or Etsy listing images. Only need the white main image? That's white-background-compliance.
 ---
 
 # Amazon listing pack

@@ -1,6 +1,6 @@
 ---
 name: aura-farming-edit
-description: Make a short, beat-synced aura edit (12-25 s) of one person, athlete, car or product. One calm subject moves through a fast world, cut on the beat of an original phonk, trap or techno score. Sloosh makes one identity sheet, 10-17 matching stills and short clips animated from them. Local Python then cuts 25-45 shots with speed ramps, grade flashes, a face-flicker burst, light leaks and a tape-stop drop, adds bold italic type slams and optional local voice lines, and masters the sound. Needs the sloosh-motion-director skill and a coding agent on the user's computer. Use when the user asks for an aura edit, aura farming, a main-character edit, a velocity or phonk hype edit of one subject, a fit-check, driver, athlete, gym or luxury-flex edit, or an aura edit like a reference they share, and the Sloosh tools are connected. Not for a product launch film (product-reveal), a glitch film (glitch-fx), captions only (kinetic-typography) or a cut of talking-to-camera footage (auto-edit).
+description: One calm subject, one very fast world. A 12 to 25 second hype edit of a person, athlete, car or product, cut on the beat to its own phonk, trap or techno track. Use for an aura edit, main-character edit, velocity edit or fit check. Runs on your computer and needs sloosh-motion-director. Not for a product launch (product-reveal).
 ---
 
 # Aura farming edit

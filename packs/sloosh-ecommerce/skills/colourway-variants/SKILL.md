@@ -1,6 +1,6 @@
 ---
 name: colourway-variants
-description: Show one product in other colours or finishes with Sloosh while its shape, hardware, texture, light and framing stay the same. Examples are a tote in black, navy and sand, a sneaker with a sage upper and the same white sole, or one matching swatch image per colour for a product page. Use when the user has a photo of one product and asks to see it in other colours, colourways or finishes, for a pre-sampling decision, product page swatches or a colour test, and the Sloosh tools are connected. Not for a new scene or a lifestyle shot (product-imagery), other angles (product-multi-angle), a full listing image set (amazon-listing-pack), ad layouts or ad copy variants (ad-variants), or one small colour fix in a single photo, which the Sloosh image pack handles.
+description: Same product, new colour, nothing else moves. Shape, texture, light and framing all stay put. Use for other colours or finishes, swatch images, or seeing a colour before you sample it. Not for new angles (product-multi-angle) or a small colour fix in one photo (image-edit-retouch).
 ---
 
 # Colourway variants

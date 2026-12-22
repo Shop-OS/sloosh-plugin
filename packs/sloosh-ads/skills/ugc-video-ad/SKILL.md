@@ -1,6 +1,6 @@
 ---
 name: ugc-video-ad
-description: Run one published UGC Space with Sloosh from a creator photo the user has and product photos, with no storyboard, to make a finished creator-style ad, such as a selfie-style video ad with voiceover, a short unboxing clip or a product-in-hand still. Use when the user has a creator photo, wants one of these ready-made UGC ads, and the Sloosh tools are connected. Not for a UGC ad without a creator photo. To write and approve each shot as a storyboard, use ugc-storyboard instead.
+description: Have a creator photo? Get a finished UGC ad in one run, like a selfie video with voiceover, a quick unboxing or a product-in-hand still. Use when there is a creator photo and nobody wants a storyboard. No creator photo, or want to approve each shot? That's ugc-storyboard.
 ---
 
 # UGC video ad

@@ -1,6 +1,6 @@
 ---
 name: brand-consistency-check
-description: Review finished images against the brand kit and return a pass or fix scorecard for palette, photo style, type on the image, logo use, the brand's don't list, product fidelity and placement safe zones. Each image gets a keep, fix or drop verdict and the Sloosh skill that makes each fix. Use when the user asks if images are on brand, wants a set checked or QA'd before it posts or ships, or wants to triage a batch of outputs, and the Sloosh tools are connected. It makes no images. It adds a file to the library only to view an image from a URL, a local file or a Space run. Not for building the brand kit, use brand-kit-extract. Not for making the fixes, use creative-iteration, product-imagery or ad-variants. Not for a brand board presentation, use brand-board.
+description: Is this on brand? Get a straight answer. Checks finished images for colour, type, logo, product and safe zones, and says keep, fix or drop for each one. Use for "are these on brand?" or a last check before posting. Makes no images. Not for "is this any good?" (taste-review).
 ---
 
 # Brand consistency check

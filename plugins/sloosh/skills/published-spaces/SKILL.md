@@ -1,6 +1,6 @@
 ---
 name: published-spaces
-description: Find, quote and run a published Sloosh Space, a ready-made recipe such as an ad grid, a product video, a UGC-style set or a catalogue pack, and follow the run through its checkpoints to the outputs. Use when the user names a Space, asks for a Space or wants a ready-made Sloosh recipe and the Sloosh tools are connected. Not for a single direct image or clip (use product-imagery or product-video), not for a shot-by-shot UGC storyboard (use ugc-storyboard), not for changes to a result the user has already seen (use creative-iteration), and not when a pack skill owns the Space type, such as a UGC ad from a creator photo (ugc-video-ad), sale banners (sale-banner-set), testimonial, comparison or before and after ads, or seasonal creatives; use that skill from the Sloosh ads pack if it is installed.
+description: Someone already built the recipe. Find a ready-made Sloosh Space, see the price, run it. Use when someone names a Space or asks for a ready-made recipe. Got a long list? That's batch-pipeline. Want to build your own? That's space-builder. A pack skill for that job, like ugc-video-ad, goes first.
 ---
 
 # Published Spaces

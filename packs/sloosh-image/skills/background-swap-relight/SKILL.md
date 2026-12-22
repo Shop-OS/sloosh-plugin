@@ -1,6 +1,6 @@
 ---
 name: background-swap-relight
-description: Place an existing product photo or portrait into a supplied scene photo, or swap its background, and relight the subject so it looks shot there, with the scene's light or the light of a reference photo. Use when the user has a photo and a scene photo or a light reference, or asks to relight a photo or swap a portrait's background, and the Sloosh tools are connected. Not for a new product shot or lifestyle scene with no scene photo or light reference (use product-imagery), removing small objects or retouching (use image-edit-retouch), a new frame shape (use reframe-outpaint) copying the whole look of a reference (use style-reference-transfer), or a furniture, lighting, rug, art or decor product placed into a room photo at true scale (use the sloosh-ecommerce product-in-room skill if it is installed).
+description: Move your photo somewhere else and make it look like it was always there. Drops a product or portrait into your scene photo, or matches the light of a reference. Use to swap a background or relight a photo. No scene photo? That's product-imagery. Furniture in a room? That's product-in-room.
 ---
 
 # Background swap and relight

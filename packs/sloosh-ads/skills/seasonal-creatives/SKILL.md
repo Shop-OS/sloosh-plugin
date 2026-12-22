@@ -1,6 +1,6 @@
 ---
 name: seasonal-creatives
-description: Make festival, holiday and season versions of a product's creatives with Sloosh, such as Diwali, Christmas, Eid, Holi, Valentine's Day, Halloween, summer or monsoon feed and story stills, a greeting image or a short ambient clip. The product, its label and its colours stay exact; only the props, light and palette change to fit the occasion. It uses a published seasonal Space first, or direct renders when no Space fits. Use when the user names a festival, holiday or season and wants themed ads, posts, greetings or a short clip for it, and the Sloosh tools are connected. Not for an evergreen product photo (product-imagery), sale or offer banners in every size where the offer text is the point (sale-banner-set), ad sets in several angles or hooks (ad-variants), a product clip with no occasion (product-video), or a seasonal creative direction with no renders (the creative strategy skill in the Sloosh strategy pack).
+description: Same product, dressed for the occasion. Diwali, Christmas, Eid, Holi, Valentine's, Halloween, summer, monsoon. Only the props, light and colours around it change. Use for festival or holiday posts, stories, greetings or a short clip. Not when the offer text is the point (sale-banner-set).
 ---
 
 # Seasonal creatives

@@ -1,6 +1,6 @@
 ---
 name: sloosh-router
-description: Pick the one Sloosh skill that fits a creative request when the user names no skill, and say which Sloosh pack to install when that skill is in a pack the user does not have. It reads the request, maps it to one shipped core or pack skill, checks for a ready-made Space that fits, and hands off with the inputs that skill needs. Use when the user asks Sloosh to make, plan or improve images, ads, videos, motion films, brand assets, social posts or catalogue images and it is not clear which skill applies, when the user asks what Sloosh can do or what to do with a photo, or when one request implies several outputs, such as a launch or a sale. It makes nothing itself and starts no paid work. Not when the user names a skill or asks for one clear output, such as a packshot on white (use product-imagery), an ad set (use ad-variants), one product clip (use product-video) or a named Space (use published-spaces).
+description: Not sure which Sloosh skill you need? Ask this one. Picks the right skill, or the right order for a few, and says which pack to install. Use for wide requests like a launch or a sale, "what can Sloosh do?" or "what can I do with this photo?" Free, makes nothing. Skip it when one skill clearly fits.
 ---
 
 # Sloosh router

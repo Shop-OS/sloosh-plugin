@@ -1,6 +1,6 @@
 ---
 name: logo-animation
-description: Animate an existing logo with Sloosh into a short reveal clip of about 3 to 8 seconds, such as an intro or outro sting, a brand bumper, a light sweep across a material version of the mark, a 3D logo reveal or an icon that grows into the full wordmark lockup. Use when the user has a logo file and asks for a logo animation, logo reveal, logo sting, animated wordmark or brand bumper, and the Sloosh tools are connected. Not for designing a new logo (use logo-from-brief), a still brand board (use brand-board), a product clip (use product-video) or a longer launch film (use launch-film in the sloosh-launch-film pack). Not for a logo morph or glitch sting rendered in code on the user's computer (use the Sloosh Motion pack if it is installed).
+description: Make your logo move. A 3 to 8 second reveal, intro, outro, bumper, light sweep or 3D build from the logo you already have. Use for a logo animation, logo reveal or logo sting. Not for designing a logo (logo-from-brief), or a morph or glitch sting (morph-shapeshift, glitch-fx).
 ---
 
 # Logo animation

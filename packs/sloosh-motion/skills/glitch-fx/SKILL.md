@@ -1,6 +1,6 @@
 ---
 name: glitch-fx
-description: Make a 6 to 20 s glitch film on the user's computer from clean Sloosh stills and clips (cyber teaser, glitch logo sting, glitch tech teaser, VHS memory edit, mono fashion glitch), or add glitch transitions and hits to another film. All damage is code, frame by frame and locked to the beat. Needs the sloosh-motion-director skill. Use when the user says glitch, glitchy, cyber, datamosh, VHS, CRT, glitch scanlines, RGB split, pixel sort, corrupted, signal lost, glitch HUD tracking boxes, an x-ray glitch scan or make the transitions glitchy, and the Sloosh tools are connected. Not for word-only kinetic type (kinetic-typography), a logo or shape morph (morph-shapeshift), a product launch film (product-reveal) or a dot, halftone or LED look (dot-matrix-particles).
+description: Break it on purpose. VHS, CRT, datamosh, RGB split, pixel sort and corrupted signals, all on the beat. Use for a 6 to 20 second glitch or cyber film, a glitch logo sting, or glitchy transitions. Runs on your computer and needs sloosh-motion-director. Not for dots or LED looks (dot-matrix-particles).
 ---
 
 # Glitch FX

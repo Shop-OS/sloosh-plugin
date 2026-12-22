@@ -1,6 +1,6 @@
 ---
 name: upscale-and-finish
-description: Upscale a finished image with Sloosh to print or hero size, from 2x to 6x, with optional face enhancement, and deliver it at a stated pixel size and file format. Use when the user wants an existing image bigger, sharper, 4K or ready for print, a billboard, a large hero banner or a packaging proof, and the Sloosh tools are connected. Not for changing what the image shows (use image-edit-retouch), a new aspect ratio (use reframe-outpaint first) or a new image (use product-imagery) or a content fix to a Sloosh result the user has seen (use creative-iteration). A request for only a larger or sharper file belongs here.
+description: Same image, a lot more pixels. Takes a finished picture up 2x to 6x for print, a hero banner or a billboard. Use for bigger, sharper, 4K or print-ready images. Not for video (video-upscale-master), a new shape (reframe-outpaint) or changing what's in it (image-edit-retouch).
 ---
 
 # Upscale and finish

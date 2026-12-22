@@ -1,6 +1,6 @@
 ---
 name: virtual-try-on
-description: Show one garment, pair of glasses or piece of jewellery worn by the person in a photo the user has, with Sloosh. The person's face, pose, framing and background stay the same, and the product keeps its true colour, print and fit. It can also move the same person into a new pose from a pose photo. Use when the user has a photo of a person and a product photo and asks to put the product on that person, show it worn, try glasses or jewellery on a face, or copy a pose, and the Sloosh tools are connected. Not for a multi-shot lookbook or catalogue shoot (fashion-lookbook-set), the garment alone with no person (ghost-mannequin), or a new model made from a written description (product-imagery).
+description: Put it on them. Shows a garment, glasses or jewellery on the person in your photo, with the same face, pose and background. Can copy a pose too. Use for "show this on her" or trying on glasses. Not for a full lookbook (fashion-lookbook-set) or a made-up model (product-imagery).
 ---
 
 # Virtual try-on

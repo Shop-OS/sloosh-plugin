@@ -1,6 +1,6 @@
 ---
 name: video-extend-edit
-description: Change a video clip the user already has with Sloosh. Extend it past its last frame, fix one thing in it such as the light, an object or the background, or restyle the whole clip into a new setting, grade or film look while the product, its motion and the camera stay the same. Use when the user brings an existing clip, such as their own footage, and asks to extend it, make it longer, change or remove something in it, or restyle it, and the Sloosh tools are connected. Not for a new clip from a prompt or a still (use product-video), for another round on a Sloosh result the user just reacted to (use creative-iteration), for captions (use captions-subtitles), for cutting raw talking-to-camera footage into a captioned edit (use the auto-edit skill of the Sloosh motion pack) or for copying the motion of another video (use motion-replicate).
+description: Your clip, but longer, fixed or in a new look. Carries on past the last frame, changes one thing, or restyles it all while the product and camera stay put. Use for changes to a video you bring. Fixing one Sloosh just made? That's creative-iteration. Raw talking footage? That's auto-edit.
 ---
 
 # Video extend and edit
