@@ -1,6 +1,6 @@
 # Sloosh taste
 
-![Decide what it is before you pay for it.](assets/banner.png)
+![Pick a side before you pay.](assets/banner.png)
 
 Ask a model for a nice product shot and you get the average of all of them. This pack makes the creative choice first, in six lines you can agree or change. After the work is made, a reviewer that did not make it tells you to keep it, fix it or start again.
 
@@ -20,6 +20,14 @@ In the Claude app, open Customize, then Plugins. Add the marketplace Shop-OS/slo
 
 In Codex, run `codex plugin marketplace add Shop-OS/sloosh-plugin`, then `codex plugin add sloosh@sloosh` and `codex plugin add sloosh-taste@sloosh`.
 
+## Install in any other agent
+
+Cursor, Gemini CLI and other agents read the same skills. [Connect the Sloosh server](../../README.md#quickstart) first, then copy the skills in:
+
+```
+npx skills@1.7.2 add Shop-OS/sloosh-plugin --skill creative-contract taste-review -a cursor gemini-cli -g -y
+```
+
 ## Skills
 
 | Skill | What you get | Cost |
@@ -38,7 +46,7 @@ The core Sloosh plugin, connected. The pack also has a read-only agent, taste-re
 
 ## What it sends and reads
 
-The pack runs no code. Claude reads your brand rules and looks at your images through the Sloosh server at https://mcp.sloosh.ai/mcp. The reviewer agent has no file editing and no shell. Its instructions tell it never to call a tool that makes, spends or saves. That is an instruction, not a lock, so the usual Sloosh approvals and limits still apply.
+The pack runs no code. Your agent reads your brand rules and looks at your images through the Sloosh server at https://mcp.sloosh.ai/mcp. The reviewer agent has no file editing and no shell. Its instructions tell it never to call a tool that makes, spends or saves. That is an instruction, not a lock, so the usual Sloosh approvals and limits still apply.
 
 ## Spending
 
