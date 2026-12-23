@@ -11,11 +11,12 @@ One run adds sound to one clip. One voiceover take makes one audio file. This sk
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `run_space` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its voice, its sound words and the spelling of brand and product names.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its voice, its sound words and the spelling of brand and product names.
 
 ## Rights and consent
 
@@ -61,7 +62,7 @@ This step costs nothing. Do it before you search for a Space and before any quot
 5. Call `get_space_input_schema` for the chosen Space. Map the clip, the sound plan, the script and the voice to its field ids. Use only the moods, genres, voices and languages its options list. If the voices come from a list of stock voices, tell the user the voice is not a real person's own. Let the user choose one.
 6. Check the clip length against the Space description and schema. If the clip is too long, ask the user for a shorter cut.
 7. Read from the Space description whether the run keeps or replaces the clip's own sound. Tell the user before the quote. If the description does not say, tell the user the run may replace it.
-8. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+8. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 9. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run. Offer a shorter clip or a shorter script if that lowers the hold.
 10. Ask the user to approve this quote. Wait for the user.
 11. Call `run_space` with the quote and a stable idempotency key, for example `video-coldbrew-soundtrack-9x16-v1`. Set confirmed=true only after the user approves this quote.
@@ -84,7 +85,7 @@ Use this path when the user wants the spoken words as an audio file: from a scri
     - A stock voice: offer two or three stock voices that fit the brand kit's voice and the script's language. Tell the user a stock voice is not a real person's own voice.
     - The user's own voice: call `list_voices`. A voice whose status is pending_verification is still training and cannot speak yet. Use a ready voice only with a model whose customVoices is true.
     - A new own voice: follow "Clone a voice" below first.
-4. Call `quote_generation` with mode speech_gen, the chosen speech model and the script as the prompt. Set modelConfig.voice for a stock voice, or modelConfig.voiceAssetId for the workspace's own voice. Never set both. Set modelConfig.language only when the model lists it. Do not rewrite or enhance the script.
+4. Call `quote_generation` with mode speech_gen, the chosen speech model and the script as the prompt. If you have the brief, pass its snapshotId as memorySnapshotId. Set modelConfig.voice for a stock voice, or modelConfig.voiceAssetId for the workspace's own voice. Never set both. Set modelConfig.language only when the model lists it. Do not rewrite or enhance the script.
 5. Tell the user the quoted credits. If the quote has a warning, tell the user what it says. Compare the credits with the allowance left from `get_connection`. If they are more, give the user the settings link and do not generate.
 6. Ask the user to approve this quote. Wait for the user.
 7. Call `generate` with the quote id and a stable idempotency key, for example `audio-coldbrew-voiceover-en-v1`. Set confirmed=true only after the user approves this quote.

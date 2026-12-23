@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: trigger-muse-video-2
+description: A candid clip that must look like a real phone video, not an ad, loads muse-video-2.
+tags: [trigger]
+runs: 2

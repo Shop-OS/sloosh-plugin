@@ -11,11 +11,12 @@ One Space run makes one recipe's outputs. The Space fixes its own models and ste
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `run_space` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its voice in any brief you write.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its voice in any brief you write.
 - If an input is a photo, clip or voice of a real person, or an image, video, review or music the user did not make, ask the user to confirm they own it or have the right to use it, and that any real person shown or heard agreed to this use. An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask before any quote and wait for a clear answer. Do not use a photo, clip or voice of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 
 ## Steps
@@ -27,7 +28,7 @@ One Space run makes one recipe's outputs. The Space fixes its own models and ste
 5. Before you import or pass a person's photo, a third-party image, reviews, a reference ad or a style reference, ask the user to confirm they may use it. An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote. Do not use a photo of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 6. For an image input, follow the server's upload instruction for a local file, use `import_asset` for a public URL, or reuse an asset from `list_assets`. Look at each image with `view_asset` before you pass it. A Sloosh output has kind generated. A file the user uploaded or imported has kind workspace. If `get_asset` or `view_asset` returns asset not found, try once with the other kind.
 7. Fill a brief or hook field with the brief pattern below. For a select field, pick one of its options. Do not type free text into a select.
-8. Call `quote_space` with those inputs.
+8. Call `quote_space` with those inputs. If you have the brief, pass its snapshotId as memorySnapshotId.
 9. Tell the user the expected credits and the maximum the run can hold. If the quote has a warning, tell the user what it says.
 10. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. If the hold is more than the allowance left, give the user the settings link from `get_connection` and do not run. Offer fewer inputs, a shorter duration or another Space.
 11. Ask the user to approve this quote. Wait for the user.

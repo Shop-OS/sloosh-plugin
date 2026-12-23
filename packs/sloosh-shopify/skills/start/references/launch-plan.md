@@ -33,6 +33,9 @@ Planning costs nothing. Write the plan in the chat and get the user's approval b
 
 - Add imported product image ids to Hero products only for products already listed there.
 - Add the best new images to Sloosh assets, with a one-line note each.
-- In Claude Code or Cowork, edit sloosh-brand.md and add a line under Updated.
-- In the Claude app, give the user the updated file. Tell them to replace the file in the Project's knowledge, or to save it to memory if memory is on.
+- If the kit is in the brand memory, change the saved kit doc, not the Project. Find it with `memory_search`, with query set to the exact title "<Store> brand kit" and kinds [doc]. Use only a result whose title matches exactly. Read it with `memory_get_doc` and save the new body with `memory_save_doc_version`, with expectedVersion set to the currentVersion you read. Add a line under Updated.
+- If the search finds no kit doc, do not create one. Offer the brand-kit flow (/sloosh-shopify:brand-kit) instead.
+- If the save result says it waits for an admin's review, tell the user. Do not say the change is live.
+- Without the brand memory, in Claude Code or Cowork, edit sloosh-brand.md and add a line under Updated.
+- Without the brand memory, in the Claude app, give the user the updated file. Tell them to replace the file in the Project's knowledge.
 - Do not say the kit is saved unless you saved it.

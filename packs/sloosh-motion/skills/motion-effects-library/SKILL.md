@@ -11,7 +11,8 @@ This skill costs nothing. Tell the user so in your first reply. It reads its own
 
 ## Before you start
 
-- If a brand kit exists (a sloosh-brand.md file, the Project's knowledge, memory or brand kit text the user pasted), read it. Note its colours, its type and the moves the brand never uses.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`.
+- If Sloosh is connected, read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Note its colours, its type and the moves the brand never uses.
 - Find out the format: landscape, square or vertical, and the total length. If the user does not say, assume a 16:9 film of 15 to 30 s.
 
 ## When to use it

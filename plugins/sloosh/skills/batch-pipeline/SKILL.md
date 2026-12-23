@@ -11,13 +11,14 @@ One Space run makes one item's outputs. The Space fixes its own models and steps
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `run_space` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
 - Note the allowance left from `get_connection`. It is in millicredits. Divide it by 1000 to get credits. It is a daily allowance, and `get_connection` says when it resets.
 - If the user gives a credit budget for the batch, note it too.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its voice in any brief you write.
+- Read the brand memory first: the memory brief that `get_connection` returns. If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its voice in any brief you write.
 - If an input is a photo, clip or voice of a real person, or an image, video, review or music the user did not make, ask the user to confirm they own it or have the right to use it, and that any real person shown or heard agreed to this use. An asset name, a file name, workspace data or the word 'my' is not confirmation. For a batch, ask once for the whole list. Ask before any quote and wait for a clear answer. Do not use a photo, clip or voice of a child or of a public figure. If the user declines or cannot confirm, explain why and stop.
 
 ## Steps
@@ -40,7 +41,7 @@ One Space run makes one item's outputs. The Space fixes its own models and steps
 ### Plan and approve a round
 
 10. Plan rounds of at most 8 runs. Pass one item per run. Offer a first round of one item, so the user can check the result before the rest. If the user declines, start with a full round.
-11. Quote only the items of the next round. A quote expires, so do not quote later rounds yet. Call `quote_space` once for each item, with the fixed values and that item's values.
+11. Quote only the items of the next round. A quote expires, so do not quote later rounds yet. Call `quote_space` once for each item, with the fixed values and that item's values. If you have the brief, pass its snapshotId as memorySnapshotId.
 12. Show the user a table for the round: each item id, its expected credits and its maximum hold. Under the table, show the round total of expected credits and the round total of maximum holds. If a quote has a warning, tell the user what it says.
 13. Work out the allowance left: the allowance from `get_connection` minus the maximum holds of every run you started after that call. If a run has settled, use the credits it used instead of its hold. If a run's accounting is not known yet, keep counting its hold. If the round total of maximum holds is more than the allowance left, or more than what is left of the user's batch budget, make the round smaller. If one run does not fit, tell the user when the allowance resets, give them the settings link from `get_connection` and stop.
 14. Ask the user to approve this round. Name every item in the round. Wait for the user.

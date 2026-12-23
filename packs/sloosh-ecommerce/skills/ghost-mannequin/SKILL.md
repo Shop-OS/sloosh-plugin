@@ -9,11 +9,12 @@ Use this skill to turn photos of a garment on a person, a hanger or a dummy into
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its background tone and image ratio.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its background tone and image ratio.
 - Ask the user to confirm they may use the garment photos. Ask before any quote. If a photo shows a person, also ask them to confirm that the person agreed to AI edits of the photo. Do not use a photo that shows a child or a public figure. Ask for a hanger or flat-lay photo instead. If the user declines or cannot confirm, explain why and stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
 - To show the garment on a person, follow the `virtual-try-on` or `fashion-lookbook-set` skill instead. For a non-apparel product on white, follow the `white-background-compliance` or `product-imagery` skill.
@@ -39,7 +40,7 @@ Use this skill to turn photos of a garment on a person, a hanger or a dummy into
 2. Call `get_space` on the best matches. Choose the one whose description turns a worn or hung garment into a filled-out shape on white. A cut-out Space fits only when the user wants a flat cut-out. Offer one to three options in plain words.
 3. If no Space fits, use the direct path. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits. A Space often makes only the front view. Make the other views with the direct path.
 4. Call `get_space_input_schema` for the chosen Space. Map the front photo, and the back photo if the form takes one, to its field ids. Ask only for missing fields.
-5. Call `quote_space`. Tell the user the expected credits and the maximum the run can hold. If the quote has a warning, tell the user what it says.
+5. Call `quote_space`. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold. If the quote has a warning, tell the user what it says.
 6. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 7. Ask the user to approve this quote. Wait for the user.
 8. Call `run_space` with the quote and a stable idempotency key, for example `ecom-linen-shirt-ghost-front-3x4-v1`. Set confirmed=true only after the user approves this quote.
@@ -55,7 +56,7 @@ Use this path when no Space fits, or for the views the Space did not make. Work 
 
 1. Call `list_models` with mode `image_gen`. Pick a model that takes at least two reference images and supports the ratio. Use one model for every view of a garment. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write one prompt per view with the template in `references/ghost-prompts.md`. Pass the photo of that view as reference 1.
-3. Round 1 is the front view of each garment. Skip it for a garment whose front a Space already made. Call `quote_generation` for each front view, with one output each. Show each view with its credits and the round's total.
+3. Round 1 is the front view of each garment. Skip it for a garment whose front a Space already made. Call `quote_generation` for each front view, with one output each. If you have the brief, pass its snapshotId as memorySnapshotId. Show each view with its credits and the round's total.
 4. The allowance left from `get_connection` is in millicredits. Divide it by 1000 before you compare it with the round's total. Subtract the hold of any Space run in this conversation first. If the total is more, give the user the settings link and do not run.
 5. Ask for one approval of this round. Wait for the user.
 6. Call `generate` for each quote with its own stable idempotency key, for example `ecom-linen-shirt-ghost-front-3x4-v1`. Set confirmed=true only after the user approves this quote.

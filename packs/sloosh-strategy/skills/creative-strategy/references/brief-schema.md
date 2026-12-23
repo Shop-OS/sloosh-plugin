@@ -10,7 +10,7 @@ brief:
   product: one product per brief; several products need several briefs
   product_assets:                     # Sloosh assets, by kind and id
     - {kind: workspace, id: <id>, role: product, note: front packshot, rights: confirmed, person_consent: confirmed | no person}
-  brand_kit: sloosh-brand.md | pasted text | unknown
+  brand_kit: brand memory | sloosh-brand.md | pasted text | unknown
   audience: who buys it, in plain words
   objective: conversions | awareness | retention | catalogue
   offer: "Buy 2 get 1" | none

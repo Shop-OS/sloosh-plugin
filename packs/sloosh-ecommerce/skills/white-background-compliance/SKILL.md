@@ -11,11 +11,12 @@ It makes square images and a short check report. It does not upload to a marketp
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `run_space` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its product names in file labels.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its product names in file labels.
 - Ask the user to confirm they own the product photos or have the right to use them. Ask before any quote. If they cannot confirm, explain why and stop.
 - If a photo shows a real person, such as a hand, ask the user to confirm that the person agreed to appear in AI-made images. Do not use a photo of a child or of a public figure. If the user declines, explain why and stop.
 - An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote.
@@ -34,7 +35,7 @@ It makes square images and a short check report. It does not upload to a marketp
 2. Read each description with `get_space`. Choose only a Space whose description says it puts one product on white from one photo. Offer one to three options in plain words.
 3. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits. If no Space fits, tell the user that the direct path makes a new image, not a cut-out, so they must check the label. Then use the direct path.
 4. Call `get_space_input_schema` for the chosen Space. Map the photo and the finish to its field ids. Ask only for missing fields.
-5. Call `quote_space` once for each product, at most 8 runs per round. Tell the user the expected credits and the maximum hold of each run.
+5. Call `quote_space` once for each product, at most 8 runs per round. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum hold of each run.
 6. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. If the total maximum hold is more than the allowance left, give the user the settings link and do not run.
 7. Ask the user to approve this round of quotes. Wait for the user.
 8. Call `run_space` for each quote with its own stable idempotency key from the spending rules. Set confirmed=true only after the user approves this quote.
@@ -48,7 +49,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 
 1. Call `list_models` with mode `image_gen`. Pick a model that takes a reference image, supports 1:1 and keeps a product exact. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
 2. Write one prompt for each product from the prompt shape in `references/white-background-rules.md`. Pass the product photo as a reference asset.
-3. Call `quote_generation` for each product, at 1:1. Quote with enhancePrompt false so the exact prompt is used. Plan at most 8 generations per round.
+3. Call `quote_generation` for each product, at 1:1. If you have the brief, pass its snapshotId as memorySnapshotId. Quote with enhancePrompt false so the exact prompt is used. Plan at most 8 generations per round.
 4. Show each quote's credits and the round's total. Subtract any Space run hold in this conversation from the allowance left, in credits. If the total is more, give the settings link and do not run. If not, ask for one approval of this round. Wait for the user.
 5. Call `generate` for each quote with its own stable idempotency key from the spending rules. Set confirmed=true only after the user approves this quote.
 6. If `show_generation` is available, call `show_generation` once after the last `generate` of the round, with all the operation ids. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply. If the user asks to see a result again, give its link or look at it with `view_asset`. Do not call `show_generation` again for the same operation.

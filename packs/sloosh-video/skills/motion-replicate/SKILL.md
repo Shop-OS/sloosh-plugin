@@ -11,11 +11,12 @@ Motion transfer keeps the moves, timing and camera and rebuilds the subject and 
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `run_space` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted.
 
 ## Rights and consent
 
@@ -39,7 +40,7 @@ Ask these questions in one message, before any import and before any quote.
 3. Space path. Call `list_spaces` with output type video and a search term for the mode: motion transfer, motion replicate, character swap, object swap or trending video. Read the best matches with `get_space`. Choose by each description. Offer one to three options in plain words. If a Space fits, recommend it before the direct path. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 4. Call `get_space_input_schema` for the chosen Space. Map the clip and the images to its field ids. If the reference is longer than the Space allows, ask the user for a shorter cut.
 5. If the schema has a free-text instructions field, write it from `references/modes-and-prompts.md`. Name each image by its role. Say what stays and what changes.
-6. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+6. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 7. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run. Offer a shorter reference cut.
 8. Ask the user to approve this quote. Wait for the user.
 9. Call `run_space` with the quote and a stable idempotency key, for example `video-mascot-dance-9x16-v1`. Set confirmed=true only after the user approves this quote.
@@ -56,7 +57,7 @@ For checkpoints, holds and run states, read the `spaces` guide with `get_guide`.
 Use this only when no published Space fits.
 
 1. Call `list_models` with mode `video_edit`. Pick a model whose description says it moves a reference subject with the motion of a source video. Check its source length, reference image count and aspect ratios. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user. If none fits, tell the user and stop.
-2. Write one prompt from `references/modes-and-prompts.md`. Call `quote_generation` with mode `video_edit`, the prompt and the chosen model. Pass the reference clip as the one source video and the subject images as reference assets. Show the credits. Compare them with the allowance left, in credits. Wait for the user to approve.
+2. Write one prompt from `references/modes-and-prompts.md`. Call `quote_generation` with mode `video_edit`, the prompt and the chosen model. If you have the brief, pass its snapshotId as memorySnapshotId. Pass the reference clip as the one source video and the subject images as reference assets. Show the credits. Compare them with the allowance left, in credits. Wait for the user to approve.
 3. Call `generate` with a stable idempotency key, for example `video-sneaker-swap-9x16-v1`. Set confirmed=true only after the user approves this quote.
 4. If `show_generation` is available, call `show_generation` once with the operation id. Show videos apart from images. If not, check the result with `get_generation` when the user asks.
 
