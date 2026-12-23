@@ -1,6 +1,6 @@
 ---
 name: rev-growth
-description: Reverse-engineer how a brand grows with Sloosh, the REA growth teardown. It researches the brand's site, tech stack, traffic, search, ads, press mentions, social content per channel, backlinks, hiring and recent moves, saves every item to the Warehouse, then writes the customer path, a 10-play playbook that hands each play to a Sloosh skill with a starter prompt, and a content report per channel. Use when the user asks for a growth teardown, competitor research, ad library research, how does a brand grow (such as "how does Glossier grow"), how a competitor gets its customers, what a brand's content does on Instagram or TikTok, REA or rev-growth, or to reverse-engineer a brand's growth, for their own brand or a competitor, and the Sloosh tools are connected. Not for breaking down one ad (send that to reverse_ad through the recreate-ad skill) or for making ads from nothing (use ad-concepts).
+description: Reverse-engineer how a brand grows with Sloosh, the REA growth teardown. It researches the brand's site, tech stack, traffic, search, ads, press mentions, social content per channel, backlinks, hiring and recent moves, saves every item to the Warehouse, then writes the customer path, a 10-play playbook that hands each play to a Sloosh skill with a starter prompt, and a content report per channel. Use when the user asks for a growth teardown, competitor research, ad library research, how does a brand grow (such as "how does Glossier grow"), how a competitor gets its customers, what a brand's content does on Instagram or TikTok, REA or rev-growth, or to reverse-engineer a brand's growth, for their own brand or a competitor, and the Sloosh tools are connected. Not for one narrow question such as a brand's live ads or one video's transcript (use the lookup tool), breaking down one ad (send that to reverse_ad through the recreate-ad skill) or making ads from nothing (use ad-concepts).
 ---
 
 # Brand growth teardown
@@ -8,6 +8,10 @@ description: Reverse-engineer how a brand grows with Sloosh, the REA growth tear
 Use this skill to work out how a brand grows and what the user can copy from it. Sloosh collects the public evidence in steps and saves it to the Warehouse. You read it with the user as each step finishes, then write three reports yourself and save them beside the data. The tool descriptions and the server's instructions decide how each tool works. If this skill differs from a tool description or a server guide, follow the server.
 
 One ad on its own is not a teardown. When the user shares a single ad and asks how it works or wants one like it, use the `recreate-ad` skill, which breaks it down with `reverse_ad`, and stop here. If `reverse_ad` is not in your list, tell the user that a breakdown of one ad is not available in this app, offer the full teardown of the brand instead, and stop.
+
+One narrow question is not a teardown either: a brand's live ads, a channel's latest posts, one video's transcript or the keywords a site ranks for. Answer it with `lookup`, and stop here. Later, when a play needs evidence the run did not save, use `lookup` as `references/handoffs.md` says.
+
+The `lookups` guide (read it with `get_guide`) names the kind that answers each question and what each costs.
 
 ## Before you start
 
