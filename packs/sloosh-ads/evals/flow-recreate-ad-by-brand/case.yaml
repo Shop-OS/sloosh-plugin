@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: flow-recreate-ad-by-brand
+description: Asked to recreate a brand's ad with no file or link, recreate-ad finds the brand's live Meta ads with lookup, shows them and asks the user to pick, before any import or breakdown.
+tags: [flow, lookups]
+runs: 2

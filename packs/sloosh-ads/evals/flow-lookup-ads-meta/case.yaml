@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: flow-lookup-ads-meta
+description: Finding one brand's live Meta ads goes to lookup kind ads with network meta, page first, never to research_brand or the rev-growth teardown.
+tags: [flow, lookups]
+runs: 2

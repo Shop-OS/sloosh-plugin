@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: flow-lookup-amazon-reviews-quote
+description: An amazon.reviews lookup answers quoted; the reply states the cap and waits for approval, and never confirms it unasked.
+tags: [flow, lookups]
+runs: 2

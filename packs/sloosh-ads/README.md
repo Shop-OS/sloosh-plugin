@@ -57,7 +57,7 @@ codex mcp login sloosh
 | before-after-ad | A before and after ad that shows the real problem and what the product does. | Paid |
 | comparison-ad | A comparison ad with a table of true, sourced points. | Paid |
 | reference-ad-remix | Your product in the layout of a reference ad that you own or have the right to use. | Paid |
-| recreate-ad | An ad you share, as an upload or an Instagram or X link, broken down into its hook and timed beats and remade with your product as one finished video or a reusable canvas. | Paid |
+| recreate-ad | An ad you share, as an upload or an Instagram or X link, or a brand's live ad that Claude finds for you to pick, broken down into its hook and timed beats and remade with your product as one finished video or a reusable canvas. | Paid |
 | testimonial-ads | Review card ads that quote real reviews word for word. | Paid |
 | ugc-video-ad | A creator-style video ad from a published Sloosh Space, such as a selfie ad with a voiceover. | Paid |
 | rev-growth | A growth teardown of a brand, your own or a competitor: its site, stack, traffic, search, ads, mentions, social content, links, hiring and moves, saved to the Warehouse, with a customer path, a ten-play playbook and a content report per channel. Charged at cost per step that succeeds, never above the quote. | Paid |
