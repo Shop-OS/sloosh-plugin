@@ -11,11 +11,12 @@ It makes images only. It posts nothing.
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns. Do no paid work.
-- If a brand kit exists (a sloosh-brand.md file, Project knowledge, memory or pasted text), read its colours, logo and type. If not, ask for two colours and a logo, or use a neutral look.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Read its colours, logo and type. If there is none, ask for two colours and a logo, or use a neutral look.
 - If the user wants to resize a banner they already have, offer the `reference-ad-remix` skill.
 
 ## Lock the offer
@@ -41,7 +42,7 @@ It makes images only. It posts nothing.
 
 1. Call `list_spaces` with a search such as sale banner or offer banner, and output type image. Call `get_space` on the best matches. Choose one whose description makes offer banners from a product photo and offer text. Do not skip this section. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 2. Call `get_space_input_schema`. Fill the product image, the exact offer text, the logo and any colour or size field. Offer any missing size as a direct round after the run.
-3. Call `quote_space`. Tell the user the expected credits, the maximum hold and any warning. If the hold is more than the allowance left, give the settings link. Do not run. If not, ask for approval and wait for the user.
+3. Call `quote_space`. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits, the maximum hold and any warning. If the hold is more than the allowance left, give the settings link. Do not run. If not, ask for approval and wait for the user.
 4. Call `run_space` with a stable idempotency key, for example `ads-sale-serum-banners-v1`. Set confirmed=true only after the user approves this quote.
 5. If `show_generation` is available, call `show_generation` once with the run's operation id, on its own. If not, check the status with `get_space_run` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
 6. If `get_space_run` shows a checkpoint, show the user what it needs. Call `approve_space_checkpoint` or `reject_space_checkpoint` only when the user decides.
@@ -51,7 +52,7 @@ It makes images only. It posts nothing.
 ## Direct path
 
 1. Call `list_models` with mode `image_gen`. Pick one model whose description says it renders text well, takes two reference images and supports your sizes. If a ratio is missing, tell the user which one you will use. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
-2. Round 1 makes the square master. Write the prompt as the reference file says. Call `quote_generation` with one output and enhancePrompt false, so the server keeps the offer text. Pass the product image as reference 1. If there is a logo, pass it as reference 2.
+2. Round 1 makes the square master. Write the prompt as the reference file says. Call `quote_generation` with one output and enhancePrompt false, so the server keeps the offer text. If you have the brief, pass its snapshotId as memorySnapshotId. Pass the product image as reference 1. If there is a logo, pass it as reference 2.
 3. Show the credits. Compare them with the allowance left, minus any Space hold and earlier rounds. Ask for one approval and wait for the user.
 4. Call `generate` with a stable idempotency key, for example `ads-sale-serum-1x1-v1`. Set confirmed=true only after the user approves this quote. If `show_generation` is available, call `show_generation` once with its operation id. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply. Check the square letter by letter as in the checks below. Ask the user to approve the square.
 5. Round 2 makes the other sizes. Call `get_generation` once with the square's operation id to get its output id. Call `get_asset` with kind generated and that id. Pass the returned URL as reference 1 and the product image as reference 2. Use the recompose prompt from the reference file.

@@ -11,11 +11,12 @@ Sloosh makes raster PNG files only. A designer traces the approved PNG to make a
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its name spelling, palette and tone.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its name spelling, palette and tone.
 - Make an original mark. Do not copy or imitate another brand's logo, name or mascot. Never prompt "in the style of" a named brand.
 - If the user sends logos they like or other style references, ask them to confirm they may use them. Ask before you import or quote them. If the user declines or cannot confirm, explain why and stop.
 - For a redesign, ask the user to confirm they own or represent the brand. Ask before any import or quote. If the user declines or cannot confirm, explain why and stop.
@@ -30,7 +31,7 @@ Sloosh makes raster PNG files only. A designer traces the approved PNG to make a
 4. Agree up to three distinct directions, each with one idea in one line. See `references/logo-prompts.md` for directions and the prompt grammar. Get the user's answers to steps 1, 2 and 4 before any quote. Do not invent the audience, the tone words, the style, the colours or the directions.
 5. Call `list_spaces` with the search term logo and output type image. Choose by each Space's description from `list_spaces` or `get_space`. Let the user choose. If no Space fits, or the user wants control over each direction, use the direct path below. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 6. Call `get_space_input_schema` for the chosen Space. Map the name, the brief, the style and the colours to its field ids. Ask only for missing fields.
-7. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+7. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 8. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 9. Ask the user to approve this quote. Wait for the user.
 10. Call `run_space` with the quote and a stable idempotency key, for example `brand-logo-concepts-1x1-v1`. Set confirmed=true only after the user approves this quote.
@@ -53,7 +54,7 @@ Use this when no Space fits, and for every refine or variation round.
 2. Write one prompt per direction from `references/logo-prompts.md`. Put the brand name in double quotes, followed by "spelled exactly". Use 1:1.
 3. Set enhancePrompt to false so the name stays as written. For a vague brief, call `enhance_prompt` first and show the user the rewrite.
 4. For a refine or variation round, get the pick as a reference asset. For a pick from a Space run, use the asset that `import_asset` returned. For a pick from the direct path, call `get_asset` with kind generated and its generation id. Pass the kind, id, URL and type as the reference asset. Change one thing per round.
-5. Call `quote_generation` for each direction with the prompt, the chosen model and the ratio. Ask for two outputs per direction, unless the user asks for another count. Show the total credits. Compare them with the allowance left, in credits. Wait for the user to approve.
+5. Call `quote_generation` for each direction with the prompt, the chosen model and the ratio. If you have the brief, pass its snapshotId as memorySnapshotId. Ask for two outputs per direction, unless the user asks for another count. Show the total credits. Compare them with the allowance left, in credits. Wait for the user to approve.
 6. Call `generate` with a stable idempotency key per direction, for example `brand-logo-leaf-1x1-v1`. Use `brand-logo-leaf-1x1-v2` for the first refine round and `brand-logo-leaf-1x1-v3` for the next. Use `brand-logo-leaf-monoblack-1x1-v1` or `brand-logo-leaf-icon-1x1-v1` for a variation. Set confirmed=true only after the user approves this quote.
 7. If `show_generation` is available, call `show_generation` once after the last `generate` with all their operation ids. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
 8. When the images are ready (the card's message names them, or `get_generation` shows the state settled), read each operation once with `get_generation`. Call `view_asset` with kind generated and each output's generation id. Then check each one against the quality bar.

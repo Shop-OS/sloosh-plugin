@@ -11,11 +11,12 @@ This skill costs nothing. Tell the user so in your first reply. It makes a plan 
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. This skill does not need spending enabled.
-- If a brand kit exists, read it: a sloosh-brand.md file at the project root, the Project's knowledge, memory or brand kit text the user pasted. Use its Channels and aspect ratios and its Hero products.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file at the project root, the Project's knowledge or brand text the user pasted. Use its Channels and aspect ratios and its Hero products.
 - Do not read ad-account data, even if an ads connector is present. Use only the numbers the user gives.
 - If nothing is made yet, use the `ad-concepts` skill. If results are already in, use the `creative-performance-retro` skill.
 

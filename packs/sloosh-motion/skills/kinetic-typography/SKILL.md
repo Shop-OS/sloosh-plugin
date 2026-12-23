@@ -17,7 +17,7 @@ In this skill, <kinetic-typography> is this skill's folder. <director> is the fo
 - If Playwright is missing, ask to install it into the film's virtual environment. If the user declines, stop at the HTML render step and name the missing tool. Do not write your own browser renderer. Look for tools only in the film folder, its virtual environment and the system path.
 - If the director folder is missing, the scripts print an install hint and stop. Tell the user to install the sloosh-motion plugin.
 - No script in this skill downloads anything. The director's new_film.sh copies the vendored fonts into the film folder.
-- If a brand kit exists (a sloosh-brand.md file, Project knowledge, memory or pasted text), read it. Take the brand colour, the fonts and any type rules from it.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Take the brand colour, the fonts and any type rules from it.
 
 ## What this style is
 
@@ -79,7 +79,8 @@ Default: 0 generations. Offer one plate only when a photo makes the film better:
 
 Before a paid plate:
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - A film without a plate or a morph needs none of the Sloosh steps. Make it with code only.
@@ -95,7 +96,7 @@ Write the still's prompt from `references/plate.md`. Never name a brand, product
 Each paid step is one round. A round holds at most 8 generations; a plate round usually holds one.
 
 1. Call `list_models` with mode `image_gen` for the still. Pick a model that takes a reference image and supports the film's aspect ratio. For the animated plate, call `list_models` with mode `video_gen` and pick a model that takes a start frame. Do not choose a model or estimate a price from memory. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user.
-2. Call `quote_generation` for each item of the round, at the film's aspect ratio. For the clip, use the approved still as the start frame, one slow camera move, and no generated audio.
+2. Call `quote_generation` for each item of the round, at the film's aspect ratio. If you have the brief, pass its snapshotId as memorySnapshotId. For the clip, use the approved still as the start frame, one slow camera move, and no generated audio.
 3. Show the user each item with its credits and the round's total. The allowance left from `get_connection` is in millicredits, so divide it by 1000 first. If the total is more, give the settings link and do not run the round. Otherwise ask for one approval of this round, and wait for the user.
 4. Call `generate` for each quote with its own stable idempotency key, for example `motion-kt-serum-plate-9x16-v1` or `motion-kt-serum-plateclip-9x16-v1`. Set confirmed=true only after the user approves this quote. The user's approval of the round covers each quote in that round.
 5. If `show_generation` is available, call `show_generation` once after the last `generate` of a round, with all its operation ids, up to 8. Show images and videos in separate calls. The card updates itself. When the user says the result is ready, call `get_generation` once to read its outputs.

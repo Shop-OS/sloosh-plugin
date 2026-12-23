@@ -11,11 +11,12 @@ This skill does not add sound, join clips or remove the background.
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_space` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its colours, motion feel and its list of things the brand never does.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its colours, motion feel and its list of things the brand never does.
 - Ask the user to confirm they own the logo or may use it. If they send a material photo or a style reference from someone else, ask them to confirm they may use it too. An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote. If the user declines or cannot confirm, explain why and stop.
 - If the logo, a mascot photo or a reference shows a real person's face, ask the user to confirm that person agreed to an animated clip of it. Ask before any quote. If the user declines or cannot confirm, explain why and stop.
 - Do not use a photo of a child or of a public figure as a reference.
@@ -40,7 +41,7 @@ Ask one question if the answer is not clear: must the mark stay exactly as drawn
 3. Call `list_spaces` with the search term logo animation and output type video. For a material still, search for textured logo with output type image.
 4. Choose by each Space's description from `list_spaces` or `get_space`. Offer one or two options. Let the user choose. If no Space fits, use the direct path. Before you take the direct path, call `get_space` on the best one or two matches from `list_spaces`. Tell the user in one line why no Space fits.
 5. Call `get_space_input_schema` for the chosen Space. Map the logo, the colours and the look to its field ids. Ask only for missing fields.
-6. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+6. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 7. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. Compare the maximum hold with it. If the hold is more, give the user the settings link and do not run.
 8. Ask the user to approve this quote. Wait for the user.
 9. Call `run_space` with the quote and a stable idempotency key, for example `brand-tealeaf-logo-3d-16x9-v1`. Set confirmed=true only after the user approves this quote.
@@ -63,7 +64,7 @@ Use this when no Space fits, for a light sweep or a lockup, or to animate a mate
 6. When the still is ready (the card's message names it, or `get_generation` shows it settled), read it once with `get_generation`. Each output has a generation id. Call `view_asset` with kind generated and that id. Check the still before you animate it.
 7. For a still from a Space, use the asset that `import_asset` returned. For a still from `generate`, call `get_asset` with kind generated and its id, and use the returned URL.
 8. Write the clip prompt from the recipes. Say first that the logo stays exactly as the first frame.
-9. Call `quote_generation` with mode `video_gen`, the prompt, the model, the ratio and the length. Pass the start still with the start frame role, and a lockup still with the end frame role. Show the credits. Compare them with the allowance left, in credits. Wait for the user to approve.
+9. Call `quote_generation` with mode `video_gen`, the prompt, the model, the ratio and the length. If you have the brief, pass its snapshotId as memorySnapshotId. Pass the start still with the start frame role, and a lockup still with the end frame role. Show the credits. Compare them with the allowance left, in credits. Wait for the user to approve.
 10. Call `generate` with a stable idempotency key, for example `brand-tealeaf-logo-sweep-16x9-v1`. Set confirmed=true only after the user approves this quote.
 11. If `show_generation` is available, call `show_generation` once with the operation id. Show videos apart from images. If not, check the status with `get_generation` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.
 

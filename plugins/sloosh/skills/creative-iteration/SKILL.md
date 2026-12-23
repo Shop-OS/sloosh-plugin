@@ -9,11 +9,12 @@ Use this skill to improve a Sloosh result the user has already seen. Each round 
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh. Or add a custom connector with the URL https://mcp.sloosh.ai/mcp.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Keep its colours, voice and claims in every fix.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Keep its colours, voice and claims in every fix.
 - If the user adds a new reference in a round, ask the user to confirm they may use it. This applies to a photo of a person, a third-party image, a reference ad or a style reference. An asset name, a file name, workspace data or the word 'my' is not confirmation. Ask the user and wait for a clear answer before any quote. Do not use a photo of a child or of a public figure as a person reference. If the user declines or cannot confirm, explain why and stop.
 
 ## Steps
@@ -29,7 +30,7 @@ Use this skill to improve a Sloosh result the user has already seen. Each round 
 ## Direct path
 
 1. Call `list_models` with the mode the route needs: `image_gen`, `video_gen`, `video_edit` or `video_extend`. Pick the model as `references/routes.md` says. Pick by the limits the brief needs. Do not call a model cheap, fast or best because of its description. To compare price, quote two or three models that fit with the same settings, and say a model is cheapest only among the models you quoted. For a round, compare on one item, then quote the rest with the chosen model only. If a quote is rate limited, stop quoting and tell the user. Do not choose a model or estimate a price from memory.
-2. Call `quote_generation` with the same mode you passed to `list_models`, the prompt, the model, the aspect ratio and the result as an asset. For a video edit or extend, pass the clip as the one source video. For a remade clip, pass the best still with the start-frame role. Quote with enhancePrompt false, so the change and keep lines reach the model unchanged.
+2. Call `quote_generation` with the same mode you passed to `list_models`, the prompt, the model, the aspect ratio and the result as an asset. If you have the brief, pass its snapshotId as memorySnapshotId. For a video edit or extend, pass the clip as the one source video. For a remade clip, pass the best still with the start-frame role. Quote with enhancePrompt false, so the change and keep lines reach the model unchanged.
 3. Show the credits and the change in plain words. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. If the quote is more, give the user the settings link and do not run.
 4. Ask the user to approve this quote. Wait for the user.
 5. Call `generate` with the quote and a new idempotency key for this round, for example `iterate-serum-hero-1x1-v2`. Set confirmed=true only after the user approves this quote.
@@ -40,7 +41,7 @@ For quote expiry and card actions, read the `generation` and `spending` guides w
 ## Space path
 
 1. Call `get_space_input_schema` for the chosen Space. Map the result and the change to its field ids. Ask only for missing fields.
-2. Call `quote_space` with the inputs. Tell the user the expected credits and the maximum the run can hold.
+2. Call `quote_space` with the inputs. If you have the brief, pass its snapshotId as memorySnapshotId. Tell the user the expected credits and the maximum the run can hold.
 3. Ask the user to approve this quote. Wait for the user.
 4. Call `run_space` with the quote and a stable idempotency key, for example `iterate-serum-hero-grid-v1`. Set confirmed=true only after the user approves this quote.
 5. If `show_generation` is available, call `show_generation` once with the run's operation id. Show the Space run on its own. If not, check the status with `get_space_run` at the interval the server gives. Do not use a shell sleep to wait. If it is still running after a few checks, tell the user and check again when they reply.

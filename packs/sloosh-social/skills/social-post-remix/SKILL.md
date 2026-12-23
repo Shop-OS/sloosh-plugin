@@ -18,12 +18,13 @@ This skill is a preview. It needs the Calypso tools, which only some Sloosh conn
 
 ## Before you start
 
-- If the Sloosh tools are not available (no `get_connection`, `quote_generation` or `generate` tool), tell the user to install and connect the core Sloosh plugin. Then stop.
+- Some apps list a short set of Sloosh tools: `get_account`, `create` and `use_tool`. Sloosh is still connected there. Use `get_account` for `get_connection`. A tool is missing only when it is not in your list and `use_tool` does not know it either. Call any other tool this skill names that is not in your list with `use_tool`. The exception is starting an approved image, video, audio or Space quote: use `create`, with a confirm that holds each approved quoteId with its kind (generation or space) and one idempotency key, and confirmed set to true. Put quotes approved together in one call, up to 8. Do not send items to `create`, because that can start paid work before the user approves the quote.
+- If neither set of Sloosh tools is available, tell the user to install and connect the core Sloosh plugin. Then stop.
     - Claude Code: run /plugin install sloosh@sloosh, then run /mcp and sign in.
     - Claude app: open the plugin's Connectors tab and connect Sloosh.
 - Call `get_connection` once in the conversation if you have not called it yet. If spending is not enabled, give the user the settings link it returns and do no paid work.
-- If the `get_workflow` or `start_calypso_session` tool is not available, tell the user that the Calypso remix is not available on their Sloosh connection yet. Offer the `remix-video` skill for a same-motion remix, or the `reels-shorts-clip` skill for a new clip from a product photo. Then stop.
-- If a brand kit exists, read it: a sloosh-brand.md file, Project knowledge, memory or pasted brand text. Use its voice and colours in the new words and shots.
+- If `get_workflow` or `start_calypso_session` is missing, tell the user that the Calypso remix is not available on their Sloosh connection yet. Offer the `remix-video` skill for a same-motion remix, or the `reels-shorts-clip` skill for a new clip from a product photo. Then stop.
+- Read the brand memory first: the memory brief that `get_connection` returns (`get_account` on the short tool set). If it has no memory field or has a memoryError, call `memory_preflight` with mode brief when that tool is in your list. Use `memory_search` for the brand kit doc, a rule or a reference the brief does not show. If the brief is missing or empty, use a sloosh-brand.md file, the Project's knowledge or brand text the user pasted. Use its voice and colours in the new words and shots.
 - Ask the user to confirm they may use the product or character images. Ask before any quote. If an image shows a person, ask the user to confirm that the person agreed to an AI-made video of them. Do not use a photo of a child or of a public figure. A decline is a hard stop.
 
 ## Steps
@@ -38,7 +39,7 @@ This skill is a preview. It needs the Calypso tools, which only some Sloosh conn
 3. Call `get_workflow` with name calypso. Follow it for every later step. Read the files it names with `get_workflow_file`.
 4. Call `start_calypso_session` with the reference, the product or character images and the user's notes as instructions. Build its idempotency key from the request.
 5. Follow the workflow to study the reference and plan the new edit with `run_in_sandbox`. Show the user the plan in plain words: the hook, the beats, the shot list and the new words. This step costs nothing.
-6. Follow the workflow to list the paid jobs. Call `list_models` and `quote_generation` for every job before you start any of them.
+6. Follow the workflow to list the paid jobs. Call `list_models` and `quote_generation` for every job before you start any of them. If you have the brief, pass its snapshotId as memorySnapshotId.
 7. Tell the user the total credits of all the quotes, and the number of jobs. The allowance left from `get_connection` is in millicredits. Divide it by 1000 to get credits. If the total is more than the allowance left, give the user the settings link and do not run.
 8. Ask the user to approve the total. Wait for the user. Do not start any job before the approval.
 9. Call `generate` for each approved quote with its own stable idempotency key, for example `remix-candle-reel-plate-a-v1`. Set confirmed=true only after the user approves this quote.
