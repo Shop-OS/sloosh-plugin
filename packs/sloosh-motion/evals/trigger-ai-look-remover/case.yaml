@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: trigger-ai-look-remover
+description: A request to take the glossy AI look off a finished clip loads ai-look-remover.
+tags: [trigger]
+runs: 2
