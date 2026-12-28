@@ -2,7 +2,7 @@
 
 ![Sloosh](assets/sloosh.png)
 
-Sloosh motion films makes stylised short films on your computer: product reveals, beat-synced edits, software walkthroughs and feature announcements, kinetic typography, glitch, dot-matrix and morph films. It also edits your own talking-to-camera footage into a finished cut. It adds sixteen skills to the core Sloosh plugin. One skill directs the film and picks the style. Seven skills make each style. One skill builds a film entirely in code, in Remotion or HTML pages. One skill edits a talking-head take: it cuts pauses and false starts and adds captions, camera moves and kinetic type. One skill cuts a long talking video, such as a podcast, into several vertical shorts, and edits each one with that skill. Five skills help around the film: animated charts, still plates, vertical exports, a style guide and shot list from a reference video, and a catalog of named motion effects. The style guide and the catalog cost nothing and work in any host. Claude plans the film on a beat grid, builds the type and interface layers as HTML, composites the frames in Python, adds synthesised sound and checks the result with ffmpeg. When a shot is missing, Claude can make stills and clips with Sloosh. Claude shows you the quoted credits for each round of Sloosh work and asks for your approval before it spends.
+Sloosh motion films makes stylised short films on your computer: product reveals, beat-synced edits, software walkthroughs and feature announcements, kinetic typography, glitch, dot-matrix and morph films. It also edits your own talking-to-camera footage into a finished cut. It adds seventeen skills to the core Sloosh plugin. One skill directs the film and picks the style. Seven skills make each style. One skill builds a film entirely in code, in Remotion or HTML pages. One skill edits a talking-head take: it cuts pauses and false starts and adds captions, camera moves and kinetic type. One skill cuts a long talking video, such as a podcast, into several vertical shorts, and edits each one with that skill. Six skills help around the film: animated charts, still plates, vertical exports, a colour grade that takes off the AI look, a style guide and shot list from a reference video, and a catalog of named motion effects. The style guide and the catalog cost nothing and work in any host. Claude plans the film on a beat grid, builds the type and interface layers as HTML, composites the frames in Python, adds synthesised sound and checks the result with ffmpeg. When a shot is missing, Claude can make stills and clips with Sloosh. Claude shows you the quoted credits for each round of Sloosh work and asks for your approval before it spends.
 
 The pack never posts a film and never uploads to a social account. Every number in an animated chart stays exactly as you give it.
 
@@ -70,6 +70,7 @@ codex mcp login sloosh
 | auto-edit | A finished vertical or wide cut of your own talking-to-camera footage, edited on your computer: pauses and false starts cut, word-by-word captions, camera moves, depth of field, kinetic type and a mastered mix. A Sloosh world edit of the room and sound from a Space are optional. | Paid |
 | long-video-to-shorts | Several vertical shorts cut from one long talking video you own, such as a podcast or a webinar, on your computer: Claude ranks the best moments, you choose, and each short gets a crop that follows the speaker's face and word-by-word captions. Paid steps happen only inside auto-edit, with their own approval. An optional voiceover comes from the soundtrack-and-voice skill in the sloosh-video pack, with its own quote and approval. | Free |
 | reel-export | A 1080x1920 vertical version of a finished video, with a hook and logos in the safe zone. A vertical cover still from Sloosh is paid. | Free |
+| ai-look-remover | A finished AI clip or photo, graded towards a real camera look with ffmpeg on your computer: softer contrast, calmer colour and light grain. It does not fix skin, hands or motion. | Free |
 | reference-to-motion | A style guide and a shot list from a reference video you own or may study: pacing, cuts, camera, type, colour, sound and what not to copy. It hands the plan to motion-replicate or a film skill. | Free |
 | motion-effects-library | A lookup catalog of over 400 named motion effects: what each one looks like, when to use it, its timing and the skill that makes it. | Free |
 
@@ -97,7 +98,7 @@ Sloosh uses the credits and the daily spending allowance of the workspace you co
 
 ## Fonts and third-party code
 
-The pack ships six open font families under the SIL Open Font License 1.1: Archivo, Inter Tight, Instrument Serif, Bodoni Moda, Fraunces and JetBrains Mono. Each licence text is beside its fonts. The morph skill ships flubber under the MIT License, with a notices file for the code it bundles. The effects catalog is written from video-shotcraft (Apache License 2.0), motion-graphics-skills (MIT) and cinetic (MIT), with their licence texts in its notices file. It ships no code from them.
+The pack ships six open font families under the SIL Open Font License 1.1: Archivo, Inter Tight, Instrument Serif, Bodoni Moda, Fraunces and JetBrains Mono. Each licence text is beside its fonts. The morph skill ships flubber under the MIT License, with a notices file for the code it bundles. The effects catalog is written from video-shotcraft (Apache License 2.0), motion-graphics-skills (MIT) and cinetic (MIT), with their licence texts in its notices file. It ships no code from them. The ai-look-remover presets come from AI Look Remover by Prompt Mastery (MIT), with its licence text beside them.
 
 ## Example prompts
 
@@ -110,6 +111,7 @@ The pack ships six open font families under the SIL Open Font License 1.1: Archi
 - "Make three background plates for our serum film in 16:9 and 9:16, with room for type."
 - "Turn this 16:9 launch video into a Reel with the hook Hand-poured, small batch."
 - "Break down the style of this reference clip I own into a shot list we can reuse."
+- "This clip looks so AI. Make it look like a real camera shot it."
 - "Which motion effect should I use for a price reveal?"
 - "Build a 6-second seamless feature loop for our landing page in code."
 - "Auto-edit this selfie take I shot: cut the pauses and add word-by-word captions, 9:16."

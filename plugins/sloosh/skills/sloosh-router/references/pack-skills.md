@@ -146,3 +146,4 @@ Raw talking-to-camera footage that the user shot goes to auto-edit, not to talki
 | `auto-edit` | A finished captioned cut of the user's own talking-to-camera footage: pauses and false starts cut, camera moves, kinetic type and a mastered mix | Paid |
 | `long-video-to-shorts` | Several vertical shorts cut from one long talking video the user owns: ranked best moments, a crop that follows the face, captions | Free |
 | `reel-export` | A vertical 1080x1920 file from a finished horizontal or square video | Paid |
+| `ai-look-remover` | A finished AI clip or photo the user has, graded on their computer so it looks less glossy and more like a real camera | Free |
